@@ -1,0 +1,868 @@
+{
+ "laufstempel": "48f8d911ca5d123a",
+ "ziele_bisher": 609,
+ "ziele": 609,
+ "fenster": 56,
+ "bloecke": 17,
+ "paare": 22089,
+ "spdiff_pruefung": {
+  "grundlauf_m": 7.361173629760742e-05,
+  "null_m": 7.909536361694336e-05
+ },
+ "spdiff_richtung": {
+  "r1": {
+   "10|näher": {
+    "paare": 4615,
+    "bewertet": 0.9880823401950163,
+    "treffer": 0.637719298245614,
+    "richtung": 0.6706140350877193,
+    "staerke": 0.9381578947368421,
+    "echt_mm": 4.465075175084444,
+    "gradient_mm": 4.154395373365799,
+    "echt_durch_gradient": 1.0637461830157244,
+    "wechsel_an_der_staerksten": 0.0,
+    "treffer_ohne_wechsel": 0.637719298245614,
+    "treffer_mit_wechsel": null
+   },
+   "10|weiter": {
+    "paare": 4615,
+    "bewertet": 0.9781148429035753,
+    "treffer": 0.6517501107665042,
+    "richtung": 0.6843154630039876,
+    "staerke": 0.9450598139122729,
+    "echt_mm": 4.424728314946623,
+    "gradient_mm": 4.142805611518549,
+    "echt_durch_gradient": 1.0244474951428586,
+    "wechsel_an_der_staerksten": 0.0,
+    "treffer_ohne_wechsel": 0.6517501107665042,
+    "treffer_mit_wechsel": null
+   },
+   "30|näher": {
+    "paare": 4713,
+    "bewertet": 0.901973265436028,
+    "treffer": 0.4446012702893437,
+    "richtung": 0.5535168195718655,
+    "staerke": 0.8009880028228652,
+    "echt_mm": 11.653490921342629,
+    "gradient_mm": 12.219266697980629,
+    "echt_durch_gradient": 1.0041680192560867,
+    "wechsel_an_der_staerksten": 0.0,
+    "treffer_ohne_wechsel": 0.4446012702893437,
+    "treffer_mit_wechsel": null
+   },
+   "30|weiter": {
+    "paare": 4706,
+    "bewertet": 0.8822779430514237,
+    "treffer": 0.4087186897880539,
+    "richtung": 0.5226396917148363,
+    "staerke": 0.7692678227360308,
+    "echt_mm": 9.803187811566936,
+    "gradient_mm": 12.27568129859551,
+    "echt_durch_gradient": 0.8216683622720103,
+    "wechsel_an_der_staerksten": 0.0,
+    "treffer_ohne_wechsel": 0.4087186897880539,
+    "treffer_mit_wechsel": null
+   },
+   "50|näher": {
+    "paare": 4734,
+    "bewertet": 0.7691170257710181,
+    "treffer": 0.39302389453446857,
+    "richtung": 0.5377643504531722,
+    "staerke": 0.7305685251304587,
+    "echt_mm": 18.095085903974248,
+    "gradient_mm": 20.78825231402616,
+    "echt_durch_gradient": 0.943364999829456,
+    "wechsel_an_der_staerksten": 0.0,
+    "treffer_ohne_wechsel": 0.39302389453446857,
+    "treffer_mit_wechsel": null
+   },
+   "50|weiter": {
+    "paare": 4730,
+    "bewertet": 0.7558139534883721,
+    "treffer": 0.3113286713286713,
+    "richtung": 0.5054545454545455,
+    "staerke": 0.6103496503496504,
+    "echt_mm": 12.448800799278745,
+    "gradient_mm": 20.53113277441618,
+    "echt_durch_gradient": 0.6291321950823091,
+    "wechsel_an_der_staerksten": 0.0,
+    "treffer_ohne_wechsel": 0.3113286713286713,
+    "treffer_mit_wechsel": null
+   }
+  },
+  "staerke": {
+   "10": {
+    "paare": 4615,
+    "median_mm": 5.1699412568850915,
+    "p90_mm": 12.077071188419943
+   },
+   "30": {
+    "paare": 4714,
+    "median_mm": 12.6882468569356,
+    "p90_mm": 31.694596394409974
+   },
+   "50": {
+    "paare": 4742,
+    "median_mm": 17.586987581525854,
+    "p90_mm": 45.659149743587896
+   }
+  },
+  "wechsel": {}
+ },
+ "modelle": {
+  "egomf_w6b_a_orakel": {
+   "ziele_vorher": 633,
+   "messgrenze_ueber_median": 33.0,
+   "rang_eins": {
+    "Gradient": 0.13957307060755336,
+    "Attention": 0.031198686371100164,
+    "Nähe": 0.2348111658456486,
+    "Zufall": 0.033065671113313495
+   },
+   "deckung": {
+    "Gradient": 0.5054034251836879,
+    "Attention": 0.46042624534711357,
+    "Nähe": 0.4955936427420985,
+    "Zufall": 0.4807061367576066
+   },
+   "konzentration": {
+    "wichtigster": 0.3165628192151594,
+    "top3": 0.5776887950318468,
+    "top10": 0.8116278199523389
+   },
+   "nah_fern": {
+    "nah_durch_fern_median": 3.2901329634632184,
+    "ziele": 595,
+    "spearman_naehe_median": 0.2532019704433497
+   },
+   "sektoren": {
+    "180": {
+     "eingriff": {
+      "n": 609,
+      "rang_eins_im_sektor": 500,
+      "gleichstand": 0,
+      "rang_eins_prozent": 82.10180623973727,
+      "nachbarn_mittel_prozent": 68.4986827878691,
+      "differenz_prozentpunkte": 13.603123451868179,
+      "differenz_blockbootstrap_95": [
+       10.112471991680634,
+       16.767901755315265
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 8.069436399519756,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       6.207396853792243,
+       9.720243320817357
+      ],
+      "anteil_median_prozent": 82.32322633289482,
+      "nachbarn_median_prozent": 71.42857142857143
+     },
+     "gradient": {
+      "n": 609,
+      "rang_eins_im_sektor": 437,
+      "gleichstand": 0,
+      "rang_eins_prozent": 71.75697865353038,
+      "nachbarn_mittel_prozent": 68.4986827878691,
+      "differenz_prozentpunkte": 3.2582958656612826,
+      "differenz_blockbootstrap_95": [
+       0.13989310330005594,
+       6.121536934786376
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 4.146391920446221,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       3.519240963492905,
+       4.852714928610096
+      ],
+      "anteil_median_prozent": 76.9841573202687,
+      "nachbarn_median_prozent": 71.42857142857143
+     }
+    },
+    "90": {
+     "eingriff": {
+      "n": 609,
+      "rang_eins_im_sektor": 406,
+      "gleichstand": 0,
+      "rang_eins_prozent": 66.66666666666666,
+      "nachbarn_mittel_prozent": 59.53259184434734,
+      "differenz_prozentpunkte": 7.134074822319327,
+      "differenz_blockbootstrap_95": [
+       1.8025089326661643,
+       11.893654359428119
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 4.8576982022412,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       2.1582578817130784,
+       7.215889754311281
+      ],
+      "anteil_median_prozent": 68.4497138673744,
+      "nachbarn_median_prozent": 62.7906976744186
+     },
+     "gradient": {
+      "n": 609,
+      "rang_eins_im_sektor": 368,
+      "gleichstand": 0,
+      "rang_eins_prozent": 60.42692939244664,
+      "nachbarn_mittel_prozent": 59.53259184434734,
+      "differenz_prozentpunkte": 0.8943375480992951,
+      "differenz_blockbootstrap_95": [
+       -2.8264360530332517,
+       4.815580040816115
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 2.7039630589484767,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       1.961329586148806,
+       3.488285939491573
+      ],
+      "anteil_median_prozent": 64.91904248801458,
+      "nachbarn_median_prozent": 62.7906976744186
+     }
+    }
+   }
+  },
+  "egomf_w6b_a": {
+   "ziele_vorher": 633,
+   "messgrenze_ueber_median": 33.0,
+   "rang_eins": {
+    "Gradient": 0.8489326765188834,
+    "Attention": 0.05582922824302135,
+    "Nähe": 0.021346469622331693,
+    "Zufall": 0.033065671113313495
+   },
+   "deckung": {
+    "Gradient": 0.973461026062918,
+    "Attention": 0.7756227079838535,
+    "Nähe": 0.6385385770071642,
+    "Zufall": 0.7542212862951873
+   },
+   "konzentration": {
+    "wichtigster": 0.0805816246876329,
+    "top3": 0.20573430127593773,
+    "top10": 0.5235104755141818
+   },
+   "nah_fern": {
+    "nah_durch_fern_median": 1.0923369494564052,
+    "ziele": 595,
+    "spearman_naehe_median": 0.15265090070861434
+   },
+   "sektoren": {
+    "180": {
+     "eingriff": {
+      "n": 609,
+      "rang_eins_im_sektor": 435,
+      "gleichstand": 0,
+      "rang_eins_prozent": 71.42857142857143,
+      "nachbarn_mittel_prozent": 68.4986827878691,
+      "differenz_prozentpunkte": 2.9298886407023335,
+      "differenz_blockbootstrap_95": [
+       -0.34966626586724664,
+       6.276882629309016
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 4.137121637094414,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       3.5501650625810988,
+       4.83803114803109
+      ],
+      "anteil_median_prozent": 76.99545460639644,
+      "nachbarn_median_prozent": 71.42857142857143
+     },
+     "gradient": {
+      "n": 609,
+      "rang_eins_im_sektor": 438,
+      "gleichstand": 0,
+      "rang_eins_prozent": 71.92118226600985,
+      "nachbarn_mittel_prozent": 68.4986827878691,
+      "differenz_prozentpunkte": 3.422499478140757,
+      "differenz_blockbootstrap_95": [
+       0.25976460873552504,
+       6.4118072918467846
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 4.152513710145457,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       3.523696832884142,
+       4.870902544948558
+      ],
+      "anteil_median_prozent": 76.92886072387505,
+      "nachbarn_median_prozent": 71.42857142857143
+     }
+    },
+    "90": {
+     "eingriff": {
+      "n": 609,
+      "rang_eins_im_sektor": 363,
+      "gleichstand": 0,
+      "rang_eins_prozent": 59.60591133004927,
+      "nachbarn_mittel_prozent": 59.53259184434734,
+      "differenz_prozentpunkte": 0.07331948570192294,
+      "differenz_blockbootstrap_95": [
+       -3.7637523685290435,
+       3.996131537077561
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 2.700347123324679,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       2.0306969191946536,
+       3.454563007988151
+      ],
+      "anteil_median_prozent": 64.68441483413872,
+      "nachbarn_median_prozent": 62.7906976744186
+     },
+     "gradient": {
+      "n": 609,
+      "rang_eins_im_sektor": 372,
+      "gleichstand": 0,
+      "rang_eins_prozent": 61.083743842364534,
+      "nachbarn_mittel_prozent": 59.53259184434734,
+      "differenz_prozentpunkte": 1.5511519980171937,
+      "differenz_blockbootstrap_95": [
+       -2.225800951808032,
+       5.398280697742467
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 2.702533576865578,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       1.9495212366851749,
+       3.486215160327936
+      ],
+      "anteil_median_prozent": 64.92110401621098,
+      "nachbarn_median_prozent": 62.7906976744186
+     }
+    }
+   }
+  },
+  "agent_s42": {
+   "ziele_vorher": 616,
+   "messgrenze_ueber_median": 12.0,
+   "rang_eins": {
+    "Gradient": 0.9589490968801314,
+    "Attention": 0.8538587848932676,
+    "Nähe": 0.19704433497536947,
+    "Zufall": 0.033065671113313495
+   },
+   "deckung": {
+    "Gradient": 0.968651571029974,
+    "Attention": 0.8902899953502417,
+    "Nähe": 0.30587122838304687,
+    "Zufall": 0.1708132085911815
+   },
+   "konzentration": {
+    "wichtigster": 0.5164542012564919,
+    "top3": 0.8906090170674443,
+    "top10": 0.9981084205764821
+   },
+   "nah_fern": {
+    "nah_durch_fern_median": 13188.962145385716,
+    "ziele": 569,
+    "spearman_naehe_median": 0.8423645320197042
+   },
+   "sektoren": {
+    "180": {
+     "eingriff": {
+      "n": 609,
+      "rang_eins_im_sektor": 595,
+      "gleichstand": 0,
+      "rang_eins_prozent": 97.70114942528735,
+      "nachbarn_mittel_prozent": 68.4986827878691,
+      "differenz_prozentpunkte": 29.202466637418265,
+      "differenz_blockbootstrap_95": [
+       25.82534037452132,
+       32.65639319292063
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 23.495474691115245,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       20.745558760519422,
+       26.59412823947618
+      ],
+      "anteil_median_prozent": 96.06026784631202,
+      "nachbarn_median_prozent": 71.42857142857143
+     },
+     "gradient": {
+      "n": 609,
+      "rang_eins_im_sektor": 595,
+      "gleichstand": 0,
+      "rang_eins_prozent": 97.70114942528735,
+      "nachbarn_mittel_prozent": 68.4986827878691,
+      "differenz_prozentpunkte": 29.202466637418265,
+      "differenz_blockbootstrap_95": [
+       25.82534037452132,
+       32.65639319292063
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 23.47026093096377,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       20.62450971885277,
+       26.618713467069288
+      ],
+      "anteil_median_prozent": 96.20351103974608,
+      "nachbarn_median_prozent": 71.42857142857143
+     }
+    },
+    "90": {
+     "eingriff": {
+      "n": 609,
+      "rang_eins_im_sektor": 562,
+      "gleichstand": 0,
+      "rang_eins_prozent": 92.28243021346469,
+      "nachbarn_mittel_prozent": 59.53259184434734,
+      "differenz_prozentpunkte": 32.74983836911736,
+      "differenz_blockbootstrap_95": [
+       29.04237253211438,
+       36.84630928506141
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 22.343010528157823,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       19.145207998729354,
+       26.199024629203887
+      ],
+      "anteil_median_prozent": 88.7090518841929,
+      "nachbarn_median_prozent": 62.7906976744186
+     },
+     "gradient": {
+      "n": 609,
+      "rang_eins_im_sektor": 561,
+      "gleichstand": 0,
+      "rang_eins_prozent": 92.11822660098522,
+      "nachbarn_mittel_prozent": 59.53259184434734,
+      "differenz_prozentpunkte": 32.58563475663789,
+      "differenz_blockbootstrap_95": [
+       28.82654102046794,
+       36.70170907583828
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 22.435617221859797,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       19.16622994985638,
+       26.33996381917923
+      ],
+      "anteil_median_prozent": 88.82094353963004,
+      "nachbarn_median_prozent": 62.7906976744186
+     }
+    }
+   }
+  },
+  "gru": {
+   "ziele_vorher": 613,
+   "messgrenze_ueber_median": 11.0,
+   "rang_eins": {
+    "Gradient": 0.9852216748768473,
+    "Attention": 0.9080459770114943,
+    "Nähe": 0.10673234811165845,
+    "Zufall": 0.033065671113313495
+   },
+   "deckung": {
+    "Gradient": 0.9914003901162276,
+    "Attention": 0.9514249848337456,
+    "Nähe": 0.25832458062912333,
+    "Zufall": 0.16368276140186938
+   },
+   "konzentration": {
+    "wichtigster": 0.47511900990628925,
+    "top3": 0.9068277116215735,
+    "top10": 0.9991771143098029
+   },
+   "nah_fern": {
+    "nah_durch_fern_median": 271.9592382776786,
+    "ziele": 576,
+    "spearman_naehe_median": 0.7
+   },
+   "sektoren": {
+    "180": {
+     "eingriff": {
+      "n": 609,
+      "rang_eins_im_sektor": 600,
+      "gleichstand": 0,
+      "rang_eins_prozent": 98.52216748768473,
+      "nachbarn_mittel_prozent": 68.4986827878691,
+      "differenz_prozentpunkte": 30.023484699815636,
+      "differenz_blockbootstrap_95": [
+       27.166122024409383,
+       33.3202691417035
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 25.014230884161446,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       22.429937849185325,
+       27.927333376318398
+      ],
+      "anteil_median_prozent": 96.68815150186884,
+      "nachbarn_median_prozent": 71.42857142857143
+     },
+     "gradient": {
+      "n": 609,
+      "rang_eins_im_sektor": 600,
+      "gleichstand": 0,
+      "rang_eins_prozent": 98.52216748768473,
+      "nachbarn_mittel_prozent": 68.4986827878691,
+      "differenz_prozentpunkte": 30.023484699815636,
+      "differenz_blockbootstrap_95": [
+       27.166122024409383,
+       33.3202691417035
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 25.04121851057852,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       22.466474760002352,
+       27.968426208486427
+      ],
+      "anteil_median_prozent": 96.76933771632773,
+      "nachbarn_median_prozent": 71.42857142857143
+     }
+    },
+    "90": {
+     "eingriff": {
+      "n": 609,
+      "rang_eins_im_sektor": 588,
+      "gleichstand": 0,
+      "rang_eins_prozent": 96.55172413793103,
+      "nachbarn_mittel_prozent": 59.53259184434734,
+      "differenz_prozentpunkte": 37.019132293583695,
+      "differenz_blockbootstrap_95": [
+       33.62635910525714,
+       40.72334975666374
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 28.770125164622993,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       25.830253990923218,
+       32.325632054986436
+      ],
+      "anteil_median_prozent": 93.91797201262,
+      "nachbarn_median_prozent": 62.7906976744186
+     },
+     "gradient": {
+      "n": 609,
+      "rang_eins_im_sektor": 587,
+      "gleichstand": 0,
+      "rang_eins_prozent": 96.38752052545156,
+      "nachbarn_mittel_prozent": 59.53259184434734,
+      "differenz_prozentpunkte": 36.85492868110423,
+      "differenz_blockbootstrap_95": [
+       33.54838369903538,
+       40.45404249000827
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 28.869828122772034,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       25.92219807691923,
+       32.45209270644616
+      ],
+      "anteil_median_prozent": 94.09396594593137,
+      "nachbarn_median_prozent": 62.7906976744186
+     }
+    }
+   }
+  },
+  "teacher_d1_s42": {
+   "ziele_vorher": 633,
+   "messgrenze_ueber_median": 34.0,
+   "rang_eins": {
+    "Gradient": 0.7372742200328407,
+    "Attention": 0.32676518883415434,
+    "Nähe": 0.17898193760262726,
+    "Zufall": 0.033065671113313495
+   },
+   "deckung": {
+    "Gradient": 0.9469782205912887,
+    "Attention": 0.45351429691036627,
+    "Nähe": 0.7168209817412479,
+    "Zufall": 0.7103084887183785
+   },
+   "konzentration": {
+    "wichtigster": 0.10981947966751923,
+    "top3": 0.26717401496973264,
+    "top10": 0.5900951083070325
+   },
+   "nah_fern": {
+    "nah_durch_fern_median": 2.9287503494861444,
+    "ziele": 595,
+    "spearman_naehe_median": 0.5470588235294118
+   },
+   "sektoren": {
+    "180": {
+     "eingriff": {
+      "n": 609,
+      "rang_eins_im_sektor": 560,
+      "gleichstand": 0,
+      "rang_eins_prozent": 91.95402298850574,
+      "nachbarn_mittel_prozent": 68.4986827878691,
+      "differenz_prozentpunkte": 23.455340200636652,
+      "differenz_blockbootstrap_95": [
+       20.821684731217157,
+       26.043028151252276
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 7.175844007227205,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       6.6979106772086725,
+       7.687822690425385
+      ],
+      "anteil_median_prozent": 79.89449158304964,
+      "nachbarn_median_prozent": 71.42857142857143
+     },
+     "gradient": {
+      "n": 609,
+      "rang_eins_im_sektor": 544,
+      "gleichstand": 0,
+      "rang_eins_prozent": 89.32676518883416,
+      "nachbarn_mittel_prozent": 68.4986827878691,
+      "differenz_prozentpunkte": 20.82808240096506,
+      "differenz_blockbootstrap_95": [
+       17.46823413434609,
+       23.476572929303824
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 7.164298128116364,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       6.685598305530363,
+       7.69533136295288
+      ],
+      "anteil_median_prozent": 79.54939907325192,
+      "nachbarn_median_prozent": 71.42857142857143
+     }
+    },
+    "90": {
+     "eingriff": {
+      "n": 609,
+      "rang_eins_im_sektor": 490,
+      "gleichstand": 0,
+      "rang_eins_prozent": 80.45977011494253,
+      "nachbarn_mittel_prozent": 59.53259184434734,
+      "differenz_prozentpunkte": 20.92717827059519,
+      "differenz_blockbootstrap_95": [
+       18.029404191124353,
+       23.830862738440747
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 5.605244859558504,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       5.130487870847141,
+       6.109567579229026
+      ],
+      "anteil_median_prozent": 68.79121466150463,
+      "nachbarn_median_prozent": 62.7906976744186
+     },
+     "gradient": {
+      "n": 609,
+      "rang_eins_im_sektor": 477,
+      "gleichstand": 0,
+      "rang_eins_prozent": 78.32512315270937,
+      "nachbarn_mittel_prozent": 59.53259184434734,
+      "differenz_prozentpunkte": 18.79253130836202,
+      "differenz_blockbootstrap_95": [
+       14.544156542152171,
+       22.395989209353502
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 5.48454942413684,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       5.062383087289446,
+       5.899543441842355
+      ],
+      "anteil_median_prozent": 69.335377215716,
+      "nachbarn_median_prozent": 62.7906976744186
+     }
+    }
+   }
+  },
+  "student": {
+   "ziele_vorher": 633,
+   "messgrenze_ueber_median": 34.0,
+   "rang_eins": {
+    "Gradient": 0.7307060755336617,
+    "Attention": 0.2955665024630542,
+    "Nähe": 0.13793103448275862,
+    "Zufall": 0.033065671113313495
+   },
+   "deckung": {
+    "Gradient": 0.9459813409686625,
+    "Attention": 0.456354312039646,
+    "Nähe": 0.7037476301065196,
+    "Zufall": 0.690464679780073
+   },
+   "konzentration": {
+    "wichtigster": 0.1150072921803828,
+    "top3": 0.27885858339964936,
+    "top10": 0.6059335491161713
+   },
+   "nah_fern": {
+    "nah_durch_fern_median": 2.9190374764804443,
+    "ziele": 595,
+    "spearman_naehe_median": 0.563076923076923
+   },
+   "sektoren": {
+    "180": {
+     "eingriff": {
+      "n": 609,
+      "rang_eins_im_sektor": 573,
+      "gleichstand": 0,
+      "rang_eins_prozent": 94.08866995073892,
+      "nachbarn_mittel_prozent": 68.4986827878691,
+      "differenz_prozentpunkte": 25.58998716286982,
+      "differenz_blockbootstrap_95": [
+       23.112266003430996,
+       28.048375667009342
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 8.377084947581375,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       7.571156577649615,
+       9.356628132475924
+      ],
+      "anteil_median_prozent": 81.17347172367946,
+      "nachbarn_median_prozent": 71.42857142857143
+     },
+     "gradient": {
+      "n": 609,
+      "rang_eins_im_sektor": 542,
+      "gleichstand": 0,
+      "rang_eins_prozent": 88.99835796387521,
+      "nachbarn_mittel_prozent": 68.4986827878691,
+      "differenz_prozentpunkte": 20.49967517600611,
+      "differenz_blockbootstrap_95": [
+       18.164285040709025,
+       22.87579754362275
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 8.197179570321879,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       7.411310188063029,
+       9.1319046500137
+      ],
+      "anteil_median_prozent": 80.44774600401155,
+      "nachbarn_median_prozent": 71.42857142857143
+     }
+    },
+    "90": {
+     "eingriff": {
+      "n": 609,
+      "rang_eins_im_sektor": 501,
+      "gleichstand": 0,
+      "rang_eins_prozent": 82.26600985221675,
+      "nachbarn_mittel_prozent": 59.53259184434734,
+      "differenz_prozentpunkte": 22.73341800786941,
+      "differenz_blockbootstrap_95": [
+       20.216023913123436,
+       25.121688288304753
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 6.1234903238742735,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       5.27424679085678,
+       7.042580810666874
+      ],
+      "anteil_median_prozent": 69.37087193951335,
+      "nachbarn_median_prozent": 62.7906976744186
+     },
+     "gradient": {
+      "n": 609,
+      "rang_eins_im_sektor": 468,
+      "gleichstand": 0,
+      "rang_eins_prozent": 76.84729064039408,
+      "nachbarn_mittel_prozent": 59.53259184434734,
+      "differenz_prozentpunkte": 17.31469879604675,
+      "differenz_blockbootstrap_95": [
+       14.522933585478285,
+       19.87680435879726
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": 5.812664827506704,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       5.022179944295475,
+       6.619921022682453
+      ],
+      "anteil_median_prozent": 68.53641390496317,
+      "nachbarn_median_prozent": 62.7906976744186
+     }
+    }
+   }
+  },
+  "spdiff": {
+   "ziele_vorher": 632,
+   "messgrenze_ueber_median": 28.0,
+   "rang_eins": {
+    "Gradient": 0.7274220032840722,
+    "Nähe": 0.2955665024630542,
+    "Zufall": 0.033065671113313495
+   },
+   "deckung": {
+    "Gradient": 0.9223702358518883,
+    "Nähe": 0.7163519218526946,
+    "Zufall": 0.472463841635021
+   },
+   "konzentration": {
+    "wichtigster": 0.16275013108012804,
+    "top3": 0.4024637208599744,
+    "top10": 0.840362136048889
+   },
+   "nah_fern": {
+    "nah_durch_fern_median": 74.93302429408968,
+    "ziele": 595,
+    "spearman_naehe_median": 0.9741656662665067
+   },
+   "sektoren": {
+    "180": {
+     "eingriff": {
+      "n": 609,
+      "rang_eins_im_sektor": 526,
+      "gleichstand": 0,
+      "rang_eins_prozent": 86.37110016420363,
+      "nachbarn_mittel_prozent": 68.4986827878691,
+      "differenz_prozentpunkte": 17.872417376334518,
+      "differenz_blockbootstrap_95": [
+       13.5381259895242,
+       22.073262137259547
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": -3.312521474512873,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       -5.23060612424148,
+       -1.2830933950961207
+      ],
+      "anteil_median_prozent": 63.0843913330209,
+      "nachbarn_median_prozent": 71.42857142857143
+     },
+     "gradient": {
+      "n": 609,
+      "rang_eins_im_sektor": 522,
+      "gleichstand": 0,
+      "rang_eins_prozent": 85.71428571428571,
+      "nachbarn_mittel_prozent": 68.4986827878691,
+      "differenz_prozentpunkte": 17.21560292641662,
+      "differenz_blockbootstrap_95": [
+       13.3990164654842,
+       21.221648349509703
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": -2.8692693822186244,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       -4.713168309168208,
+       -0.8933650071722161
+      ],
+      "anteil_median_prozent": 63.66296831918679,
+      "nachbarn_median_prozent": 71.42857142857143
+     }
+    },
+    "90": {
+     "eingriff": {
+      "n": 609,
+      "rang_eins_im_sektor": 378,
+      "gleichstand": 0,
+      "rang_eins_prozent": 62.06896551724138,
+      "nachbarn_mittel_prozent": 59.53259184434734,
+      "differenz_prozentpunkte": 2.536373672894039,
+      "differenz_blockbootstrap_95": [
+       -2.9912377662227057,
+       8.02315866635226
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": -14.299920434610025,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       -16.95343201480402,
+       -11.525931591658098
+      ],
+      "anteil_median_prozent": 44.16835397825301,
+      "nachbarn_median_prozent": 62.7906976744186
+     },
+     "gradient": {
+      "n": 609,
+      "rang_eins_im_sektor": 384,
+      "gleichstand": 0,
+      "rang_eins_prozent": 63.05418719211823,
+      "nachbarn_mittel_prozent": 59.53259184434734,
+      "differenz_prozentpunkte": 3.521595347770888,
+      "differenz_blockbootstrap_95": [
+       -1.8888183113336556,
+       8.840634783194517
+      ],
+      "anteil_minus_nachbarn_mittel_prozentpunkte": -13.879623086938226,
+      "anteil_minus_nachbarn_blockbootstrap_95": [
+       -16.494613318351515,
+       -11.154351091095945
+      ],
+      "anteil_median_prozent": 44.755493611218824,
+      "nachbarn_median_prozent": 62.7906976744186
+     }
+    }
+   }
+  }
+ }
+}

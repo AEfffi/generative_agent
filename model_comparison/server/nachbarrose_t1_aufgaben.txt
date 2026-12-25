@@ -1,0 +1,14 @@
+# Aufgaben der Nachbarrose bei t+1 (25.11.2026), gelesen von nachbarrose_t1.job. Spalten: Modell, Teile.
+# Reihenfolge = Wichtigkeit, nicht Länge: erst je ein Modell jeder Art (Teacher s42, Policy s42, Social-GRU, Student),
+# dann die weiteren Seeds. Bricht der Lauf ab oder reicht die Nacht nicht, ist der Kern schon fertig.
+# Rechenzeit grob (alter t+1-Lauf × 4,5, weil je Nachbar 73 statt 16 Rechnungen): Student etwa doppelt so lange wie ein
+# Teacher, Social-GRU und jede Policy zusammen weniger als ein Teacher.
+teacher_d1_s42 5
+agent_s42 1
+gru 1
+student 10
+teacher_d1_s43 5
+agent_s43 1
+agent_s44 1
+agent_s45 1
+agent_s46 1

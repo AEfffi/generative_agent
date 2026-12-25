@@ -1,0 +1,9 @@
+# Die sechs Läufe von Auftrag 4 (MoFlow im geschlossenen Kreis), gelesen von kreis.job und kreis_stempel.sh.
+# Spalten: Modell, Satz, jede N-te Szene, Teile (Prozesse) auf dem Server. Welten nach der Bauanleitung, Abschnitt 3
+# (Hauptsatz Teacher 3, Student 5; Nebensatz 2). Die Teile sind so gewählt, dass jeder etwa gleich lange rechnet.
+teacher_d1_s42 haupt 1 16
+teacher_d1_s43 haupt 1 16
+teacher_d1_s42 neben 2 8
+student haupt 1 3
+student neben 1 2
+bezug bezug 1 1

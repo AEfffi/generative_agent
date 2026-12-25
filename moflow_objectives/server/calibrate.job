@@ -1,0 +1,88 @@
+#!/bin/bash --login
+# Kalibrierung des neuen Teacher-Ziels auf dem Server (reine CPU-Arbeit, keine GPU).
+# Eingereicht von moflow_objectives/server/submit_cross90.sh vor den Variantenjobs; diese
+# starten erst, wenn dieser Job erfolgreich endet (afterok).
+#
+# Misst am alten Teacher des Datensatzes, wie groß die neuen Terme im Verhältnis zur
+# Regression sind, und leitet daraus die Gewichte ab (wie am 03.11. für bi2009, siehe
+# moflow_objectives/calibrate.py). Die Kontaktgrenze kommt aus den Trainingsdaten
+# (1-%-Quantil des Abstands zum nächsten Nachbarn). Eine vorhandene Datei wird nie
+# überschrieben.
+
+#SBATCH --job-name=moflow-obj-kalib
+#SBATCH --output=logs/%x-%j.out
+#SBATCH --time=06:00:00
+#SBATCH --mem=32G
+#SBATCH --cpus-per-task=16
+#SBATCH --mail-type=FAIL
+
+set -eo pipefail
+
+: "${SUBSET:?SUBSET fehlt (z. B. cross90)}"
+: "${RUNTIME:?RUNTIME fehlt}"
+: "${INIT_CHECKPOINT:?INIT_CHECKPOINT fehlt (alter Teacher)}"
+: "${CALIBRATION:?CALIBRATION fehlt (Zieldatei)}"
+PROJECT_DIR="/work/${USER}/MoFlow"
+ENV_DIR="/work/${USER}/moflow-env"
+DATA_DIR="${DATA_DIR:-${RUNTIME}/data/moflow_${SUBSET}}"
+BATCHES="${BATCHES:-100}"
+
+cd "${PROJECT_DIR}"
+mkdir -p logs
+
+if [[ -e "${CALIBRATION}" ]]; then
+  echo "Kalibrierung gibt es schon: ${CALIBRATION} (wird nie überschrieben)" >&2
+  exit 1
+fi
+for required in \
+  "${RUNTIME}/moflow_official/fm_juelich.py" \
+  "${RUNTIME}/checksums.sha256" \
+  "${DATA_DIR}/original/${SUBSET}/${SUBSET}_train.pkl" \
+  "${INIT_CHECKPOINT}" \
+  "moflow_objectives/calibrate.py"; do
+  if [[ ! -f "${required}" ]]; then
+    echo "Fehlende Voraussetzung: ${required}" >&2
+    exit 1
+  fi
+done
+
+eval "$(conda shell.bash hook)"
+conda activate "${ENV_DIR}"
+
+export PYTHONUNBUFFERED=1
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-4}"
+export MPLCONFIGDIR="${PROJECT_DIR}/.mpl-cache"
+export MOFLOW_OFFICIAL_DIR="${RUNTIME}/moflow_official"
+mkdir -p "${MPLCONFIGDIR}" "$(dirname "${CALIBRATION}")"
+
+echo "Kalibrierung ${SUBSET}: alter Teacher ${INIT_CHECKPOINT}, ${BATCHES} Batches"
+echo "Host: $(hostname)   Job: ${SLURM_JOB_ID:-lokal}   Start: $(date -Is)"
+(cd "${RUNTIME}" && sha256sum --quiet -c checksums.sha256)
+
+python -m moflow_objectives.calibrate \
+  --checkpoint "${INIT_CHECKPOINT}" \
+  --data-dir "${DATA_DIR}" \
+  --subset "${SUBSET}" \
+  --batches "${BATCHES}" \
+  --t-power 0 \
+  --num-threads "${OMP_NUM_THREADS}" \
+  --output "${CALIBRATION}"
+
+# Plausibilität: Ohne endliche, positive Gewichte und eine sinnvolle Kontaktgrenze endet der
+# Job mit Fehler, und die Variantenjobs starten nicht.
+python - "${CALIBRATION}" <<'PY'
+import json, math, sys
+calibration = json.load(open(sys.argv[1], encoding="utf-8"))
+weights = calibration["weights"]
+radius = float(calibration["contact_radius_m"])
+problems = [name for name, value in weights.items() if not (math.isfinite(value) and 0 < value < 10)]
+if not 0.1 <= radius <= 0.4:
+    problems.append(f"Kontaktgrenze {radius:.3f} m")
+print(f"Kontaktgrenze {radius:.4f} m; Gewichte " + ", ".join(f"{k} {v:.4f}" for k, v in weights.items()))
+print("Kontaktanteil Teacher {:.1%}, echt {:.1%}".format(calibration["samples"]["contact_share_model"],
+                                                         calibration["samples"]["contact_share_real"]))
+if problems:
+    sys.exit("Kalibrierung unplausibel: " + ", ".join(problems))
+PY
+
+echo "Fertig: $(date -Is)"

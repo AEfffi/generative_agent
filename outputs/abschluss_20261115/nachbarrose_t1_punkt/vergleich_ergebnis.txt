@@ -1,0 +1,84 @@
+„Nur letzter Punkt“ (nachbarrose_t1_punkt) gegen „ganze Bahn“ (Lauf vom 25.11.), dieselben 63 val-Szenen (0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90, 96, 102, 108, 114, 120, 126, 132, 138, 144, 150, 156, 162, 168, 174, 180, 186, 192, 198, 204, 210, 216, 222, 228, 234, 240, 246, 252, 258, 264, 270, 276, 282, 288, 294, 300, 306, 312, 318, 324, 330, 336, 342, 348, 354, 360, 366, 372), dieselben Zielpersonen und Nachbarn, Antwort von Z bei t+1.
+R1: Hälfte nur bewertet, wenn die Gradientenrichtung gültig ist; Treffer = Richtung ≤ 45° und echt ÷ Gradient ½–2 (Richtung und Stärke auch einzeln). Stärken als Median über die bewerteten Hälften (echt: stärkste gültige Richtung, Gradient: stärkste Richtung der Hälfte).
+
+== Policy s42 ==
+ Weite Hälfte  Art                Paare bewertet Treffer Richtung Stärke   echt mm Grad. mm echt÷Grad.
+  10cm näher   ganze Bahn          3651      95%     90%      91%    99%      0.87     0.72       1.21
+  10cm näher   nur letzter Punkt   3666      99%     88%      89%    98%      1.09     0.87       1.26
+  10cm weiter  ganze Bahn          3644      91%     79%      80%    99%      0.64     0.75       0.85
+  10cm weiter  nur letzter Punkt   3666      97%     77%      78%    99%      0.80     0.88       0.84
+       stärkste gültige Antwort, letzter Punkt ÷ ganze Bahn (Median über 3619 Paare): 1.4; neuer letzter Schritt von N weicht mehr ab als 95 % / 99 % der echten Schritte: 14 % / 4 % der gültigen Schübe (Median 12 cm)
+  30cm näher   ganze Bahn          3862      72%     58%      89%    66%      2.26     1.23       1.73
+  30cm näher   nur letzter Punkt   3952      89%     38%      84%    48%      3.57     1.68       2.02
+  30cm weiter  ganze Bahn          3846      66%     56%      71%    82%      0.98     1.34       0.64
+  30cm weiter  nur letzter Punkt   3948      86%     37%      55%    77%      1.56     1.93       0.68
+       stärkste gültige Antwort, letzter Punkt ÷ ganze Bahn (Median über 3892 Paare): 1.7; neuer letzter Schritt von N weicht mehr ab als 95 % / 99 % der echten Schritte: 94 % / 79 % der gültigen Schübe (Median 31 cm)
+  50cm näher   ganze Bahn          3794      51%     28%      88%    35%      3.62     1.32       2.40
+  50cm näher   nur letzter Punkt   4070      75%     21%      81%    29%      6.31     1.79       3.11
+  50cm weiter  ganze Bahn          3757      48%     23%      70%    42%      0.84     1.46       0.48
+  50cm weiter  nur letzter Punkt   4066      73%     17%      49%    49%      1.73     2.46       0.56
+       stärkste gültige Antwort, letzter Punkt ÷ ganze Bahn (Median über 3934 Paare): 2.1; neuer letzter Schritt von N weicht mehr ab als 95 % / 99 % der echten Schritte: 100 % / 100 % der gültigen Schübe (Median 50 cm)
+   Rangfolge bei 30 cm (622 Zielpersonen mit mindestens 3 Nachbarn über der Messgrenze): wichtigster Nachbar gleich wie bei ganzer Bahn 71 %, Spearman (Median) 0.94
+
+== Social-GRU ==
+ Weite Hälfte  Art                Paare bewertet Treffer Richtung Stärke   echt mm Grad. mm echt÷Grad.
+  10cm näher   ganze Bahn          2865      93%     91%      91%   100%      0.63     0.55       1.12
+  10cm näher   nur letzter Punkt   3121      98%     75%      76%    99%      0.99     0.80       1.18
+  10cm weiter  ganze Bahn          2857      92%     77%      77%   100%      0.52     0.58       0.93
+  10cm weiter  nur letzter Punkt   3121      98%     68%      68%   100%      0.76     0.80       0.98
+       stärkste gültige Antwort, letzter Punkt ÷ ganze Bahn (Median über 2855 Paare): 2.4; neuer letzter Schritt von N weicht mehr ab als 95 % / 99 % der echten Schritte: 14 % / 4 % der gültigen Schübe (Median 12 cm)
+  30cm näher   ganze Bahn          3253      68%     67%      91%    75%      1.53     0.91       1.39
+  30cm näher   nur letzter Punkt   3666      87%     34%      70%    55%      1.79     0.85       1.73
+  30cm weiter  ganze Bahn          3237      67%     55%      66%    86%      0.85     1.09       0.80
+  30cm weiter  nur letzter Punkt   3661      87%     32%      52%    70%      1.00     1.04       0.91
+       stärkste gültige Antwort, letzter Punkt ÷ ganze Bahn (Median über 3280 Paare): 3.1; neuer letzter Schritt von N weicht mehr ab als 95 % / 99 % der echten Schritte: 94 % / 79 % der gültigen Schübe (Median 31 cm)
+  50cm näher   ganze Bahn          3269      50%     50%      92%    56%      2.47     1.04       1.72
+  50cm näher   nur letzter Punkt   3910      74%     18%      68%    36%      2.25     0.62       2.46
+  50cm weiter  ganze Bahn          3242      49%     39%      65%    65%      0.77     1.27       0.65
+  50cm weiter  nur letzter Punkt   3907      74%     17%      51%    41%      0.89     0.92       0.69
+       stärkste gültige Antwort, letzter Punkt ÷ ganze Bahn (Median über 3403 Paare): 3.2; neuer letzter Schritt von N weicht mehr ab als 95 % / 99 % der echten Schritte: 100 % / 100 % der gültigen Schübe (Median 50 cm)
+   Rangfolge bei 30 cm (580 Zielpersonen mit mindestens 3 Nachbarn über der Messgrenze): wichtigster Nachbar gleich wie bei ganzer Bahn 80 %, Spearman (Median) 0.94
+
+== Teacher s42 ==
+ Weite Hälfte  Art                Paare bewertet Treffer Richtung Stärke   echt mm Grad. mm echt÷Grad.
+  10cm näher   ganze Bahn          4801      95%     81%      82%    98%      0.68     0.63       1.05
+  10cm näher   nur letzter Punkt   4803      99%     75%      81%    93%      2.26     1.98       1.10
+  10cm weiter  ganze Bahn          4794      92%     82%      83%    98%      0.64     0.63       0.99
+  10cm weiter  nur letzter Punkt   4803      98%     76%      78%    96%      1.88     1.99       0.94
+       stärkste gültige Antwort, letzter Punkt ÷ ganze Bahn (Median über 4803 Paare): 3.4; neuer letzter Schritt von N weicht mehr ab als 95 % / 99 % der echten Schritte: 14 % / 4 % der gültigen Schübe (Median 12 cm)
+  30cm näher   ganze Bahn          4727      73%     73%      78%    91%      2.24     1.88       1.14
+  30cm näher   nur letzter Punkt   4802      91%     56%      69%    80%      6.91     5.97       1.14
+  30cm weiter  ganze Bahn          4710      67%     73%      77%    93%      1.88     1.89       0.96
+  30cm weiter  nur letzter Punkt   4795      89%     48%      63%    77%      4.72     6.05       0.79
+       stärkste gültige Antwort, letzter Punkt ÷ ganze Bahn (Median über 4792 Paare): 3.1; neuer letzter Schritt von N weicht mehr ab als 95 % / 99 % der echten Schritte: 94 % / 79 % der gültigen Schübe (Median 31 cm)
+  50cm näher   ganze Bahn          4512      52%     67%      77%    85%      3.87     3.09       1.20
+  50cm näher   nur letzter Punkt   4795      78%     44%      61%    71%     11.32    10.16       1.08
+  50cm weiter  ganze Bahn          4477      48%     66%      73%    87%      2.88     3.10       0.90
+  50cm weiter  nur letzter Punkt   4791      75%     34%      57%    61%      6.40    10.20       0.63
+       stärkste gültige Antwort, letzter Punkt ÷ ganze Bahn (Median über 4704 Paare): 3.0; neuer letzter Schritt von N weicht mehr ab als 95 % / 99 % der echten Schritte: 100 % / 100 % der gültigen Schübe (Median 50 cm)
+   Rangfolge bei 30 cm (633 Zielpersonen mit mindestens 3 Nachbarn über der Messgrenze): wichtigster Nachbar gleich wie bei ganzer Bahn 37 %, Spearman (Median) 0.60
+
+== Student ==
+ Weite Hälfte  Art                Paare bewertet Treffer Richtung Stärke   echt mm Grad. mm echt÷Grad.
+  10cm näher   ganze Bahn          4801      94%     85%      85%    99%      0.44     0.41       1.05
+  10cm näher   nur letzter Punkt   4803      99%     71%      79%    89%      1.73     1.54       1.09
+  10cm weiter  ganze Bahn          4794      91%     83%      83%   100%      0.41     0.41       0.99
+  10cm weiter  nur letzter Punkt   4803      98%     73%      76%    96%      1.41     1.54       0.95
+       stärkste gültige Antwort, letzter Punkt ÷ ganze Bahn (Median über 4803 Paare): 4.1; neuer letzter Schritt von N weicht mehr ab als 95 % / 99 % der echten Schritte: 14 % / 4 % der gültigen Schübe (Median 12 cm)
+  30cm näher   ganze Bahn          4727      72%     78%      80%    96%      1.45     1.24       1.13
+  30cm näher   nur letzter Punkt   4802      91%     53%      69%    78%      5.11     4.61       1.12
+  30cm weiter  ganze Bahn          4710      66%     76%      77%    97%      1.14     1.19       0.97
+  30cm weiter  nur letzter Punkt   4795      88%     47%      61%    77%      3.50     4.63       0.79
+       stärkste gültige Antwort, letzter Punkt ÷ ganze Bahn (Median über 4792 Paare): 3.8; neuer letzter Schritt von N weicht mehr ab als 95 % / 99 % der echten Schritte: 94 % / 79 % der gültigen Schübe (Median 31 cm)
+  50cm näher   ganze Bahn          4512      51%     71%      79%    89%      2.49     1.98       1.21
+  50cm näher   nur letzter Punkt   4795      79%     45%      65%    70%      8.35     7.83       1.04
+  50cm weiter  ganze Bahn          4477      48%     70%      75%    92%      1.69     1.86       0.92
+  50cm weiter  nur letzter Punkt   4791      75%     34%      56%    61%      4.64     7.70       0.63
+       stärkste gültige Antwort, letzter Punkt ÷ ganze Bahn (Median über 4704 Paare): 3.6; neuer letzter Schritt von N weicht mehr ab als 95 % / 99 % der echten Schritte: 100 % / 100 % der gültigen Schübe (Median 50 cm)
+   Rangfolge bei 30 cm (633 Zielpersonen mit mindestens 3 Nachbarn über der Messgrenze): wichtigster Nachbar gleich wie bei ganzer Bahn 35 %, Spearman (Median) 0.61
+
+Prüfungen (beide Läufe rechnen Grundlauf, Weglassen und Gradient gleich; nur der Schub unterscheidet sich):
+  Policy s42: 63 Szenen; gegen den Lauf vom 25.11.: Grundlauf 0.00 µm, Weglassen 0.00 µm, Gradient J 0.0e+00, Gültigkeit „ganze Bahn“ wie erster_blick in allen Fällen: True
+  Social-GRU: 63 Szenen; gegen den Lauf vom 25.11.: Grundlauf 0.00 µm, Weglassen 0.00 µm, Gradient J 0.0e+00, Gültigkeit „ganze Bahn“ wie erster_blick in allen Fällen: True
+  Teacher s42: 63 Szenen; gegen den Lauf vom 25.11.: Grundlauf 0.00 µm, Weglassen 0.00 µm, Gradient J 0.0e+00, Gültigkeit „ganze Bahn“ wie erster_blick in allen Fällen: True
+  Student: 63 Szenen; gegen den Lauf vom 25.11.: Grundlauf 0.00 µm, Weglassen 0.00 µm, Gradient J 0.0e+00, Gültigkeit „ganze Bahn“ wie erster_blick in allen Fällen: True

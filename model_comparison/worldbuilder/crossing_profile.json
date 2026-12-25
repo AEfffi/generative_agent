@@ -1,0 +1,165 @@
+{
+  "train_sha256": "21f39fcb6e8854f71e93bbfa7cbfd6bea3110ce1620716cf18c4aa2b50a6f9a1",
+  "scenes": 10135,
+  "context": {
+    "subset": "cross90",
+    "label": "Juelich-Kreuzung 2013 (90 Grad, Varianten A-G)",
+    "dt": 0.4,
+    "past_frames": 8,
+    "future_frames": 12,
+    "bounds": [
+      -7.450200080871582,
+      7.849999904632568,
+      -6.52239990234375,
+      8.503999710083008
+    ],
+    "walls": null,
+    "speed_median": 0.39639151096343994,
+    "speed_p25": 0.22798742353916168,
+    "speed_p95": 1.3199063539505005,
+    "nn_p1": 0.21703378856182098,
+    "nn_p5": 0.26449209451675415,
+    "nn_median": 0.45465460419654846,
+    "share_standing": 0.11931762099266052,
+    "track_noise_sigma": 0.048450228625818235,
+    "wall_span": null
+  },
+  "normalization": {
+    "position_min": [
+      -7.450200080871582,
+      -6.52239990234375
+    ],
+    "position_max": [
+      7.849999904632568,
+      8.503999710083008
+    ],
+    "velocity_min": [
+      -12.836999893188477,
+      -29.642499923706055
+    ],
+    "velocity_max": [
+      15.649499893188477,
+      23.71299934387207
+    ],
+    "source": "JuelichDataset(train).past_traj_min/max, Kanaele 0-1 und 4-5"
+  },
+  "baseline": {
+    "persons": 412874,
+    "wall_y": null,
+    "wall_span": null,
+    "wall_clearance_m": null,
+    "accel_median": 0.5343718998557632,
+    "accel_limit": 1.3149802478828048,
+    "reversal_rate": 0.024465409139496172,
+    "stop_rate": 0.08321323541142624,
+    "walkers": 376082,
+    "standing": 36792,
+    "start_rate": 0.5121765601217656
+  },
+  "reference_label": "cross90, Trainingssplit",
+  "reference_count": 46782,
+  "models": {
+    "moflow_teacher": {
+      "label": "MoFlow Teacher V0 (altes Ziel)",
+      "kind": "teacher",
+      "files": [
+        "outputs/moflow_objectives/cross90_20261108/teacher_V0/V0_FM_S10_log_m-0.5_s1.5_dire_drop_emb_m0.5_k20.0_IS_TN_NN_B_REG_M_cross90_min_max_LR0.0001_WD0.01_CLS_1.0_BS2_EP50/models/checkpoint_best_avg.pt"
+      ],
+      "sha256": "73063227441c875ffd621dd0db287109f7000f4aad31e7df67434bc3207135f2",
+      "data_directory": "data/interim/moflow_cross90",
+      "train_snapshot_sha256": "21f39fcb6e8854f71e93bbfa7cbfd6bea3110ce1620716cf18c4aa2b50a6f9a1",
+      "samples": 20,
+      "training_summary": "V0: altes Ziel (Kontrolle) · 50 Epochen von Grund auf auf allen 10 135 Trainingsszenen · bester Stand (mittlerer Fehler) Epoche 42: JADE_avg 0.525 m, Kontakt unter 0,217 m 35.1 % (echt 5.4 %)"
+    },
+    "moflow_teacher_v2": {
+      "label": "MoFlow Teacher V2",
+      "kind": "teacher",
+      "files": [
+        "outputs/moflow_objectives/cross90_20261108/teacher_V2/V2_FM_S10_log_m-0.5_s1.5_dire_drop_emb_m0.5_k20.0_IS_TN_NN_B_REG_M_cross90_min_max_LR0.0001_WD0.01_CLS_1.0_BS2_EP50/models/checkpoint_best_avg.pt"
+      ],
+      "sha256": "bcd1e4132a322b3e5f4f22043b9866258a6a565b66952450a561337fc9da408a",
+      "data_directory": "data/interim/moflow_cross90",
+      "train_snapshot_sha256": "21f39fcb6e8854f71e93bbfa7cbfd6bea3110ce1620716cf18c4aa2b50a6f9a1",
+      "samples": 20,
+      "training_summary": "V2: Kollision + Energy-Score · 50 Epochen von Grund auf auf allen 10 135 Trainingsszenen · bester Stand (mittlerer Fehler) Epoche 12: JADE_avg 0.552 m, Kontakt unter 0,217 m 10.2 % (echt 5.4 %)"
+    },
+    "moflow_teacher_v3": {
+      "label": "MoFlow Teacher V3",
+      "kind": "teacher",
+      "files": [
+        "outputs/moflow_objectives/cross90_20261108/teacher_V3/V3_FM_S10_log_m-0.5_s1.5_dire_drop_emb_m0.5_k20.0_IS_TN_NN_B_REG_M_cross90_min_max_LR0.0001_WD0.01_CLS_1.0_BS2_EP50/models/checkpoint_best_avg.pt"
+      ],
+      "sha256": "dacb34f7fb9b36f51c9b16e106926bc9673ff9571beca13006b73f154a3fc4e3",
+      "data_directory": "data/interim/moflow_cross90",
+      "train_snapshot_sha256": "21f39fcb6e8854f71e93bbfa7cbfd6bea3110ce1620716cf18c4aa2b50a6f9a1",
+      "samples": 20,
+      "training_summary": "V3: Kollision + Energy-Score + Kinematik · 50 Epochen von Grund auf auf allen 10 135 Trainingsszenen · bester Stand (mittlerer Fehler) Epoche 10: JADE_avg 0.637 m, Kontakt unter 0,217 m 5.4 % (echt 5.4 %)"
+    },
+    "moflow_teacher_f3": {
+      "label": "MoFlow Teacher F3",
+      "kind": "teacher",
+      "files": [
+        "outputs/moflow_objectives/cross90_20261108/teacher_F3/F3_FM_S10_log_m-0.5_s1.5_dire_drop_emb_m0.5_k20.0_IS_TN_NN_B_REG_M_cross90_min_max_LR3e-05_WD0.01_CLS_1.0_BS2_EP16/models/checkpoint_best_avg.pt"
+      ],
+      "sha256": "9cec392e972047a6fd6ec9c0976f045c5b67e8af50a222c84ae2b2143bf589dc",
+      "data_directory": "data/interim/moflow_cross90",
+      "train_snapshot_sha256": "21f39fcb6e8854f71e93bbfa7cbfd6bea3110ce1620716cf18c4aa2b50a6f9a1",
+      "samples": 20,
+      "training_summary": "F3: Feinabstimmung mit Kollision, Energy-Score, Kinematik · 16 Epochen ab dem Kreuzungs-Teacher vom 02.11. auf allen 10 135 Trainingsszenen · bester Stand (mittlerer Fehler) Epoche 4: JADE_avg 0.538 m, Kontakt unter 0,217 m 10.7 % (echt 5.4 %)"
+    },
+    "moflow_teacher_v1": {
+      "label": "MoFlow Teacher V1",
+      "kind": "teacher",
+      "files": [
+        "outputs/moflow_objectives/cross90_20261108/teacher_V1/V1_FM_S10_log_m-0.5_s1.5_dire_drop_emb_m0.5_k20.0_IS_TN_NN_B_REG_M_cross90_min_max_LR0.0001_WD0.01_CLS_1.0_BS2_EP50/models/checkpoint_best_avg.pt"
+      ],
+      "sha256": "4772fd0c0fd523ed8cc9ff3f2d85e9a6a5bb37dbda45c587f8a68d121d4df8b1",
+      "data_directory": "data/interim/moflow_cross90",
+      "train_snapshot_sha256": "21f39fcb6e8854f71e93bbfa7cbfd6bea3110ce1620716cf18c4aa2b50a6f9a1",
+      "samples": 20,
+      "training_summary": "V1: Kollision je Person · 50 Epochen von Grund auf auf allen 10 135 Trainingsszenen · bester Stand (mittlerer Fehler) Epoche 4: JADE_avg 1.284 m, Kontakt unter 0,217 m 1.6 % (echt 5.4 %)"
+    },
+    "moflow_teacher_f1": {
+      "label": "MoFlow Teacher F1",
+      "kind": "teacher",
+      "files": [
+        "outputs/moflow_objectives/cross90_20261108/teacher_F1/F1_FM_S10_log_m-0.5_s1.5_dire_drop_emb_m0.5_k20.0_IS_TN_NN_B_REG_M_cross90_min_max_LR3e-05_WD0.01_CLS_1.0_BS2_EP16/models/checkpoint_best_avg.pt"
+      ],
+      "sha256": "41c2fdc9b732fa29d1a087043599c7cb147a685169e953a6f5a9f886fc648297",
+      "data_directory": "data/interim/moflow_cross90",
+      "train_snapshot_sha256": "21f39fcb6e8854f71e93bbfa7cbfd6bea3110ce1620716cf18c4aa2b50a6f9a1",
+      "samples": 20,
+      "training_summary": "F1: Feinabstimmung mit Kollision · 16 Epochen ab dem Kreuzungs-Teacher vom 02.11. auf allen 10 135 Trainingsszenen · bester Stand (mittlerer Fehler) Epoche 2: JADE_avg 1.059 m, Kontakt unter 0,217 m 2.4 % (echt 5.4 %)"
+    },
+    "simple_gru": {
+      "label": "Social-GRU mit Paargewicht",
+      "format": "simple_social_step/v1",
+      "files": [
+        "downloads/crossing90/completed_grus_20261102.T7gkP9RM/full_simple_gru_seed42/models/simple_gru/full_seed42/checkpoint_best.pt",
+        "outputs/crossing90/point_gradients_crossing_pair_F_20261103/simple_gru/checkpoint_used.pt"
+      ],
+      "sha256": "ac60be265733315f98846606c5af74a4de149964f8477e22888cbd479390dd12",
+      "training_updates_done": 126700
+    },
+    "gru": {
+      "label": "Social-GRU Codex",
+      "format": "social_gru_codex/v1",
+      "files": [
+        "downloads/crossing90/completed_grus_20261102.T7gkP9RM/full_social_gru_seed42/models/social_gru/full_seed42/checkpoint_best.pt",
+        "outputs/crossing90/point_gradients_crossing_pair_F_20261103/social_gru/checkpoint_used.pt"
+      ],
+      "sha256": "32862e2e32a2b482e7489f670eb160378bbf88b3728015d482521f0ed808d106",
+      "training_updates_done": 126700
+    },
+    "spdiff": {
+      "label": "SPDiff",
+      "format": "spdiff_baseline/v1",
+      "files": [
+        "downloads/crossing90/spdiff_after_24h_nvztx8j8/outputs/crossing90/full_spdiff_seed42/models/spdiff/full_seed42/checkpoint_best.pt",
+        "outputs/crossing90/point_gradients_crossing_pair_F_20261103/spdiff/checkpoint_used.pt"
+      ],
+      "sha256": "e41f3f7676da78ca4d760675f48278e64d05b7a2ed754271abd5c2e794b38d37",
+      "training_updates_done": null
+    }
+  }
+}

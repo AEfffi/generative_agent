@@ -1,0 +1,75 @@
+#!/bin/bash --login
+# Trainiert einen Lauf des Ego-Agenten mit Flow Matching (agent_flow) auf bi2009.
+# Eingereicht von agent_flow/server/submit.sh mit
+#   RUN_DIR      Zielordner des Laufs (Pflicht)
+#   VARIANT      V1 (Transformer + Flow), V2 (Transformer + fester Kopf), V3 (Policy-Kern + Flow)
+#   SEED, EPOCHS, VAL_EVERY, VAL_WORLDS, LR, WEIGHT_DECAY, T_SCHEDULE, T_MEAN, T_STD, DRAWS, DEVICE, RESUME=1
+#   EXTRA_ARGS   weitere Schalter für agent_flow.run_train, unverändert durchgereicht
+# Benutzt die auf dem Server vorhandenen Pakete agent_based_pedestrians (Szenen, Ego-Anker, Vorrücken),
+# moflow_objectives und die eingefrorene Kopie von moflow_official (Datenlader, Min-Max) sowie die Szenen unter
+# data/interim/moflow_bi2009. Ausgewertet wird danach lokal.
+
+#SBATCH --job-name=agent-flow
+#SBATCH --output=logs/%x-%j.out
+#SBATCH --time=10:00:00
+#SBATCH --mem=24G
+#SBATCH --cpus-per-task=4
+#SBATCH --gres=gpu:1,gpu_mem:12G,ccc:75
+#SBATCH --mail-type=END,FAIL
+
+set -eo pipefail
+
+: "${RUN_DIR:?RUN_DIR fehlt}"
+: "${VARIANT:?VARIANT fehlt (V1, V2 oder V3)}"
+PROJECT_DIR="/work/${USER}/MoFlow"
+ENV_DIR="/work/${USER}/moflow-env"
+DATA="data/interim/moflow_bi2009/original/bi2009"
+
+cd "${PROJECT_DIR}"
+mkdir -p logs
+for split in train val; do
+  if [[ ! -f "${DATA}/bi2009_${split}.pkl" ]]; then
+    echo "Fehlende Voraussetzung: ${DATA}/bi2009_${split}.pkl" >&2
+    exit 1
+  fi
+done
+
+eval "$(conda shell.bash hook)"
+conda activate "${ENV_DIR}"
+module load cuda/13.0.1
+
+export PYTHONUNBUFFERED=1
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
+export MPLCONFIGDIR="${PROJECT_DIR}/.mpl-cache"
+# Datenlader wie bei den Teacher- und Policy-Läufen: die zuletzt hochgeladene, eingefrorene Kopie von moflow_official.
+if [[ -d "${PROJECT_DIR}/moflow_objectives_runtime/moflow_official" ]]; then
+  export MOFLOW_OFFICIAL_DIR="${PROJECT_DIR}/moflow_objectives_runtime/moflow_official"
+fi
+mkdir -p "${MPLCONFIGDIR}"
+
+echo "Ego-Agent mit Flow Matching: Variante ${VARIANT}, Seed ${SEED:-42}, Epochen ${EPOCHS:-96}"
+echo "Host: $(hostname)   Job: ${SLURM_JOB_ID:-lokal}   Start: $(date -Is)"
+python --version
+nvidia-smi --query-gpu=name,memory.total --format=csv || true
+
+RESUME_FLAG=""
+[[ "${RESUME:-0}" == "1" ]] && RESUME_FLAG="--resume"
+
+# shellcheck disable=SC2086  # EXTRA_ARGS soll in einzelne Schalter zerfallen
+python -m agent_flow.run_train \
+  --variant "${VARIANT}" \
+  --seed "${SEED:-42}" \
+  --epochs "${EPOCHS:-96}" \
+  --val-every "${VAL_EVERY:-8}" \
+  --val-worlds "${VAL_WORLDS:-5}" \
+  --learning-rate "${LR:-5e-4}" \
+  --weight-decay "${WEIGHT_DECAY:-0.01}" \
+  --t-schedule "${T_SCHEDULE:-uniform}" \
+  --t-mean "${T_MEAN:-0.0}" \
+  --t-std "${T_STD:-1.0}" \
+  --draws "${DRAWS:-8}" \
+  --device "${DEVICE:-cuda}" \
+  --num-threads "${SLURM_CPUS_PER_TASK:-4}" \
+  --run-dir "${RUN_DIR}" ${EXTRA_ARGS:-} ${RESUME_FLAG}
+
+echo "Ende: $(date -Is)"

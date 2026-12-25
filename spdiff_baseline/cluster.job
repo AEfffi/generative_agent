@@ -1,0 +1,147 @@
+#!/bin/bash --login
+# Separates SPDiff-Training im vorhandenen MoFlow-Checkout. Schreibt nur nach
+# outputs/spdiff_baseline/<RUN_NAME>; MoFlow- und Social-GRU-Dateien, -Laeufe und
+# -Checkpoints werden nur gelesen. Normalerweise ueber
+# spdiff_baseline/submit_server.sh einreichen.
+#
+# Variablen: PROFILE (smoke|pilot|full), CONFIG (leer = spdiff_baseline/config.yaml,
+# sonst z. B. spdiff_baseline/config_v2.yaml; beim Fortsetzen dieselbe), RUN_NAME, SEED, DEVICE, RESUME=1,
+# ANALYSIS_ONLY=1, FINAL_TEST=1 (zusaetzlich Test), EVAL_PARTIAL=1 (auch einen
+# unvollstaendigen Lauf auswerten), MAX_MINUTES (Trainingszeit dieses Aufrufs,
+# sonst Wert des Profils), GRU_CHECKPOINT, MOFLOW_CHECKPOINT, MOFLOW_KIND,
+# DATA_DIR und DATA_SUBSET (vorbereitete Szenen-Pickles, Standard bi2009; andere
+# Datensaetze mit scripts/prepare_dataset.py bauen und vorher hochladen).
+#SBATCH --job-name=spdiff-baseline
+#SBATCH --output=logs/spdiff-baseline-%j.out
+#SBATCH --time=14:00:00
+#SBATCH --mem=32G
+#SBATCH --cpus-per-task=4
+#SBATCH --gres=gpu:1,gpu_mem:12G,ccc:75
+#SBATCH --mail-type=END,FAIL
+
+set -eo pipefail
+PROJECT_DIR="${MOFLOW_REMOTE_DIR:-/work/${USER}/MoFlow}"
+ENV_DIR="${MOFLOW_ENV_DIR:-/work/${USER}/moflow-env}"
+PROFILE="${PROFILE:-full}"
+SEED="${SEED:-42}"
+RUN_NAME="${RUN_NAME:-${PROFILE}_seed${SEED}}"
+DEVICE="${DEVICE:-cuda}"
+RESUME="${RESUME:-0}"
+ANALYSIS_ONLY="${ANALYSIS_ONLY:-0}"
+FINAL_TEST="${FINAL_TEST:-0}"
+EVAL_PARTIAL="${EVAL_PARTIAL:-0}"
+MAX_MINUTES="${MAX_MINUTES:-}"
+GRU_CHECKPOINT="${GRU_CHECKPOINT:-outputs/simple_social_step/full_pairgate_seed42/checkpoint_best.pt}"
+MOFLOW_CHECKPOINT="${MOFLOW_CHECKPOINT:-}"
+MOFLOW_KIND="${MOFLOW_KIND:-student}"
+DATA_DIR="${DATA_DIR:-data/interim/moflow_bi2009}"
+DATA_SUBSET="${DATA_SUBSET:-bi2009}"
+CONFIG="${CONFIG:-}"
+
+[[ "${RUN_NAME}" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "Ungültiger RUN_NAME" >&2; exit 2; }
+[[ -z "${CONFIG}" || "${CONFIG}" =~ ^spdiff_baseline/[A-Za-z0-9_.-]+\.yaml$ ]] || { echo "Ungültige CONFIG" >&2; exit 2; }
+[[ "${SEED}" =~ ^[0-9]+$ ]] || { echo "Ungültiger SEED" >&2; exit 2; }
+[[ -z "${MAX_MINUTES}" || "${MAX_MINUTES}" =~ ^[0-9]+$ ]] || { echo "MAX_MINUTES muss eine ganze Zahl sein" >&2; exit 2; }
+case "${PROFILE}" in smoke|pilot|full) ;; *) echo "Ungültiges PROFILE" >&2; exit 2 ;; esac
+case "${MOFLOW_KIND}" in student|teacher) ;; *) echo "Ungültiges MOFLOW_KIND" >&2; exit 2 ;; esac
+[[ "${DATA_DIR}" =~ ^[A-Za-z0-9_./-]+$ && "${DATA_SUBSET}" =~ ^[A-Za-z0-9_]+$ ]] || { echo "Ungültiges DATA_DIR oder DATA_SUBSET" >&2; exit 2; }
+for flag in "${RESUME}" "${ANALYSIS_ONLY}" "${FINAL_TEST}" "${EVAL_PARTIAL}"; do
+  [[ "${flag}" =~ ^[01]$ ]] || { echo "Flags müssen 0 oder 1 sein" >&2; exit 2; }
+done
+cd "${PROJECT_DIR}"
+PYTHON="${ENV_DIR}/bin/python"
+test -x "${PYTHON}"
+if [ -n "${CONFIG}" ]; then
+  test -f "${CONFIG}" || { echo "CONFIG fehlt auf dem Server: ${CONFIG}" >&2; exit 1; }
+fi
+RUN_DIR="outputs/spdiff_baseline/${RUN_NAME}"
+DATA_ARGS=(--data-dir "${DATA_DIR}" --subset "${DATA_SUBSET}")
+for split in train val; do
+  test -f "${DATA_DIR}/original/${DATA_SUBSET}/${DATA_SUBSET}_${split}.pkl" || {
+    echo "Vorhandene Jülich-Daten fehlen: ${split} (${DATA_DIR}, ${DATA_SUBSET}). Es wurden keine Dateien ersetzt." >&2
+    exit 1
+  }
+done
+if [ "${FINAL_TEST}" = 1 ]; then
+  test -f "${DATA_DIR}/original/${DATA_SUBSET}/${DATA_SUBSET}_test.pkl"
+fi
+
+eval "$(conda shell.bash hook)"
+conda activate "${ENV_DIR}"
+if [ "${DEVICE}" = cuda ]; then
+  module load cuda/13.0.1
+  nvidia-smi
+fi
+export PYTHONUNBUFFERED=1
+export PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-4}"
+
+echo "SPDiff: ${RUN_NAME}, Profil ${PROFILE}, Konfiguration ${CONFIG:-spdiff_baseline/config.yaml}, Seed ${SEED}, Gerät ${DEVICE}, RESUME=${RESUME}, ANALYSIS_ONLY=${ANALYSIS_ONLY}, Daten ${DATA_DIR} (${DATA_SUBSET})"
+"${PYTHON}" -m pytest spdiff_baseline/tests -q -p no:cacheprovider
+if [ "${ANALYSIS_ONLY}" != 1 ]; then
+  TRAIN_ARGS=(--profile "${PROFILE}" --run-name "${RUN_NAME}" --seed "${SEED}" --device "${DEVICE}" "${DATA_ARGS[@]}")
+  if [ -n "${CONFIG}" ]; then
+    TRAIN_ARGS+=(--config "${CONFIG}")
+  fi
+  if [ -n "${MAX_MINUTES}" ]; then
+    TRAIN_ARGS+=(--max-minutes "${MAX_MINUTES}")
+  fi
+  if [ "${RESUME}" = 1 ]; then
+    test -f "${RUN_DIR}/checkpoint_last.pt" || {
+      echo "Fortsetzungscheckpoint fehlt: ${RUN_DIR}/checkpoint_last.pt" >&2
+      exit 1
+    }
+    TRAIN_ARGS+=(--resume "${RUN_DIR}/checkpoint_last.pt")
+  elif [ -e "${RUN_DIR}" ]; then
+    echo "Lauf existiert bereits: ${RUN_DIR}. Neuer RUN_NAME oder RESUME=1 erforderlich." >&2
+    exit 1
+  fi
+  "${PYTHON}" -m spdiff_baseline.train "${TRAIN_ARGS[@]}"
+fi
+test -f "${RUN_DIR}/checkpoint_best.pt"
+
+# Ein durch das Zeitlimit beendeter Lauf wird nicht ausgewertet: Er mit RESUME=1
+# fortsetzen. Sonst stünde ein halb trainiertes Modell im Dreiervergleich.
+STOP_REASON="fehlt"
+if [ -f "${RUN_DIR}/run_manifest.json" ]; then
+  STOP_REASON="$("${PYTHON}" -c 'import json, sys; print(json.load(open(sys.argv[1]))["stop_reason"])' "${RUN_DIR}/run_manifest.json")"
+fi
+if [ "${STOP_REASON}" != "planned training completed" ] && [ "${EVAL_PARTIAL}" != 1 ]; then
+  echo "Training nicht vollständig beendet (${STOP_REASON}). Keine Auswertung."
+  echo "Fortsetzen: RESUME=1 für ${RUN_NAME}. Nur Zwischenstand auswerten: EVAL_PARTIAL=1 mit ANALYSIS_ONLY=1."
+  exit 0
+fi
+
+# Das Referenzmodell wird nur gelesen; ohne eindeutigen Treffer bleibt es bei der SPDiff-Einzelauswertung.
+# Die automatische Suche gilt nur fuer bi2009; fuer andere Daten MOFLOW_CHECKPOINT angeben.
+if [ -z "${MOFLOW_CHECKPOINT}" ] && [ "${DATA_SUBSET}" = bi2009 ]; then
+  shopt -s nullglob
+  if [ "${MOFLOW_KIND}" = student ]; then
+    candidates=(outputs/bi2009_ar_hier_v2_12g_m8/imle_bi2009/*/models/checkpoint_best.pt)
+  else
+    candidates=(outputs/bi2009_ar_hier_v2_12g_m8/cor_fm_bi2009/*/models/checkpoint_best.pt)
+  fi
+  shopt -u nullglob
+  if [ "${#candidates[@]}" = 1 ]; then MOFLOW_CHECKPOINT="${candidates[0]}"; fi
+fi
+
+# Jede Analyse bekommt ein eigenes Verzeichnis, auch beim Fortsetzen.
+ANALYSIS_TAG="${SLURM_JOB_ID:-manual}_$(date -u +%Y%m%dT%H%M%S)"
+SPLITS=(val)
+if [ "${FINAL_TEST}" = 1 ]; then SPLITS+=(test); fi
+for split in "${SPLITS[@]}"; do
+  if [ -n "${MOFLOW_CHECKPOINT}" ] && [ -f "${MOFLOW_CHECKPOINT}" ] && [ -f "${GRU_CHECKPOINT}" ]; then
+    "${PYTHON}" -m spdiff_baseline.compare \
+      --spdiff-checkpoint "${RUN_DIR}/checkpoint_best.pt" \
+      --gru-checkpoint "${GRU_CHECKPOINT}" --moflow-checkpoint "${MOFLOW_CHECKPOINT}" \
+      --moflow-kind "${MOFLOW_KIND}" --split "${split}" --device "${DEVICE}" \
+      --data-dir "${DATA_DIR}" \
+      --output-dir "${RUN_DIR}/comparison_${split}_${ANALYSIS_TAG}"
+  else
+    "${PYTHON}" -m spdiff_baseline.evaluate \
+      --checkpoint "${RUN_DIR}/checkpoint_best.pt" --split "${split}" --device "${DEVICE}" "${DATA_ARGS[@]}" \
+      --output-dir "${RUN_DIR}/eval_${split}_${ANALYSIS_TAG}"
+    echo "SPDiff ausgewertet. Für den Dreiervergleich fehlt GRU_CHECKPOINT (${GRU_CHECKPOINT}) oder MOFLOW_CHECKPOINT (${MOFLOW_CHECKPOINT:-nicht eindeutig gefunden})."
+  fi
+done
+echo "Ergebnisse: ${PROJECT_DIR}/${RUN_DIR}"

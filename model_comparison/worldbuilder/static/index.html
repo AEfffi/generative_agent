@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weltbaukasten</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%224%22 cy=%228%22 r=%223%22 fill=%22%231f5f8b%22/%3E%3Ccircle cx=%2212%22 cy=%228%22 r=%223%22 fill=%22%23c0392b%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/maps.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Weltbaukasten</h1>
+      <span id="dataset-label" class="muted">lädt …</span>
+    </div>
+    <p class="tagline">Begegnungen von Hand bauen und sehen, wohin die Modelle die Personen schicken.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <label class="field">
+        <span>Karte</span>
+        <select id="map-select" disabled></select>
+      </label>
+      <p id="map-note" class="hint" hidden></p>
+      <details open>
+        <summary>1 · Vorlage</summary>
+        <label class="field">
+          <span>Art der Begegnung</span>
+          <select id="preset-select"></select>
+        </label>
+        <p id="preset-description" class="hint"></p>
+        <div id="preset-params" class="params"></div>
+        <button id="apply-preset" type="button">Vorlage einsetzen</button>
+        <p class="hint">Ersetzt die Szene. Danach lassen sich Personen frei ziehen oder in der Tabelle ändern.</p>
+      </details>
+
+      <details open>
+        <summary>2 · Szene</summary>
+        <label class="field">
+          <span>Name</span>
+          <input id="scene-name" type="text" maxlength="60">
+        </label>
+        <div class="table-wrap">
+          <table id="persons" class="persons">
+            <thead>
+              <tr>
+                <th title="Ausgewertete Person">Ziel</th>
+                <th title="Gegenüber, an dem die Seite gemessen wird">Gegen&shy;über</th>
+                <th>Name</th>
+                <th>x [m]</th>
+                <th>y [m]</th>
+                <th>vx [m/s]</th>
+                <th>vy [m/s]</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <label class="check">
+          <input id="no-partner" type="radio" name="partner" value="">
+          <span>kein Gegenüber</span>
+        </label>
+        <div class="button-row">
+          <button id="add-person" type="button">+ Person</button>
+          <button id="mirror-y" type="button" title="Szene an der Korridormitte spiegeln: links und rechts tauschen">Spiegeln ↕</button>
+          <button id="mirror-x" type="button" title="Szene längs spiegeln: Laufrichtungen umkehren">Spiegeln ↔</button>
+        </div>
+        <label class="check">
+          <input id="screen-auto" type="checkbox" checked>
+          <span>Schirm automatisch (dort, wo sich A und das Gegenüber am nächsten kämen)</span>
+        </label>
+        <label class="field inline">
+          <span>Schirm vor A</span>
+          <input id="screen-distance" type="number" min="0.1" max="10" step="0.05" disabled>
+          <span class="unit">m</span>
+        </label>
+      </details>
+
+      <details open>
+        <summary>3 · Versuch</summary>
+        <div id="model-list" class="models"></div>
+        <div class="grid2">
+          <label class="field">
+            <span>Wiederholungen</span>
+            <input id="repetitions" type="number" min="1" step="1">
+          </label>
+          <label class="field">
+            <span>Seed</span>
+            <input id="seed" type="number" min="0" step="1">
+          </label>
+          <label class="field">
+            <span>Eingangsrauschen σ [m]</span>
+            <input id="noise" type="number" min="0" step="0.005">
+          </label>
+          <label class="field">
+            <span>Kollision unter [m]</span>
+            <input id="threshold" type="number" min="0.05" max="2" step="0.01">
+          </label>
+        </div>
+        <button id="noise-data" type="button" class="link">Rauschen wie Trainingsdaten</button>
+        <label class="check">
+          <input id="null-measurement" type="checkbox" checked>
+          <span>Nullmessung: zusätzlich A allein vorhersagen</span>
+        </label>
+        <label class="field inline">
+          <span>Gezeichnete Wiederholungen</span>
+          <input id="display-repetitions" type="number" min="1" step="1">
+        </label>
+        <button id="predict" type="button" class="primary">Vorhersagen</button>
+        <p id="status" class="status" role="status"></p>
+        <label class="check">
+          <input id="live" type="checkbox">
+          <span>Schnellvorschau nach jeder Änderung (1 Wiederholung, ohne Nullmessung)</span>
+        </label>
+      </details>
+
+      <details>
+        <summary>4 · Auswerten</summary>
+        <p class="hint">Fester Versuch, unabhängig von der Szene oben, mit den gewählten Modellen. Er rechnet die Wand mit
+          beiden Lücken, nur der linken und nur der rechten und prüft, ob das Muster hinter zwei Lücken die Summe der
+          Einzelmuster ist (Interferenz-Test). Wiederholungen und Eingangsrauschen von oben, mindestens 30 Wiederholungen.</p>
+        <button id="run-interference" type="button">Doppelspalt-Test</button>
+        <p id="interference-status" class="status" role="status"></p>
+        <p class="hint">Entscheidungskurve: die Frontalbegegnung für 13 seitliche Versätze b (je 10 Wiederholungen), also wie sich
+          die Seitenwahl mit b ändert, neben den echten Begegnungen.</p>
+        <button id="run-decision" type="button">Entscheidungskurve</button>
+        <p id="decision-status" class="status" role="status"></p>
+        <div class="button-row">
+          <label class="button-like">Ergebnis laden<input id="load-analysis" type="file" accept=".json,application/json" hidden></label>
+        </div>
+        <p class="hint">Gespeicherte Ergebnisse (Knopf „als JSON speichern“ im Ergebnis) lassen sich so wieder anzeigen. Mit mehr
+          Wiederholungen auf der Kommandozeile: <code>python -m model_comparison.worldbuilder.interference_run</code> (siehe README).</p>
+      </details>
+
+      <details>
+        <summary>Datei</summary>
+        <div class="button-row">
+          <button id="save-scene" type="button">Szene speichern</button>
+          <label class="button-like">Szene laden<input id="load-scene" type="file" accept=".json,application/json" hidden></label>
+          <button id="save-result" type="button" disabled>Ergebnis speichern</button>
+        </div>
+        <p class="hint">Gespeichert wird JSON im Browser-Download. Eine geladene Szene wird vom Server geprüft.</p>
+      </details>
+    </aside>
+
+    <main class="main">
+      <div id="warnings" class="warnings" hidden></div>
+
+      <div class="view-head">
+        <div id="tabs" class="tabs" role="tablist"></div>
+        <div class="view-tools">
+          <button id="fit-corridor" type="button" title="Ganzen Korridor zeigen (auch Doppelklick)">Korridor</button>
+          <button id="fit-scene" type="button" title="Auf Personen und Vorhersagen zoomen">Begegnung</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <svg id="world" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-label="Korridor mit Personen und Vorhersagen">
+          <g id="layer-map" pointer-events="none"></g>
+          <g id="layer-grid"></g>
+          <g id="layer-results"></g>
+          <g id="layer-scene"></g>
+        </svg>
+        <div id="stale" class="stale" hidden>Szene geändert – das gezeigte Ergebnis gehört zur vorherigen Szene.</div>
+      </div>
+
+      <div class="display-options">
+        <label class="check"><input id="show-futures" type="checkbox" checked><span>Zukünfte</span></label>
+        <label class="check"><input id="show-ends" type="checkbox" checked><span>Endpunkte</span></label>
+        <label class="check"><input id="show-null" type="checkbox" checked><span>Nullmessung</span></label>
+        <label class="field inline">
+          <span>Farbe</span>
+          <select id="color-mode">
+            <option value="side">nach Vorbeigangsseite</option>
+            <option value="model">nach Modell</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="legend">
+        <span><i class="dot target"></i>Zielperson</span>
+        <span><i class="dot partner"></i>Gegenüber</span>
+        <span><i class="dot other"></i>weitere</span>
+        <span><i class="square"></i>steht</span>
+        <span><i class="bar right"></i>rechts vorbei</span>
+        <span><i class="bar left"></i>links vorbei</span>
+        <span><i class="bar collide"></i>Zusammenstoß</span>
+        <span><i class="bar pending"></i>nicht vorbei</span>
+        <span><i class="bar null"></i>A allein</span>
+        <span><i class="bar partner-line"></i>Zukünfte des Gegenübers (lang gestrichelt)</span>
+        <span class="muted">Pfeil = Weg in 1 s · Personen und Pfeilspitzen ziehen · Mausrad zoomt · Hintergrund ziehen verschiebt · Alt = ohne Raster</span>
+      </div>
+
+      <section id="charts" class="charts" hidden>
+        <figure class="chart-card">
+          <figcaption><strong>Trefferbild am Schirm</strong> <span id="chart-screen-sub" class="muted"></span></figcaption>
+          <svg id="chart-screen" class="chart" xmlns="http://www.w3.org/2000/svg" aria-label="Verteilung am Schirm"></svg>
+        </figure>
+        <figure class="chart-card">
+          <figcaption><strong>Seitliche Lage am Ende</strong> <span id="chart-end-sub" class="muted"></span></figcaption>
+          <svg id="chart-end" class="chart" xmlns="http://www.w3.org/2000/svg" aria-label="Seitliche Lage am Ende der Vorhersage"></svg>
+        </figure>
+      </section>
+
+      <section class="results">
+        <h2>Ergebnis</h2>
+        <p id="result-caption" class="muted">Noch keine Vorhersage.</p>
+        <div class="table-wrap">
+          <table id="result-table" class="result-table"></table>
+        </div>
+        <div id="result-notes" class="notes"></div>
+      </section>
+
+      <section id="findings" class="findings" hidden>
+        <h2>Befunde: Fehlerbilder</h2>
+        <p class="muted">Anteil der Zukünfte mit dem Fehlerbild (Zielperson; darunter, falls größer, irgendeine Person der Szene).
+          „echt“ ist der Wert echter Bahnen aus dem Trainingssplit. Grün: so selten wie echt, gelb: auffällig, rot: Fehlerbild.
+          Die Farbgrenzen sind eine Lesehilfe, maßgeblich sind die Zahlen. Mauszeiger auf einem Namen erklärt das Fehlerbild.</p>
+        <div class="table-wrap">
+          <table id="findings-table" class="findings-table"></table>
+        </div>
+        <p id="findings-note" class="muted"></p>
+      </section>
+
+      <section id="interference" class="interference" hidden>
+        <h2>Doppelspalt-Test: Wand mit Lücken <button id="save-interference" type="button" class="link">als JSON speichern</button></h2>
+        <p id="interference-caption" class="muted"></p>
+        <div id="interference-cards" class="interference-cards"></div>
+        <p id="interference-note" class="muted"></p>
+      </section>
+
+      <section id="decision" class="decision" hidden>
+        <h2>Entscheidungskurve: Seitenwahl über den Versatz b <button id="save-decision" type="button" class="link">als JSON speichern</button></h2>
+        <p id="decision-caption" class="muted"></p>
+        <div id="decision-legend" class="legend"></div>
+        <div class="charts">
+          <figure class="chart-card">
+            <figcaption><strong>Rechts vorbei</strong> <span class="muted">Anteil unter denen, die am Gegenüber vorbei sind</span></figcaption>
+            <svg id="chart-decision" class="chart tall" xmlns="http://www.w3.org/2000/svg" aria-label="Anteil rechts vorbei über dem Versatz"></svg>
+          </figure>
+          <figure class="chart-card">
+            <figcaption><strong>Zusammenstoß</strong> <span class="muted">Anteil der Zukünfte unter der Kollisionsschwelle</span></figcaption>
+            <svg id="chart-collision" class="chart tall" xmlns="http://www.w3.org/2000/svg" aria-label="Zusammenstoß über dem Versatz"></svg>
+          </figure>
+        </div>
+        <div class="table-wrap"><table id="decision-table" class="findings-table"></table></div>
+        <p id="decision-note" class="muted"></p>
+      </section>
+
+      <details class="explain">
+        <summary>Was bedeuten die Zahlen?</summary>
+        <dl>
+          <dt>rechts / links vorbei, Zusammenstoß, nicht vorbei</dt>
+          <dd>Die vier Ausgänge jeder Zukunft, zusammen 100 %. Kommt A irgendeiner anderen Person näher als die Schwelle (Mitte zu Mitte), ist das ein Zusammenstoß. Liegt das Gegenüber am Ende der Vorhersage noch vor A (A ist z. B. stehen geblieben), heißt es „nicht vorbei“. Sonst zählt die Seite, auf der A vorbeigegangen ist, gemessen im Moment des kleinsten Abstands. „Rechts vorbei“ entspricht bei der Frontalbegegnung dem Rechtsverkehr. Die Schwelle ist standardmäßig der Abstand, den nur 1 % der Nachbarn im Trainingssplit unterschreiten.</dd>
+          <dt>Stehende laufen</dt>
+          <dd>Die Modelle sagen auch für stehende Personen eine Zukunft vorher. Wie weit sie sich im Median bewegen, steht unter „nicht vorbei“. Laufen sie deutlich los, ist die Wand für das Modell keine Wand.</dd>
+          <dt>Seite allein</dt>
+          <dd>Nur die Seite, ohne Schwelle. Auch eine Zukunft, in der sich beide fast berühren, hat eine Seite; deshalb steht sie nur als Nebeninfo da.</dd>
+          <dt>Intervall in Klammern</dt>
+          <dd>95-%-Bereich per Bootstrap über die Wiederholungen. Er ist nur aussagekräftig, wenn sich die Wiederholungen wirklich unterscheiden (siehe „Wackeln“).</dd>
+          <dt>Index 0</dt>
+          <dd>Nur die erste der K Zukünfte jeder Wiederholung. Diese Zählung ist über Wiederholungen unabhängig; bei 50 : 50 läge sie mit 95 % im angegebenen Bereich.</dd>
+          <dt>D (Streuungsindex)</dt>
+          <dd>Wie stark der Rechts-Anteil zwischen Wiederholungen schwankt, verglichen mit unabhängigen Münzwürfen. D ≈ 1: wie Münzwürfe. D &lt; 1: die K Zukünfte einer Wiederholung gleichen sich aus. D &gt; 1: ganze Wiederholungen entscheiden im Block. D = 0: alle Wiederholungen gleich.</dd>
+          <dt>Ausweichen</dt>
+          <dd>Wer seitlich von der Geraden abweicht (mehr als 5 cm zum Zeitpunkt des kleinsten Abstands): beide rechts, beide links, nur einer, gegenläufig oder keiner.</dd>
+          <dt>Schirm</dt>
+          <dd>Eine Linie quer zur Laufrichtung von A. Das Diagramm „Trefferbild am Schirm“ zeigt, wo A sie kreuzt, wie das Trefferbild hinter einem Doppelspalt. Die Dreiecke markieren die Seitenlage der anderen Personen (rot: Gegenüber), bei der Wand also die Pfosten zwischen den Lücken. Die gestrichelte Linie ist A allein (Nullmessung); der Unterschied ist der Einfluss der anderen.</dd>
+          <dt>Wackeln</dt>
+          <dd>Wie weit sich die Endpunkte derselben Zukunft zwischen Wiederholungen unterscheiden, verglichen mit der Streuung der K Zukünfte untereinander. Ist das Wackeln winzig, liefern weitere Wiederholungen fast dieselben Zukünfte. Eingangsrauschen erzeugt dann echte Unterschiede.</dd>
+          <dt>Befunde</dt>
+          <dd>Fehlerbilder, die in echten Bahnen (fast) nie vorkommen: durch die Wand gehen (nur dort geprüft, wo die Wand in den Daten wirklich hält), umkehren, stehen bleiben, ruckeln, und dass eine stehende Person als Hindernis losläuft. Dazu bei einer Begegnung: Zusammenstoß, immer dieselbe Ausweichseite und der Abstand beim Vorbeigehen. Die „echt“-Spalte ist der Wert der echten Bahnen im Trainingssplit.</dd>
+          <dt>Doppelspalt-Test</dt>
+          <dd>Prüft, ob das Muster am Schirm hinter zwei offenen Lücken die Mischung der Muster mit je einer offenen Lücke ist. D ist der Abstand der Muster (0 = gleich, 1 = ohne Überlappung), p kommt aus einem Permutationstest über Wiederholungen. Ein kleines p heißt „nicht additiv“, noch kein Beweis für Wellen. Voraussetzung: Das Modell muss die Wand als Wand behandeln, sonst steht „wand_ignoriert“ da.</dd>
+          <dt>Entscheidungskurve</dt>
+          <dd>Wie oft A rechts vorbeigeht, wenn das Gegenüber um b seitlich versetzt kommt (b &gt; 0: das Gegenüber ist links von A, rechts ist mehr Platz). Die Seite zählt nur, wenn A am Gegenüber vorbei ist, bei Modellen und echten Begegnungen gleich. b0 ist der Versatz, bei dem es 50 : 50 steht (b0 &lt; 0: Vorliebe für rechts), w die Entscheidungsbreite: um so viel muss sich b ändern, damit es von 50 % auf 73 % kippt. Die Punkte mit Strich sind echte Begegnungen mit b ± 5 cm und ihr 95-%-Bereich über Aufnahmen.</dd>
+          <dt>Echte Begegnungen (letzte Zeile)</dt>
+          <dd>Der Vergleich mit der Wirklichkeit: echte Begegnungen aus dem Trainingssplit, bei denen zwei Personen aufeinander zugehen und sich auf gerader Linie höchstens 0,6 m nahe kämen. Jedes Paar zählt einmal, etwa 2 s vor der Begegnung. Gezählt werden nur die, deren seitlicher Versatz b fast so groß ist wie in der Szene (± 5 cm). b ist der Abstand, in dem sich A und das Gegenüber ohne Ausweichen verfehlen würden; positiv heißt: das Gegenüber ist links von A. Ausgang, Seite und kleinster Abstand sind genauso gemessen wie bei den Modellen, ein Zusammenstoß zählt hier aber nur mit dem Gegenüber. Die Klammern sind der 95-%-Bereich per Bootstrap über Aufnahmen. Nicht angeglichen sind Ort im Korridor, Tempo und Gedränge: Fast jede echte Begegnung hat eine dritte Person in der Nähe. Steht das Gegenüber oder gehen die beiden nicht aufeinander zu, gibt es keinen Vergleich.</dd>
+          <dt>Eingangsrauschen</dt>
+          <dd>Stört die 8 beobachteten Punkte jeder gehenden Person, für jede Wiederholung neu (stehende Personen bleiben exakt stehen). Standard ist „wie Trainingsdaten“: Die geraden Spuren werden im Mittel so krumm wie echte gemessene Spuren. Bei 0 sind die Spuren exakt gerade; dann liefern MoFlow und die deterministischen Modelle fast gleiche Wiederholungen.</dd>
+        </dl>
+      </details>
+    </main>
+  </div>
+</body>
+</html>

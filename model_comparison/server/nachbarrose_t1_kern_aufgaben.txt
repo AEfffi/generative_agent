@@ -1,0 +1,7 @@
+# Nur die vier Hauptmodelle (27.11.2026, Lauf „nur letzter Punkt“), gelesen von nachbarrose_t1.job über ROSE_AUFGABEN.
+# Spalten: Modell, Teile. Gleiche Teilung wie nachbarrose_t1_aufgaben.txt (Lauf vom 25.11.: fertig nach etwa 5¼ h mit
+# 4 Prozessen auf dem M1). Die weiteren Seeds stehen nur in nachbarrose_t1_aufgaben.txt.
+teacher_d1_s42 5
+agent_s42 1
+gru 1
+student 10

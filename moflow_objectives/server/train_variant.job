@@ -1,0 +1,96 @@
+#!/bin/bash --login
+# Trainiert eine Variante des neuen Teacher-Ziels (moflow_objectives) auf bi2009 oder cross90.
+# Eingereicht von moflow_objectives/server/submit.sh (bi2009) oder submit_cross90.sh (Kreuzung)
+# mit VARIANT=V0 … V5, F1 … F4 W3 (Wandterm, INIT_CHECKPOINT = V3 auf dem Server, setzt submit.sh)
+# oder D0 (V0 ohne Ausblenden von x_t) oder D1 (echtes Flow Matching, eine Zukunft je Rauschziehung)
+# oder D2/D2a (MoFlow v2, 26.11.: Decoder v2, Batch 8, EMA; D2 mit Fluss je Schritt skaliert)
+# oder D3/D3r/D3t (28.11.: D2a plus Paar-Relativvektor-Verlust und/oder t-Gewichtung, ohne Regeln).
+# submit.sh setzt seit 26.11. RUNTIME auf den Code-Ordner des Laufs (moflow_objectives_runtime/<RUN_LABEL>)
+# und DATA_DIR/INIT_CHECKPOINT auf die gemeinsamen Daten und den alten Teacher.
+#
+# Benutzt nur die hochgeladene, eingefrorene Kopie von moflow_official (MOFLOW_OFFICIAL_DIR),
+# die hochgeladenen Daten und den alten Teacher unter RUNTIME (Standard für bi2009:
+# moflow_objectives_runtime/). Der Ordner moflow_official auf dem Server (den auch andere
+# Läufe nutzen) bleibt unberührt. Ohne SUBSET, RUNTIME, DATA_DIR, INIT_CHECKPOINT,
+# CALIBRATION und BASE_CONFIG gelten die bisherigen bi2009-Pfade. Zeitlimit und GPU der
+# Kreuzung setzt submit_cross90.sh beim Einreichen (--time, --partition, --gres).
+
+#SBATCH --job-name=moflow-obj
+#SBATCH --output=logs/%x-%j.out
+#SBATCH --time=08:00:00
+#SBATCH --mem=32G
+#SBATCH --cpus-per-task=4
+# Wie beim alten Teacher (bi2009_ar_hier_v2_12g_m8, 1 h 36 min für 50 Epochen); gpu_mem:24G
+# landete laut bi2009_train_and_analyse.job auf gesperrten Nodes. Ändern: GPU_GRES=… beim Einreichen.
+#SBATCH --gres=gpu:1,gpu_mem:12G,ccc:75
+#SBATCH --mail-type=END,FAIL
+
+set -eo pipefail
+
+: "${VARIANT:?VARIANT fehlt (V0 … V5, F1 … F4, W3, D0, D1, D2, D2a, D3, D3r oder D3t)}"
+PROJECT_DIR="/work/${USER}/MoFlow"
+ENV_DIR="/work/${USER}/moflow-env"
+SUBSET="${SUBSET:-bi2009}"
+RUNTIME="${RUNTIME:-${PROJECT_DIR}/moflow_objectives_runtime}"
+DATA_DIR="${DATA_DIR:-${RUNTIME}/data/moflow_${SUBSET}}"
+INIT_CHECKPOINT="${INIT_CHECKPOINT:-${RUNTIME}/init/teacher_bi2009_v2_checkpoint_best.pt}"
+CALIBRATION="${CALIBRATION:-moflow_objectives/configs/calibration_${SUBSET}.json}"
+BASE_CONFIG="${BASE_CONFIG:-moflow_objectives/configs/teacher_${SUBSET}_base.yml}"
+OUTPUT_ROOT="${OUTPUT_ROOT:-outputs/moflow_objectives/${SUBSET}}"
+
+cd "${PROJECT_DIR}"
+mkdir -p logs
+
+for required in \
+  "${RUNTIME}/moflow_official/fm_juelich.py" \
+  "${RUNTIME}/checksums.sha256" \
+  "${DATA_DIR}/original/${SUBSET}/${SUBSET}_train.pkl" \
+  "${INIT_CHECKPOINT}" \
+  "moflow_objectives/train_teacher.py" \
+  "${BASE_CONFIG}" \
+  "${CALIBRATION}"; do
+  if [[ ! -f "${required}" ]]; then
+    echo "Fehlende Voraussetzung: ${required}" >&2
+    exit 1
+  fi
+done
+
+eval "$(conda shell.bash hook)"
+conda activate "${ENV_DIR}"
+module load cuda/13.0.1
+
+export PYTHONUNBUFFERED=1
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
+export MPLCONFIGDIR="${PROJECT_DIR}/.mpl-cache"
+export MOFLOW_OFFICIAL_DIR="${RUNTIME}/moflow_official"
+mkdir -p "${MPLCONFIGDIR}"
+
+echo "MoFlow-Teacher, neues Trainingsziel: Variante ${VARIANT}, Datensatz ${SUBSET}"
+echo "Kalibrierung: ${CALIBRATION}   Startcheckpoint (nur F*/W*): ${INIT_CHECKPOINT}   Seed: ${SEED:-42}"
+echo "Host: $(hostname)   Job: ${SLURM_JOB_ID:-lokal}   Start: $(date -Is)"
+python --version
+nvidia-smi --query-gpu=name,memory.total --format=csv
+
+echo "Prüfsummen der hochgeladenen Daten, des alten Teachers und des Codes ..."
+(cd "${RUNTIME}" && sha256sum --quiet -c checksums.sha256)
+
+echo "Tests gegen die eingefrorene moflow_official-Kopie ..."
+if python -c "import pytest" 2>/dev/null; then
+  python -m pytest -q -p no:cacheprovider moflow_objectives/tests
+else
+  echo "pytest fehlt in ${ENV_DIR}: Tests übersprungen (sie liefen lokal vor dem Hochladen)."
+fi
+
+python -m moflow_objectives.train_teacher \
+  --variant "${VARIANT}" \
+  --output-root "${OUTPUT_ROOT}" \
+  --data-dir "${DATA_DIR}" \
+  --subset "${SUBSET}" \
+  --base-config "${BASE_CONFIG}" \
+  --calibration "${CALIBRATION}" \
+  --init-checkpoint "${INIT_CHECKPOINT}" \
+  --seed "${SEED:-42}" \
+  --num-workers 4
+
+echo "Fertig: $(date -Is)"
+find "${OUTPUT_ROOT}/teacher_${VARIANT}" -maxdepth 3 \( -name 'objective_*.json' -o -name 'metrics_*.json' -o -name 'checkpoint_*.pt' \) -print | sort

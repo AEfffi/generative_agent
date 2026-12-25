@@ -1,0 +1,136 @@
+Rang eins und Deckung (Median) von Gradient und Attention stimmen für sechs Modelle mit nachbarn.json überein | 609 Fälle, 56 Fenster, 17 Blöcke
+
+== gegen_verschiebung
+Social-GRU       Gradient         Rang1 99 [98; 99]      Top3 99 [99; 100]     Deckung Mittel 99 [99; 99]      Median 99 [99; 99]      Spearman 0.97 [0.97; 0.98]
+Social-GRU       Attention        Rang1 91 [88; 94]      Top3 95 [93; 96]      Deckung Mittel 94 [94; 95]      Median 95 [95; 96]      Spearman 0.97 [0.96; 0.98]
+Social-GRU       Nähe             Rang1 11 [8; 14]       Top3 33 [30; 37]      Deckung Mittel 26 [25; 28]      Median 26 [24; 28]      Spearman 0.72 [0.70; 0.73]
+Social-GRU       gleich verteilt  Rang1 3 [3; 4]         Top3 10 [9; 12]       Deckung Mittel 17 [16; 18]      Median 16 [15; 18]      Spearman 0.00 [0.00; 0.00]
+Agenten-Policy   Gradient         Rang1 96 [94; 98]      Top3 97 [97; 98]      Deckung Mittel 97 [96; 97]      Median 97 [96; 97]      Spearman 0.98 [0.97; 0.98]
+Agenten-Policy   Attention        Rang1 85 [83; 88]      Top3 88 [87; 89]      Deckung Mittel 88 [88; 89]      Median 89 [89; 90]      Spearman 0.97 [0.97; 0.98]
+Agenten-Policy   Nähe             Rang1 20 [16; 23]      Top3 47 [45; 50]      Deckung Mittel 31 [29; 32]      Median 31 [29; 32]      Spearman 0.87 [0.85; 0.88]
+Agenten-Policy   gleich verteilt  Rang1 3 [3; 4]         Top3 10 [9; 12]       Deckung Mittel 18 [17; 19]      Median 17 [16; 18]      Spearman 0.00 [0.00; 0.00]
+SPDiff           Gradient         Rang1 73 [69; 76]      Top3 82 [80; 84]      Deckung Mittel 92 [92; 92]      Median 92 [92; 92]      Spearman 0.99 [0.99; 0.99]
+SPDiff           Nähe             Rang1 30 [26; 33]      Top3 59 [56; 61]      Deckung Mittel 71 [70; 72]      Median 72 [71; 73]      Spearman 0.97 [0.97; 0.98]
+SPDiff           gleich verteilt  Rang1 3 [3; 4]         Top3 10 [9; 12]       Deckung Mittel 46 [45; 48]      Median 47 [45; 49]      Spearman 0.00 [0.00; 0.00]
+MoFlow Teacher   Gradient         Rang1 74 [70; 78]      Top3 84 [83; 86]      Deckung Mittel 94 [93; 94]      Median 95 [94; 95]      Spearman 0.98 [0.97; 0.98]
+MoFlow Teacher   Attention        Rang1 33 [29; 36]      Top3 47 [44; 50]      Deckung Mittel 45 [44; 47]      Median 45 [43; 48]      Spearman 0.54 [0.50; 0.58]
+MoFlow Teacher   Nähe             Rang1 18 [14; 22]      Top3 35 [33; 38]      Deckung Mittel 72 [70; 73]      Median 72 [70; 73]      Spearman 0.55 [0.51; 0.59]
+MoFlow Teacher   gleich verteilt  Rang1 3 [3; 4]         Top3 10 [9; 12]       Deckung Mittel 71 [70; 72]      Median 71 [70; 72]      Spearman 0.00 [0.00; 0.00]
+MoFlow Student   Gradient         Rang1 73 [71; 76]      Top3 85 [83; 86]      Deckung Mittel 94 [93; 94]      Median 95 [94; 95]      Spearman 0.98 [0.97; 0.98]
+MoFlow Student   Attention        Rang1 30 [27; 32]      Top3 43 [42; 46]      Deckung Mittel 46 [44; 47]      Median 46 [43; 48]      Spearman 0.55 [0.51; 0.58]
+MoFlow Student   Nähe             Rang1 14 [11; 17]      Top3 30 [28; 32]      Deckung Mittel 70 [69; 71]      Median 70 [70; 71]      Spearman 0.56 [0.52; 0.61]
+MoFlow Student   gleich verteilt  Rang1 3 [3; 4]         Top3 10 [9; 12]       Deckung Mittel 69 [68; 70]      Median 69 [68; 70]      Spearman 0.00 [0.00; 0.00]
+CAT-K A, Medoid  Gradient         Rang1 85 [82; 88]      Top3 90 [89; 91]      Deckung Mittel 97 [97; 97]      Median 97 [97; 97]      Spearman 0.99 [0.99; 0.99]
+CAT-K A, Medoid  Attention        Rang1 6 [3; 8]         Top3 14 [11; 17]      Deckung Mittel 77 [76; 78]      Median 78 [77; 79]      Spearman 0.43 [0.35; 0.52]
+CAT-K A, Medoid  Nähe             Rang1 2 [1; 3]         Top3 8 [6; 10]        Deckung Mittel 63 [62; 64]      Median 64 [63; 65]      Spearman 0.15 [0.09; 0.19]
+CAT-K A, Medoid  gleich verteilt  Rang1 3 [3; 4]         Top3 10 [9; 12]       Deckung Mittel 76 [75; 77]      Median 75 [74; 77]      Spearman 0.00 [0.00; 0.00]
+Ego-MoFlow       Gradient         Rang1 14 [10; 18]      Top3 40 [35; 47]      Deckung Mittel 55 [51; 60]      Median 51 [45; 58]      Spearman 0.89 [0.89; 0.91]
+Ego-MoFlow       Attention        Rang1 3 [2; 4]         Top3 12 [9; 15]       Deckung Mittel 48 [45; 51]      Median 46 [43; 52]      Spearman 0.39 [0.33; 0.45]
+Ego-MoFlow       Nähe             Rang1 23 [20; 27]      Top3 30 [25; 35]      Deckung Mittel 49 [47; 52]      Median 50 [47; 53]      Spearman 0.25 [0.19; 0.30]
+Ego-MoFlow       gleich verteilt  Rang1 3 [3; 4]         Top3 10 [9; 12]       Deckung Mittel 48 [45; 52]      Median 48 [43; 53]      Spearman 0.00 [0.00; 0.00]
+
+== gegen_weglassen
+Social-GRU       Verschiebung     Rang1 62 [57; 66]      Top3 84 [82; 87]      Deckung Mittel 80 [79; 82]      Median 81 [80; 83]      Spearman 0.98 [0.98; 0.99]
+Social-GRU       Gradient         Rang1 61 [57; 66]      Top3 84 [82; 87]      Deckung Mittel 80 [79; 81]      Median 81 [79; 83]      Spearman 0.96 [0.96; 0.97]
+Social-GRU       Attention        Rang1 64 [59; 69]      Top3 85 [82; 88]      Deckung Mittel 82 [81; 83]      Median 83 [82; 84]      Spearman 0.96 [0.95; 0.97]
+Social-GRU       Nähe             Rang1 12 [9; 15]       Top3 35 [32; 38]      Deckung Mittel 29 [27; 31]      Median 29 [26; 30]      Spearman 0.71 [0.69; 0.72]
+Social-GRU       gleich verteilt  Rang1 3 [3; 4]         Top3 10 [9; 12]       Deckung Mittel 19 [18; 20]      Median 18 [17; 19]      Spearman 0.00 [0.00; 0.00]
+Agenten-Policy   Verschiebung     Rang1 70 [66; 74]      Top3 85 [83; 87]      Deckung Mittel 81 [80; 82]      Median 82 [81; 84]      Spearman 0.98 [0.98; 0.98]
+Agenten-Policy   Gradient         Rang1 71 [67; 75]      Top3 85 [84; 87]      Deckung Mittel 81 [79; 82]      Median 82 [81; 84]      Spearman 0.97 [0.96; 0.97]
+Agenten-Policy   Attention        Rang1 73 [69; 77]      Top3 83 [81; 84]      Deckung Mittel 80 [79; 81]      Median 81 [80; 83]      Spearman 0.96 [0.96; 0.97]
+Agenten-Policy   Nähe             Rang1 22 [20; 25]      Top3 46 [43; 50]      Deckung Mittel 33 [32; 34]      Median 33 [32; 34]      Spearman 0.86 [0.84; 0.87]
+Agenten-Policy   gleich verteilt  Rang1 3 [3; 4]         Top3 10 [9; 12]       Deckung Mittel 19 [19; 20]      Median 18 [18; 19]      Spearman 0.00 [0.00; 0.00]
+SPDiff           Verschiebung     Rang1 25 [22; 29]      Top3 45 [43; 48]      Deckung Mittel 73 [73; 74]      Median 74 [73; 75]      Spearman 0.93 [0.92; 0.94]
+SPDiff           Gradient         Rang1 22 [19; 26]      Top3 43 [40; 47]      Deckung Mittel 71 [71; 72]      Median 72 [71; 72]      Spearman 0.92 [0.91; 0.93]
+SPDiff           Nähe             Rang1 26 [22; 30]      Top3 47 [44; 50]      Deckung Mittel 68 [67; 68]      Median 68 [67; 69]      Spearman 0.94 [0.93; 0.95]
+SPDiff           gleich verteilt  Rang1 3 [3; 4]         Top3 10 [9; 12]       Deckung Mittel 47 [45; 48]      Median 48 [46; 49]      Spearman 0.00 [0.00; 0.00]
+MoFlow Teacher   Verschiebung     Rang1 30 [26; 35]      Top3 41 [38; 43]      Deckung Mittel 72 [71; 72]      Median 72 [71; 72]      Spearman 0.39 [0.37; 0.41]
+MoFlow Teacher   Gradient         Rang1 26 [22; 30]      Top3 39 [37; 41]      Deckung Mittel 70 [70; 71]      Median 70 [70; 71]      Spearman 0.37 [0.36; 0.39]
+MoFlow Teacher   Attention        Rang1 32 [29; 35]      Top3 39 [36; 42]      Deckung Mittel 39 [37; 41]      Median 39 [37; 42]      Spearman 0.26 [0.22; 0.29]
+MoFlow Teacher   Nähe             Rang1 22 [19; 25]      Top3 32 [29; 35]      Deckung Mittel 67 [66; 69]      Median 68 [67; 69]      Spearman 0.22 [0.18; 0.26]
+MoFlow Teacher   gleich verteilt  Rang1 3 [3; 4]         Top3 10 [9; 12]       Deckung Mittel 72 [72; 73]      Median 72 [72; 73]      Spearman 0.00 [0.00; 0.00]
+MoFlow Student   Verschiebung     Rang1 31 [27; 36]      Top3 41 [38; 42]      Deckung Mittel 70 [70; 71]      Median 70 [70; 71]      Spearman 0.34 [0.30; 0.37]
+MoFlow Student   Gradient         Rang1 30 [25; 35]      Top3 39 [37; 41]      Deckung Mittel 69 [68; 69]      Median 69 [69; 70]      Spearman 0.32 [0.28; 0.35]
+MoFlow Student   Attention        Rang1 31 [28; 35]      Top3 39 [37; 42]      Deckung Mittel 39 [38; 41]      Median 39 [38; 42]      Spearman 0.23 [0.20; 0.25]
+MoFlow Student   Nähe             Rang1 14 [12; 16]      Top3 26 [24; 28]      Deckung Mittel 66 [65; 67]      Median 66 [65; 67]      Spearman 0.19 [0.15; 0.22]
+MoFlow Student   gleich verteilt  Rang1 3 [3; 4]         Top3 10 [9; 12]       Deckung Mittel 72 [71; 73]      Median 72 [72; 73]      Spearman 0.00 [0.00; 0.00]
+CAT-K A, Medoid  Verschiebung     Rang1 29 [24; 33]      Top3 35 [31; 38]      Deckung Mittel 74 [73; 75]      Median 74 [74; 75]      Spearman 0.43 [0.39; 0.48]
+CAT-K A, Medoid  Gradient         Rang1 28 [24; 33]      Top3 34 [31; 38]      Deckung Mittel 74 [73; 74]      Median 74 [73; 74]      Spearman 0.43 [0.39; 0.47]
+CAT-K A, Medoid  Attention        Rang1 5 [3; 7]         Top3 15 [12; 17]      Deckung Mittel 72 [71; 73]      Median 73 [72; 73]      Spearman 0.31 [0.25; 0.38]
+CAT-K A, Medoid  Nähe             Rang1 2 [1; 4]         Top3 9 [7; 11]        Deckung Mittel 62 [61; 63]      Median 63 [61; 63]      Spearman 0.08 [0.05; 0.11]
+CAT-K A, Medoid  gleich verteilt  Rang1 3 [3; 4]         Top3 10 [9; 12]       Deckung Mittel 74 [73; 75]      Median 74 [74; 75]      Spearman 0.00 [0.00; 0.00]
+Ego-MoFlow       Verschiebung     Rang1 30 [26; 34]      Top3 29 [26; 32]      Deckung Mittel 57 [55; 59]      Median 58 [54; 61]      Spearman 0.40 [0.36; 0.44]
+Ego-MoFlow       Gradient         Rang1 21 [18; 24]      Top3 33 [30; 37]      Deckung Mittel 64 [62; 66]      Median 71 [70; 72]      Spearman 0.42 [0.38; 0.47]
+Ego-MoFlow       Attention        Rang1 5 [3; 7]         Top3 13 [11; 16]      Deckung Mittel 62 [60; 64]      Median 69 [67; 70]      Spearman 0.30 [0.24; 0.37]
+Ego-MoFlow       Nähe             Rang1 8 [6; 9]         Top3 11 [9; 14]       Deckung Mittel 56 [54; 57]      Median 59 [58; 61]      Spearman 0.08 [0.05; 0.12]
+Ego-MoFlow       gleich verteilt  Rang1 3 [3; 4]         Top3 10 [9; 12]       Deckung Mittel 64 [62; 66]      Median 72 [71; 73]      Spearman 0.00 [0.00; 0.00]
+
+== Unterschiede der Deckung in Prozentpunkten
+Social-GRU       gegen_verschiebung: Gradient minus Attention         +4.4 [+4.1; +4.7]
+Social-GRU       gegen_verschiebung: Attention minus gleich verteilt  +77.2 [+76.0; +78.4]
+Social-GRU       gegen_weglassen: Verschiebung minus Attention        -1.6 [-1.9; -1.2]
+Social-GRU       gegen_weglassen: Verschiebung minus Gradient         +0.5 [+0.4; +0.6]
+Social-GRU       gegen_weglassen: Attention minus gleich verteilt     +63.2 [+61.8; +64.5]
+Agenten-Policy   gegen_verschiebung: Gradient minus Attention         +8.5 [+8.0; +9.0]
+Agenten-Policy   gegen_verschiebung: Attention minus gleich verteilt  +70.5 [+69.6; +71.3]
+Agenten-Policy   gegen_weglassen: Verschiebung minus Attention        +1.1 [+0.6; +1.6]
+Agenten-Policy   gegen_weglassen: Verschiebung minus Gradient         +0.4 [+0.2; +0.6]
+Agenten-Policy   gegen_weglassen: Attention minus gleich verteilt     +60.5 [+58.9; +62.0]
+SPDiff           gegen_weglassen: Verschiebung minus Gradient         +2.2 [+2.0; +2.4]
+MoFlow Teacher   gegen_verschiebung: Gradient minus Attention         +48.5 [+46.5; +50.4]
+MoFlow Teacher   gegen_verschiebung: Attention minus gleich verteilt  -25.3 [-27.7; -22.9]
+MoFlow Teacher   gegen_weglassen: Verschiebung minus Attention        +32.5 [+30.6; +34.2]
+MoFlow Teacher   gegen_weglassen: Verschiebung minus Gradient         +1.5 [+1.2; +1.9]
+MoFlow Teacher   gegen_weglassen: Attention minus gleich verteilt     -33.1 [-35.0; -31.1]
+MoFlow Student   gegen_verschiebung: Gradient minus Attention         +48.0 [+46.0; +50.0]
+MoFlow Student   gegen_verschiebung: Attention minus gleich verteilt  -23.4 [-25.6; -21.1]
+MoFlow Student   gegen_weglassen: Verschiebung minus Attention        +30.8 [+29.2; +32.2]
+MoFlow Student   gegen_weglassen: Verschiebung minus Gradient         +1.4 [+1.1; +1.8]
+MoFlow Student   gegen_weglassen: Attention minus gleich verteilt     -32.8 [-34.2; -31.4]
+CAT-K A, Medoid  gegen_verschiebung: Gradient minus Attention         +20.3 [+19.3; +21.3]
+CAT-K A, Medoid  gegen_verschiebung: Attention minus gleich verteilt  +1.4 [+0.8; +2.0]
+CAT-K A, Medoid  gegen_weglassen: Verschiebung minus Attention        +2.4 [+1.0; +4.0]
+CAT-K A, Medoid  gegen_weglassen: Verschiebung minus Gradient         +0.7 [+0.6; +0.7]
+CAT-K A, Medoid  gegen_weglassen: Attention minus gleich verteilt     -2.3 [-3.0; -1.7]
+Ego-MoFlow       gegen_verschiebung: Gradient minus Attention         +7.0 [+5.7; +8.6]
+Ego-MoFlow       gegen_verschiebung: Attention minus gleich verteilt  -0.5 [-1.1; +0.1]
+Ego-MoFlow       gegen_weglassen: Verschiebung minus Attention        -5.1 [-7.9; -2.5]
+Ego-MoFlow       gegen_weglassen: Verschiebung minus Gradient         -7.1 [-9.3; -4.9]
+Ego-MoFlow       gegen_weglassen: Attention minus gleich verteilt     -2.1 [-2.8; -1.5]
+
+== Anteile nach Abstand in % (0-1, 1-2, 2-4, über 4 m)
+Social-GRU       Verschiebung      26.1  42.9  29.0   2.0
+Social-GRU       Gradient          26.2  42.9  28.9   2.0
+Social-GRU       Attention         26.7  42.4  28.9   2.0
+Social-GRU       Nähe              22.4  30.8  27.1  19.7
+Social-GRU       gleich verteilt    6.8  18.2  30.6  44.3
+Agenten-Policy   Verschiebung      40.2  45.3  14.2   0.4
+Agenten-Policy   Gradient          40.4  44.9  14.3   0.4
+Agenten-Policy   Attention         38.5  46.5  14.6   0.4
+Agenten-Policy   Nähe              22.4  30.8  27.1  19.7
+Agenten-Policy   gleich verteilt    6.8  18.2  30.6  44.3
+SPDiff           Verschiebung      26.1  45.7  25.7   2.4
+SPDiff           Gradient          26.0  45.7  25.9   2.4
+SPDiff           Nähe              22.4  30.8  27.1  19.7
+SPDiff           gleich verteilt    6.8  18.2  30.6  44.3
+MoFlow Teacher   Verschiebung      14.3  25.0  30.2  30.5
+MoFlow Teacher   Gradient          14.6  25.0  30.0  30.4
+MoFlow Teacher   Attention         42.1  42.1  15.8   0.0
+MoFlow Teacher   Nähe              22.4  30.8  27.1  19.7
+MoFlow Teacher   gleich verteilt    6.8  18.2  30.6  44.3
+MoFlow Student   Verschiebung      13.3  26.1  31.5  29.2
+MoFlow Student   Gradient          13.9  26.2  30.9  29.0
+MoFlow Student   Attention         39.1  41.9  19.0   0.0
+MoFlow Student   Nähe              22.4  30.8  27.1  19.7
+MoFlow Student   gleich verteilt    6.8  18.2  30.6  44.3
+CAT-K A, Medoid  Verschiebung       6.5  18.9  32.8  41.9
+CAT-K A, Medoid  Gradient           6.5  18.9  32.8  41.9
+CAT-K A, Medoid  Attention          6.7  18.6  33.9  40.8
+CAT-K A, Medoid  Nähe              22.4  30.8  27.1  19.7
+CAT-K A, Medoid  gleich verteilt    6.8  18.2  30.6  44.3
+Ego-MoFlow       Verschiebung      24.0  16.8  29.8  29.5
+Ego-MoFlow       Gradient           6.5  18.9  32.7  41.9
+Ego-MoFlow       Attention          6.7  18.6  33.9  40.8
+Ego-MoFlow       Nähe              22.4  30.8  27.1  19.7
+Ego-MoFlow       gleich verteilt    6.8  18.2  30.6  44.3
+nice -n 5 env PYTHONPATH=.:src:docs/kapitel4_abstimmung .venv/bin/python -B -  79.93s user 2.10s system 96% cpu 1:25.24 total

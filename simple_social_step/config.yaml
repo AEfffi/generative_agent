@@ -1,0 +1,69 @@
+# Zentrale Einstellungen der Social-GRU (einfaches soziales Schrittmodell).
+# Pfade relativ zum Projektordner. Profile (smoke/pilot/full) ueberschreiben
+# nur die Trainingswerte; alles andere gilt fuer alle Laeufe gleich.
+
+data:
+  # Dieselben vorverarbeiteten Szenen wie der F12-MoFlow-Lauf
+  # bi2009_ar_hier_v2_12g_m8 (scripts/run_experiment.py --dataset
+  # bidirectional-2009): Aufnahme-Splits aus DATASET_SPLITS, Meter, 90-Grad-
+  # Drehung des Profils, 16 fps -> 0,4 s, Anker = letzter beobachteter Punkt.
+  directory: data/interim/moflow_bi2009
+  subset: bi2009
+  past_frames: 8
+  future_frames: 12
+  dt: 0.4
+
+model:
+  hidden_dim: 64          # GRU-Zustand je Person (History und Schrittzelle)
+  pair_hidden_dim: 64     # Breite des Nachrichten-MLP fuer ein Paar j->i
+  message_dim: 32         # Laenge einer Nachricht
+  bandwidth_m: 1.5        # Gauss-Distanzgewicht exp(-d^2 / (2 * b^2)), Meter
+  # velocity_residual: Verschiebung = letzte Geschwindigkeit * dt + Korrektur
+  # (explizite Modellannahme; ungelernt identisch mit Constant Velocity).
+  # displacement: der Kopf gibt die Verschiebung direkt aus.
+  output_mode: velocity_residual
+  use_social: true
+  # Gelerntes, glattes Paargewicht sigmoid(MLP(Paar)) * Distanzgewicht, das
+  # Gegenstueck zur MoFlow-Attention (kein hartes Top-k).
+  pair_gate: false
+
+training:
+  seed: 42
+  batch_size: 8           # Szenen pro Update (variable Personenzahl)
+  learning_rate: 0.001
+  # cosine: Lernrate faellt zustandslos ueber die geplanten Updates auf
+  # learning_rate * lr_min_ratio (fortsetzbar); constant: unveraendert.
+  lr_schedule: cosine
+  lr_min_ratio: 0.05
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  epochs: 60
+  max_updates: null
+  max_minutes: null       # Zeitbudget; danach sauber mit Checkpoint beenden
+  validate_every_updates: null   # null = einmal pro Epoche
+  # [Anteil der geplanten Updates, freier Rollout-Horizont]. Alle Horizonte
+  # sind freie Rollouts aus der echten Vergangenheit; Horizont 1 ist die
+  # One-Step-Vortrainingsphase.
+  curriculum: [[0.0, 1], [0.03, 4], [0.08, 8], [0.15, 12]]
+  max_train_scenes: null
+  max_val_scenes: null
+
+evaluation:
+  batch_size: 8
+
+profiles:
+  smoke:
+    epochs: 2
+    max_updates: 12
+    max_train_scenes: 48
+    max_val_scenes: 24
+    batch_size: 4
+  pilot:
+    epochs: 15
+    max_minutes: 35
+    lr_schedule: constant   # so lief der lokale Pilot vom 22.10.2026
+  full:
+    epochs: 100
+    max_minutes: 780
+
+output_root: outputs/simple_social_step

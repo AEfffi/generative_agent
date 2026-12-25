@@ -1,0 +1,27 @@
+Attention-Test mit dem Flächenanteil: Social-GRU, 63 val-Szenen (Lauf nachbarrose_t1_punkt), nur der letzte beobachtete Punkt von N verschoben, Antwort von Z bei t+1.
+Maßstab „echt“ = Flächenanteil (echte Antwort im Mittel über die gültigen Richtungen ÷ Summe über alle Nachbarn). Jede Ablesung ebenfalls als Anteil über dieselben Nachbarn:
+Attention = Gewicht des Modells bei t+1 · Gradient = s·|J u| statt der echten Antwort · Weglassen = Antwort, wenn N fehlt · Nähe = 1 / Abstand.
+wichtigster gleich, Top 3 gleich: Mittel über die Zielpersonen · Spearman (Nachbarn über der Messgrenze), Deckung = Σ min(echt, Ablesung), Anteil und Reichweite: Median.
+Zufall: zufällige Wahl (1 / Zahl der Nachbarn) bzw. gleich verteilter Anteil.
+
+Weite 10 cm: 613 Zielpersonen, im Median 34 Nachbarn, davon 11 über der Messgrenze
+  Ablesung   wichtigster gleich  Top 3 gleich  Spearman  Deckung  Anteil des echten Wichtigsten  Reichweite 90 %  von vorn
+  echt                                                                                     48 %            2,7 m      97 %
+  Attention                91 %          95 %      0,98     95 %                           46 %            2,7 m      96 %
+  Gradient                 99 %          99 %      1,00     99 %                           48 %            2,7 m      97 %
+  Weglassen                62 %          85 %      0,96     81 %                           38 %            2,8 m      95 %
+  Nähe                     11 %          33 %      0,33     26 %                            6 %            5,3 m      59 %
+  Zufall                    3 %          10 %         –     16 %                            3 %            7,3 m      71 %
+  von vorn: nur Zielpersonen, die gehen (613 von 613); Zufall = Teil der Nachbarn vor Z (gleich verteilt)
+
+Weite 30 cm: 622 Zielpersonen, im Median 34 Nachbarn, davon 14 über der Messgrenze
+  Ablesung   wichtigster gleich  Top 3 gleich  Spearman  Deckung  Anteil des echten Wichtigsten  Reichweite 90 %  von vorn
+  echt                                                                                     45 %            2,8 m      96 %
+  Attention                88 %          94 %      0,98     93 %                           47 %            2,7 m      96 %
+  Gradient                 88 %          95 %      0,99     93 %                           47 %            2,6 m      97 %
+  Weglassen                64 %          85 %      0,97     83 %                           40 %            2,8 m      95 %
+  Nähe                     10 %          33 %      0,36     27 %                            6 %            5,3 m      59 %
+  Zufall                    3 %          10 %         –     18 %                            3 %            7,3 m      71 %
+  von vorn: nur Zielpersonen, die gehen (622 von 622); Zufall = Teil der Nachbarn vor Z (gleich verteilt)
+
+Zum Vergleich der Rangvergleich vom 27.11. (Spitze statt Fläche, 30 cm, nur Nachbarn über der Messgrenze, ohne Anteile): wichtigster gleich 87 %, Top 3 93 %, Spearman 0,95.

@@ -1,0 +1,9 @@
+Einfluss-Anteile der Nachbarn, alle 63 val-Szenen, nur der letzte beobachtete Punkt von N verschoben, Antwort von Z bei t+1.
+Einfluss = Antwort im Mittel über die gültigen Richtungen; Anteil = Einfluss ÷ Summe über alle Nachbarn der Zielperson (Z selbst zählt nicht mit).
+Zielpersonen mit mindestens 3 Nachbarn über der Messgrenze (10 µm bei 30 cm). Werte: Median über die Zielpersonen, „gleich“ = Anteil der Zielpersonen.
+
+Modell       Ziele Nachbarn | Anteil bei 30 cm: wichtigster / Top 3 / Top 10 | 10↔30 cm: wichtigster gleich / Top 3 gleich / Spearman | 30↔50 cm: dasselbe | Fläche↔Spitze: wichtigster gleich
+Policy s42     625       32 |                50 % /  88 % /  100 % |                      92 % /    94 % /   0.99 |                      89 % /    93 % /   0.98 |                     90 %
+Social-GRU     622       34 |                45 % /  89 % /  100 % |                      89 % /    95 % /   0.99 |                      75 % /    90 % /   0.98 |                     82 %
+Teacher s42    633       31 |                10 % /  25 % /   56 % |                      62 % /    74 % /   0.92 |                      61 % /    72 % /   0.92 |                     63 %
+Student        633       31 |                10 % /  25 % /   58 % |                      61 % /    74 % /   0.92 |                      62 % /    73 % /   0.93 |                     62 %

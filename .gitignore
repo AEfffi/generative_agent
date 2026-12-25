@@ -1,0 +1,23 @@
+# Umgebung und Zwischenspeicher
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mpl-cache/
+.matplotlib/
+.DS_Store
+
+# Daten, Gewichte und Vorhersagen werden nicht veröffentlicht
+data/*
+!data/README.md
+downloads/
+*.pt
+*.pkl
+*.npz
+*.zip
+
+# Laufprotokolle
+logs/
+*.log

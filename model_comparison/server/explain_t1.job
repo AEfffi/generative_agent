@@ -1,0 +1,120 @@
+#!/bin/bash --login
+# H6 bei t+1 (Plan A vom 19.11.2026) auf dem Cluster. Nur CPU, nur feste Gewichte, nur val, ohne SPDiff.
+# Normalerweise über model_comparison/server/submit_explain_t1.sh einreichen; das Skript lädt alles in einen eigenen
+# Ordner (Standard /work/benutzer/MoFlow_h6t1) und vergleicht den Laufstempel vorher mit dem lokal berechneten.
+#
+# Ablauf:
+# (1) Laufstempel schreiben oder prüfen.
+# (2) Probe: Szene 12 für alle neun Modelle gleichzeitig, Fall für Fall gegen den alten H6-Lauf vom 15./16.11.
+#     (mitgeladen: erklaerung/lauf.json und die Dateien dieser Szene). Grundlauf, Weglassen und die Schübe +x/+y um
+#     1, 10 und 30 cm müssen bei t+12 und im Mittel bis auf 0,1 mm die alten Werte ergeben. Sonst endet der Job, bevor
+#     der Hauptlauf beginnt. Die Szene zählt danach zum Ergebnis.
+# (3) Hauptlauf: Aufgaben aus explain_t1_aufgaben.txt (Modell, Teile), lange zuerst, PROZESSE gleichzeitig, je ein
+#     Rechenfaden. Jede Aufgabe prüft zu Beginn an einer Szene das Weglassen per Maske gegen echtes Streichen.
+#     Schlägt eine Aufgabe fehl, startet keine neue mehr; die laufenden rechnen zu Ende.
+# Fertige Szenen werden übersprungen: Nach dem Zeitlimit einfach noch einmal einreichen, der Lauf macht dort weiter.
+#
+# Variablen: PROZESSE (Standard SLURM_CPUS_PER_TASK), MOFLOW_ENV_DIR (Standard /work/$USER/moflow-env),
+# RICHTUNGEN (5 oder 6, Standard 5). Nur für einen Probelauf im Kleinen (lokal): H6T1_ZIEL (anderer Ausgabeordner),
+# H6T1_MAX_SZENEN (nur die ersten Szenen, mindestens 3, damit Szene 12 dabei ist).
+#SBATCH --job-name=h6-t1
+#SBATCH --output=logs/h6-t1-%j.out
+#SBATCH --time=08:00:00
+#SBATCH --mem=40G
+#SBATCH --cpus-per-task=16
+#SBATCH --mail-type=END,FAIL
+
+set -eo pipefail
+cd "${SLURM_SUBMIT_DIR:-.}"
+PROZESSE="${PROZESSE:-${SLURM_CPUS_PER_TASK:-16}}"
+ENV_DIR="${MOFLOW_ENV_DIR:-/work/${USER}/moflow-env}"
+PYTHON="${ENV_DIR}/bin/python"
+ZIEL="${H6T1_ZIEL:-outputs/abschluss_20261115/erklaerung_t1}"
+RICHTUNGEN="${RICHTUNGEN:-5}"
+PROBE_SZENE=12
+EXTRA=""
+[[ -n "${H6T1_MAX_SZENEN:-}" ]] && EXTRA="--max-szenen ${H6T1_MAX_SZENEN}"
+[[ "${PROZESSE}" =~ ^[1-9][0-9]?$ ]] || { echo "PROZESSE muss eine Zahl von 1 bis 99 sein" >&2; exit 2; }
+[[ "${RICHTUNGEN}" =~ ^[56]$ ]] && [[ "${H6T1_MAX_SZENEN:-3}" =~ ^[1-9][0-9]*$ ]] && (( ${H6T1_MAX_SZENEN:-3} >= 3 )) &&
+  [[ "${ZIEL}" =~ ^[A-Za-z0-9_./-]+$ ]] || { echo "Ungültiges RICHTUNGEN, H6T1_MAX_SZENEN oder H6T1_ZIEL" >&2; exit 2; }
+test -x "${PYTHON}"
+test -f model_comparison/explain_t1_run.py || { echo "Falscher Arbeitsordner: $(pwd)" >&2; exit 2; }
+# Nur der eigene Ordner: Code, Daten und Checkpoints kommen von hier, nicht aus einem anderen Server-Checkout.
+export PYTHONPATH="$(pwd):$(pwd)/src"
+export PYTHONNOUSERSITE=1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+AUFGABEN=model_comparison/server/explain_t1_aufgaben.txt
+MODELLE=(student teacher_d1_s42 teacher_d1_s43 gru agent_s42 agent_s43 agent_s44 agent_s45 agent_s46)
+mkdir -p "${ZIEL}/logs"
+BEGINN=$(date +%s)
+
+echo "Job ${SLURM_JOB_ID:-lokal} auf $(hostname), $(date -u +%Y-%m-%dT%H:%M:%SZ), Ordner $(pwd), ${PROZESSE} Prozesse, ${RICHTUNGEN} Richtungen"
+lscpu 2>/dev/null | grep -E "^Model name|^CPU\(s\)" || true
+"${PYTHON}" -c 'import numpy, torch; print("numpy", numpy.__version__, "torch", torch.__version__)'
+
+echo "== Stempel =="
+# shellcheck disable=SC2086
+"${PYTHON}" -m model_comparison.explain_t1_run --modelle gru --nur-stempel --richtungen "${RICHTUNGEN}" \
+  --output-dir "${ZIEL}" ${EXTRA}
+
+echo "== Probe: Szene ${PROBE_SZENE}, alle neun Modelle, gegen den alten H6-Lauf =="
+PIDS=()
+for modell in "${MODELLE[@]}"; do
+  # shellcheck disable=SC2086
+  "${PYTHON}" -u -m model_comparison.explain_t1_run --modelle "${modell}" --szenen "${PROBE_SZENE}" --streng \
+    --pruefen 0 --richtungen "${RICHTUNGEN}" --output-dir "${ZIEL}" ${EXTRA} > "${ZIEL}/logs/probe_${modell}.log" 2>&1 &
+  PIDS+=($!)
+done
+FEHLER=0
+for ((nummer = 0; nummer < ${#MODELLE[@]}; nummer++)); do
+  if wait "${PIDS[nummer]}"; then
+    grep -h "Szene ${PROBE_SZENE} in" "${ZIEL}/logs/probe_${MODELLE[nummer]}.log" || true
+  else
+    echo "Probe ${MODELLE[nummer]} fehlgeschlagen, siehe ${ZIEL}/logs/probe_${MODELLE[nummer]}.log:" >&2
+    tail -n 15 "${ZIEL}/logs/probe_${MODELLE[nummer]}.log" >&2 || true
+    FEHLER=1
+  fi
+done
+if [[ "${FEHLER}" != 0 ]]; then
+  echo "Probe nicht bestanden; Hauptlauf nicht gestartet." >&2
+  exit 1
+fi
+echo "Probe bestanden ($(( ($(date +%s) - BEGINN) / 60 )) min seit Start)."
+
+LISTE="${ZIEL}/logs/aufgaben_${SLURM_JOB_ID:-lokal}.txt"
+: > "${LISTE}"
+while read -r modell teile; do
+  [[ -z "${modell}" || "${modell}" == \#* ]] && continue
+  for ((teil = 0; teil < teile; teil++)); do
+    echo "${modell} ${teil}/${teile}" >> "${LISTE}"
+  done
+done < "${AUFGABEN}"
+echo "== Hauptlauf: $(wc -l < "${LISTE}" | tr -d ' ') Aufgaben in ${PROZESSE} Prozessen (Liste ${LISTE}) =="
+
+aufgabe() {
+  local modell=$1 teil=$2 log
+  log="${ZIEL}/logs/${modell}_${teil/\//von}.log"
+  # shellcheck disable=SC2086
+  "${PYTHON}" -u -m model_comparison.explain_t1_run --modelle "${modell}" --teil "${teil}" \
+    --richtungen "${RICHTUNGEN}" --output-dir "${ZIEL}" ${EXTRA} >> "${log}" 2>&1 || {
+    echo "FEHLER: ${modell} ${teil} (siehe ${log})"; tail -n 15 "${log}"; exit 255; }
+  echo "fertig: ${modell} ${teil} ($(date -u +%H:%M:%S))"
+}
+export -f aufgabe
+export PYTHON ZIEL RICHTUNGEN EXTRA
+# Exitcode 255 einer Aufgabe: xargs startet keine weitere mehr.
+tr '\n' '\0' < "${LISTE}" | xargs -0 -P "${PROZESSE}" -n 1 bash -c 'aufgabe $1' _ || FEHLER=1
+
+echo "== Stand $(date -u +%Y-%m-%dT%H:%M:%SZ), $(( ($(date +%s) - BEGINN) / 60 )) min seit Start =="
+"${PYTHON}" - "${ZIEL}" "${MODELLE[@]}" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+folder, models = Path(sys.argv[1]), sys.argv[2:]
+planned = len(json.loads((folder / "lauf.json").read_text(encoding="utf-8"))["indizes"])
+for name in models:
+    done = [path for path in (folder / "teile" / name).glob("szene_*.npz") if not path.name.endswith(".tmp.npz")]
+    print(f"{name:15s} {len(done):3d} von {planned} Szenen")
+PY
+exit "${FEHLER}"

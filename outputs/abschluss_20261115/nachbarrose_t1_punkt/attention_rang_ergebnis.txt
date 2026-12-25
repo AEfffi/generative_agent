@@ -1,0 +1,18 @@
+Nur letzter Punkt: Eingriff und Gradient für den verschobenen letzten beobachteten Punkt von N (nachbarrose_t1_punkt); Gewicht und Weglassen wie bei der ganzen Bahn.
+Erster Blick: Rangfolge der Nachbarn je Zielperson nach Eingriff (30 cm, gültige Richtungen), Gradient
+(30 cm, alle Richtungen), Gewicht/Attention (t+1) und Weglassen (t+1). Zielpersonen mit mindestens 3
+Nachbarn über der Messgrenze. Werte: wichtigster gleich / Top 3 gleich / Spearman (Median).
+Zufall = wichtigster gleich bei zufälliger Rangfolge (Mittel von 1 / Zahl der Nachbarn über der Messgrenze).
+
+Modell       Ziele Zufall          Eingriff ~ Gradient           Eingriff ~ Gewicht           Gradient ~ Gewicht         Eingriff ~ Weglassen
+Policy s42     624   17 %         87 % /  93 % /  0.96         83 % /  89 % /  0.94         87 % /  92 % /  0.94         71 % /  87 % /  0.94
+Social-GRU     609   18 %         86 % /  93 % /  0.96         87 % /  93 % /  0.95         94 % /  96 % /  1.00         78 % /  90 % /  0.94
+Teacher s42    633   14 %         53 % /  72 % /  0.77         37 % /  65 % /  0.60         41 % /  66 % /  0.60         33 % /  59 % /  0.46
+Student        633   14 %         53 % /  76 % /  0.80         36 % /  63 % /  0.60         45 % /  67 % /  0.62         36 % /  60 % /  0.43
+
+Modelle untereinander (Eingriff, 30 cm): Anteil der gemeinsamen Zielpersonen mit demselben wichtigsten Nachbarn (in Klammern: Zufall)
+                 Policy s42     Social-GRU    Teacher s42        Student
+Policy s42     100 % (17 %)    68 % (16 %)    48 % (14 %)    45 % (14 %)
+Social-GRU      68 % (16 %)   100 % (18 %)    46 % (14 %)    45 % (14 %)
+Teacher s42     48 % (14 %)    46 % (14 %)   100 % (14 %)    58 % (14 %)
+Student         45 % (14 %)    45 % (14 %)    58 % (14 %)   100 % (14 %)

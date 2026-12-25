@@ -1,0 +1,108 @@
+#!/bin/bash --login
+# MoFlow im geschlossenen Kreis (Auftrag 4) auf dem Cluster. Nur CPU, nur feste Gewichte, nur val.
+# Normalerweise über model_comparison/server/submit_kreis.sh einreichen; das Skript lädt alles in einen eigenen
+# Ordner (Standard /work/benutzer/MoFlow_kreis), schreibt dort die sechs Laufstempel und vergleicht sie mit den
+# lokal berechneten.
+#
+# Ablauf: (1) Die sechs Stempel (kreis_laeufe.txt) noch einmal prüfen. (2) Aufgabenliste: jeder Lauf in so vielen
+# Teilen wie in kreis_laeufe.txt (Teacher-Hauptsätze je 16), dazu die Weltbaukasten-Rechnung je Modell; die langen
+# zuerst. (3) PROZESSE Aufgaben gleichzeitig, je ein Rechenfaden. Jeder Prozess prüft zu Beginn eine Szene (D, E
+# und G gegen Auftrag 1). G auf diesem Rechner: stetige Maße bis 1e-4 wie server/probe_check.py, Zählmaße nur
+# gezählt (anderer Prozessor als der Mac von Auftrag 1). Schlägt eine Prüfung oder ein Prozess fehl, startet keine
+# neue Aufgabe mehr; die laufenden rechnen zu Ende. Fertige Szenen werden übersprungen: Nach dem Zeitlimit einfach
+# neu einreichen, der Lauf macht dort weiter.
+#
+# Variablen: PROZESSE (Standard: SLURM_CPUS_PER_TASK), MOFLOW_ENV_DIR (Standard /work/$USER/moflow-env).
+# Nur für einen Probelauf im Kleinen (lokal): KREIS_ZIEL (anderer Ausgabeordner), KREIS_MAX_SZENEN (nur die ersten
+# Szenen), KREIS_WIEDERHOLUNGEN (Weltbaukasten, Standard 100).
+#SBATCH --job-name=kreis-moflow
+#SBATCH --output=logs/kreis-moflow-%j.out
+#SBATCH --time=06:00:00
+#SBATCH --mem=40G
+#SBATCH --cpus-per-task=16
+#SBATCH --mail-type=END,FAIL
+
+set -eo pipefail
+cd "${SLURM_SUBMIT_DIR:-.}"
+PROZESSE="${PROZESSE:-${SLURM_CPUS_PER_TASK:-16}}"
+ENV_DIR="${MOFLOW_ENV_DIR:-/work/${USER}/moflow-env}"
+PYTHON="${ENV_DIR}/bin/python"
+ZIEL="${KREIS_ZIEL:-outputs/abschluss_20261115/kreis}"
+WIEDERHOLUNGEN="${KREIS_WIEDERHOLUNGEN:-100}"
+EXTRA=""
+[[ -n "${KREIS_MAX_SZENEN:-}" ]] && EXTRA="--max-szenen ${KREIS_MAX_SZENEN}"
+[[ "${PROZESSE}" =~ ^[1-9][0-9]?$ ]] || { echo "PROZESSE muss eine Zahl von 1 bis 99 sein" >&2; exit 2; }
+[[ "${WIEDERHOLUNGEN}" =~ ^[1-9][0-9]*$ ]] && [[ "${KREIS_MAX_SZENEN:-1}" =~ ^[1-9][0-9]*$ ]] &&
+  [[ "${ZIEL}" =~ ^[A-Za-z0-9_./-]+$ ]] || { echo "Ungültiges KREIS_ZIEL, KREIS_MAX_SZENEN oder KREIS_WIEDERHOLUNGEN" >&2; exit 2; }
+test -x "${PYTHON}"
+test -f model_comparison/closed_loop_run.py || { echo "Falscher Arbeitsordner: $(pwd)" >&2; exit 2; }
+# Nur der eigene Ordner: Code, Daten und Checkpoints kommen von hier, nicht aus einem anderen Server-Checkout.
+export PYTHONPATH="$(pwd):$(pwd)/src"
+export PYTHONNOUSERSITE=1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+TOLERANZ_G=1e-4
+LAEUFE=model_comparison/server/kreis_laeufe.txt
+mkdir -p "${ZIEL}/logs" "${ZIEL}/weltbaukasten"
+
+echo "Job ${SLURM_JOB_ID:-lokal} auf $(hostname), $(date -u +%Y-%m-%dT%H:%M:%SZ), Ordner $(pwd), ${PROZESSE} Prozesse"
+lscpu 2>/dev/null | grep -E "^Model name|^CPU\(s\)" || true
+"${PYTHON}" -c 'import numpy, torch; print("numpy", numpy.__version__, "torch", torch.__version__)'
+
+echo "== Stempel =="
+# shellcheck disable=SC2086
+bash model_comparison/server/kreis_stempel.sh "${PYTHON}" "${ZIEL}" 1 ${EXTRA}
+
+# Aufgaben, die langen zuerst: Weltbaukasten Teacher (je eine Aufgabe), dann die Teile, zuletzt die kurzen.
+LISTE="${ZIEL}/logs/aufgaben_${SLURM_JOB_ID:-lokal}.txt"
+: > "${LISTE}"
+for modell in teacher_d1_s42 teacher_d1_s43; do
+  [[ -f "${ZIEL}/weltbaukasten/frontal_kreis_${modell}.json" ]] || echo "frontal ${modell}" >> "${LISTE}"
+done
+while read -r modell satz jede teile; do
+  [[ -z "${modell}" || "${modell}" == \#* ]] && continue
+  for ((teil = 0; teil < teile; teil++)); do
+    echo "kreis ${modell} ${satz} ${jede} ${teil}/${teile}" >> "${LISTE}"
+  done
+done < "${LAEUFE}"
+[[ -f "${ZIEL}/weltbaukasten/frontal_kreis_student.json" ]] || echo "frontal student" >> "${LISTE}"
+echo "== $(wc -l < "${LISTE}" | tr -d ' ') Aufgaben in ${PROZESSE} Prozessen (Liste ${LISTE}) =="
+
+aufgabe() {
+  local art=$1 modell=$2 log
+  if [[ "${art}" == frontal ]]; then
+    log="${ZIEL}/logs/frontal_${modell}.log"
+    "${PYTHON}" -u -m model_comparison.closed_loop_frontal --modelle "${modell}" --wiederholungen "${WIEDERHOLUNGEN}" \
+      --output-dir "${ZIEL}/weltbaukasten" >> "${log}" 2>&1 || {
+      echo "FEHLER: $* (siehe ${log})"; tail -n 15 "${log}"; exit 255; }
+  else
+    local satz=$3 jede=$4 teil=$5
+    log="${ZIEL}/logs/${modell}_${satz}_${teil/\//von}.log"
+    # shellcheck disable=SC2086
+    "${PYTHON}" -u -m model_comparison.closed_loop_run --modell "${modell}" --satz "${satz}" --jede "${jede}" \
+      --teil "${teil}" --output-dir "${ZIEL}" --toleranz-g "${TOLERANZ_G}" ${EXTRA} >> "${log}" 2>&1 || {
+      echo "FEHLER: $* (siehe ${log})"; tail -n 15 "${log}"; exit 255; }
+  fi
+  echo "fertig: $* ($(date -u +%H:%M:%S))"
+}
+export -f aufgabe
+export PYTHON ZIEL TOLERANZ_G WIEDERHOLUNGEN EXTRA
+FEHLER=0
+# Exitcode 255 einer Aufgabe: xargs startet keine weitere mehr.
+tr '\n' '\0' < "${LISTE}" | xargs -0 -P "${PROZESSE}" -n 1 bash -c 'aufgabe $1' _ || FEHLER=1
+
+echo "== Stand $(date -u +%Y-%m-%dT%H:%M:%SZ) =="
+"${PYTHON}" - "${ZIEL}" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+folder = Path(sys.argv[1])
+for stamp in sorted(folder.glob("lauf_*.json")):
+    data = json.loads(stamp.read_text(encoding="utf-8"))
+    done = [path for path in (folder / "teile" / data["modell"] / data["satz"]).glob("szene_*.npz")
+            if not path.name.endswith(".tmp.npz")]
+    print(f"{data['modell']:15s} {data['satz']:6s} {len(done):4d} von {len(data['auswahl'])} Szenen")
+for name in ("teacher_d1_s42", "teacher_d1_s43", "student"):
+    print(f"Weltbaukasten {name}: {'fertig' if (folder / 'weltbaukasten' / f'frontal_kreis_{name}.json').exists() else 'fehlt'}")
+PY
+exit "${FEHLER}"

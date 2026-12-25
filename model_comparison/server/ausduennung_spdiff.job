@@ -1,0 +1,68 @@
+#!/bin/bash --login
+# Ausdünnungskurve, Gruppe SPDiff, auf einer GPU des Clusters. Nur feste Gewichte, nur val.
+# Normalerweise über model_comparison/server/submit_ausduennung_spdiff.sh einreichen; das Skript lädt
+# alles in einen eigenen Ordner (Standard /work/benutzer/MoFlow_abschluss) und prüft den Stempel vorher.
+#
+# Ablauf: (1) Probeszene 3 mit allen Stufen in einen eigenen Ordner, Vergleich mit dem CPU-Lauf vom 15.11.
+# (gemeinsame Stufen 0/10/20/40/80 %); weicht sie ab, endet der Job. (2) PROZESSE Prozesse teilen sich die
+# 125 Szenen (--teil i/PROZESSE) und die eine GPU. Fertige Szenen werden übersprungen: Nach dem Zeitlimit
+# einfach neu einreichen, der Lauf macht dort weiter.
+#
+# Variablen: PROZESSE (Standard 6), MOFLOW_ENV_DIR (Standard /work/$USER/moflow-env).
+#SBATCH --job-name=ausduennung-spdiff
+#SBATCH --output=logs/ausduennung-spdiff-%j.out
+#SBATCH --time=14:00:00
+#SBATCH --mem=32G
+#SBATCH --cpus-per-task=8
+#SBATCH --gres=gpu:1,gpu_mem:12G,ccc:75
+#SBATCH --mail-type=END,FAIL
+
+set -eo pipefail
+cd "${SLURM_SUBMIT_DIR:-.}"
+PROZESSE="${PROZESSE:-6}"
+ENV_DIR="${MOFLOW_ENV_DIR:-/work/${USER}/moflow-env}"
+PYTHON="${ENV_DIR}/bin/python"
+[[ "${PROZESSE}" =~ ^[1-9][0-9]?$ ]] || { echo "PROZESSE muss eine Zahl von 1 bis 99 sein" >&2; exit 2; }
+test -x "${PYTHON}"
+test -f model_comparison/thinning_run.py || { echo "Falscher Arbeitsordner: $(pwd)" >&2; exit 2; }
+# Nur der eigene Ordner: Code, Daten und Checkpoint kommen von hier, nicht aus dem alten Server-Checkout.
+export PYTHONPATH="$(pwd):$(pwd)/src"
+export PYTHONNOUSERSITE=1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+
+STUFEN=(0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8)
+ZIEHUNGEN=(1 2 2 2 3 3 4 5 8)
+ZIEL=outputs/abschluss_20261115/ausduennung_10
+PROBE=outputs/abschluss_20261115/ausduennung_10_probe
+mkdir -p "${ZIEL}/logs" "${PROBE}"
+
+echo "Job ${SLURM_JOB_ID:-lokal} auf $(hostname), $(date -u +%Y-%m-%dT%H:%M:%SZ), Ordner $(pwd), ${PROZESSE} Prozesse"
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv || true
+"${PYTHON}" -c 'import numpy, torch; print("numpy", numpy.__version__, "torch", torch.__version__, "cuda", torch.version.cuda, torch.cuda.get_device_name(0))'
+
+echo "== Probe: Szene 3, alle Stufen =="
+"${PYTHON}" -u -m model_comparison.thinning_run --gruppe spdiff --device cuda --output-dir "${PROBE}" \
+  --stufen "${STUFEN[@]}" --ziehungen "${ZIEHUNGEN[@]}" --max-szenen 2 --teil 1/2 --pruefen 1
+"${PYTHON}" -m model_comparison.server.probe_check --referenz outputs/abschluss_20261115/ausduennung \
+  --probe "${PROBE}" --gruppe spdiff --szene 3
+
+echo "== Hauptlauf: 125 Szenen in ${PROZESSE} Prozessen =="
+PIDS=()
+for ((teil = 0; teil < PROZESSE; teil++)); do
+  "${PYTHON}" -u -m model_comparison.thinning_run --gruppe spdiff --device cuda --output-dir "${ZIEL}" \
+    --stufen "${STUFEN[@]}" --ziehungen "${ZIEHUNGEN[@]}" --teil "${teil}/${PROZESSE}" \
+    >> "${ZIEL}/logs/spdiff_${teil}.log" 2>&1 &
+  PIDS+=($!)
+done
+FEHLER=0
+for ((teil = 0; teil < PROZESSE; teil++)); do
+  if ! wait "${PIDS[teil]}"; then
+    echo "Prozess ${teil}/${PROZESSE} ist mit Fehler beendet, siehe ${ZIEL}/logs/spdiff_${teil}.log" >&2
+    tail -n 20 "${ZIEL}/logs/spdiff_${teil}.log" >&2 || true
+    FEHLER=1
+  fi
+done
+FERTIG="$(find "${ZIEL}/teile/spdiff" -name 'szene_*.npz' ! -name '*.tmp.npz' | wc -l | tr -d ' ')"
+echo "Fertige Szenen: ${FERTIG} von 125, $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+tail -n 2 "${ZIEL}"/logs/spdiff_*.log || true
+exit "${FEHLER}"

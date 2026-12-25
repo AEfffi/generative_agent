@@ -1,0 +1,121 @@
+{
+  "format": "moflow_objectives_wall_calibration/v1",
+  "created": "2026-11-11T23:59:52+00:00",
+  "init_checkpoint": {
+    "path": "outputs/moflow_objectives/bi2009_v3v4_20261109/teacher_V3/V3_FM_S10_log_m-0.5_s1.5_dire_drop_emb_m0.5_k20.0_IS_TN_NN_B_REG_M_bi2009_min_max_LR0.0001_WD0.01_CLS_1.0_BS2_EP50/models/checkpoint_last.pt",
+    "sha256": "f58db8384db82d91a8c48ea9b89af641b5197b9173170ddfb3fa8ba3f557ba79",
+    "step": 34750,
+    "config": "outputs/moflow_objectives/bi2009_v3v4_20261109/teacher_V3/V3_FM_S10_log_m-0.5_s1.5_dire_drop_emb_m0.5_k20.0_IS_TN_NN_B_REG_M_bi2009_min_max_LR0.0001_WD0.01_CLS_1.0_BS2_EP50/teacher_V3_updated.yml"
+  },
+  "data": {
+    "dir": "data/interim/moflow_bi2009",
+    "subset": "bi2009",
+    "sha256": {
+      "train": "f5284dd5000977e47cc93e4f6d66c6b39b7fe6ea7a788dfe0e21d7e71c97ba48",
+      "val": "702dbebd189ad8126aed82333ca431cfaefe5876153bef9e6d06b49e2908e105",
+      "test": "ed3ab407dcad38cf067fd699eed5da7062291bc62493cd8280c90fa6e3ab3a1d"
+    }
+  },
+  "walls": {
+    "3.0": {
+      "width_m": 3.0,
+      "x_min": -4.25,
+      "x_max": 4.25,
+      "edge_low": 0.13371120393276215,
+      "edge_high": 2.839099884033203,
+      "points": 226727,
+      "recordings": [
+        "bot-300-050-050",
+        "bot-300-085-085",
+        "bot-300-100-100"
+      ]
+    },
+    "3.6": {
+      "width_m": 3.6,
+      "x_min": -4.25,
+      "x_max": 4.25,
+      "edge_low": 0.12071119993925095,
+      "edge_high": 3.4736740589141846,
+      "points": 595508,
+      "recordings": [
+        "bot-360-050-050",
+        "bot-360-075-075",
+        "bot-360-090-090",
+        "bot-360-200-200",
+        "bot-360-250-250"
+      ]
+    }
+  },
+  "wall_share": 0.3,
+  "expected": {
+    "reg": 0.30123097291501644,
+    "wall": 10.817698962558424
+  },
+  "wall_weight": 0.008353836817541859,
+  "measurement": {
+    "batches": 100,
+    "scenes": 200,
+    "seed": 42,
+    "t_probability": [
+      0.1289259164882876,
+      0.14838022396654243,
+      0.1311446598473907,
+      0.1166752090325614,
+      0.10543265048345418,
+      0.09640096602862525,
+      0.08850052729237545,
+      0.08025887836900358,
+      0.06820432589269321,
+      0.03607664259906618
+    ],
+    "seconds": 585,
+    "mode": "Trainingsmodus (Dropout an), ohne Gradienten"
+  },
+  "profile": {
+    "t": [
+      0.05,
+      0.15,
+      0.25,
+      0.35,
+      0.45,
+      0.55,
+      0.65,
+      0.75,
+      0.85,
+      0.95
+    ],
+    "reg": [
+      0.3021394381672144,
+      0.2997172336280346,
+      0.3011293925344944,
+      0.3019013936072588,
+      0.29998086757957937,
+      0.30266702741384505,
+      0.3011894504725933,
+      0.30244481593370437,
+      0.300434198230505,
+      0.30113523080945015
+    ],
+    "wall": [
+      11.248361449241639,
+      10.036006288528442,
+      9.974448067545891,
+      10.629402086138725,
+      10.589654897451402,
+      11.46461920619011,
+      10.276096971035004,
+      12.850574744939804,
+      11.344524991512298,
+      10.915964169502258
+    ]
+  },
+  "samples": {
+    "contact_threshold_m": 0.2750649154186249,
+    "persons": 6439,
+    "contact_share_model": 0.1635890657032734,
+    "contact_share_real": 0.08774654449448673,
+    "wall_persons": 6705,
+    "wall_share_model": 0.16674123842444197,
+    "wall_share_real": 0.0
+  }
+}

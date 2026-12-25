@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pedestrian-fm"
+version = "0.1.0"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+# Erzeugte Ergebnisse und heruntergeladene Laeufe sind keine Quelltexte.
+extend-exclude = ["downloads", "outputs", "output", "test_outputs", "tmp", ".codex_tmp"]
+
+[tool.ruff.lint.per-file-ignores]
+# Diese Dateien setzen sys.path, bevor sie die Projektmodule importieren.
+"tests/*" = ["E402"]

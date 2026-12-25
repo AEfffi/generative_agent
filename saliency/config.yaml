@@ -1,0 +1,131 @@
+# Zentrale Einstellungen fuer die Saliency-Analyse.
+# Start: .venv/bin/python saliency/run_analysis.py
+
+model:
+  # "auto" nimmt den zuletzt geaenderten Student-Checkpoint.
+  # Alternativ einen konkreten Pfad relativ zum Projektordner eintragen.
+  checkpoint: auto
+  checkpoint_glob: outputs/moflow_bi/imle_bi/*/models/checkpoint_best.pt
+
+  # "auto" nimmt die *_updated.yml direkt neben dem ausgewaehlten Checkpoint.
+  run_config: auto
+
+  # cpu ist fuer die kleine Analyse stabil und reproduzierbar.
+  # Erlaubt sind ausserdem auto, mps und cuda.
+  device: cpu
+
+data:
+  directory: data/interim/moflow_bi
+  subset: bi
+  split: test
+
+analysis:
+  # Indizes der zu analysierenden Trajektorien im gewaehlten Split.
+  # Wird ignoriert, wenn sample_selection.mode != manual ist.
+  sample_indices: [0]
+  agent_index: 0
+
+  sample_selection:
+    # manual        = sample_indices oben direkt verwenden
+    # bidirectional = Szenen mit Gegenverkehr automatisch waehlen (siehe unten)
+    # close_encounter = enge Begegnung zweier entgegenkommender Personen,
+    #                   bevorzugt in der raeumlichen/zeitlichen Szenenmitte
+    mode: close_encounter
+    # Anzahl automatisch gewaehlter Samples.
+    count: 1
+    # Mindestzahl Personen je Richtung, damit eine Szene als "Gegenverkehr" zaehlt.
+    min_per_direction: 2
+    # Einstellungen fuer close_encounter.
+    max_distance_m: 0.5
+    opposite_direction_cos: -0.3
+    edge_margin_steps: 2
+
+  # Welche der 20 Vorhersagen erklaert werden soll:
+  # best_ade = beste Vorhersage relativ zur echten Zukunft
+  # index    = Vorhersage aus mode_index
+  # all      = alle Vorhersagen gemeinsam (deutlich langsamer)
+  mode: best_ade
+  mode_index: 0
+
+  # all, final oder eine Liste von 0-basierten Zukunftsindizes, z. B. [0, 5, 11]
+  future_steps: all
+
+  # both, x oder y
+  coordinates: both
+
+  # RMS-Jacobian: Betrag der Gradienten der gewaehlten Vorhersagepunkte
+  # bezogen auf jeden beobachteten Eingabewert.
+  method: gradient
+
+  # per_sample skaliert jede Karte auf 0..1; none behaelt die Rohwerte.
+  normalization: per_sample
+  random_seed: 42
+  dt_seconds: 0.4
+
+# Zusaetzliche, raeumlich intuitivere Auswertung. Das Feld wird ausschliesslich
+# aus den beobachteten Punkten (t <= 0) der anderen Personen derselben Szene
+# gebaut -- reine Diagnostik im Nachhinein, das Modell bekommt diese Nachbarn
+# nicht als Eingabe (siehe Hinweis in der Grafik selbst).
+vector_field:
+  enabled: true
+  include_target: false
+  grid_points: [25, 15]
+  bandwidth_m: 0.8
+  min_weight: 0.15
+  arrow_seconds: 0.5
+  show_all_predictions: true
+  # Im ausgewaehlten gemeinsamen Modus auch die Zukunft aller Nachbarn fein
+  # gestrichelt und in ihrer beobachteten Richtungsfarbe einzeichnen.
+  show_neighbor_predictions: true
+
+  # Kartengrenze: "scene" zeigt die komplette beobachtete Szene (alle
+  # Nachbarn, nur Vergangenheit) -- unabhaengig von Vorhersage/GT, bleibt also
+  # weiterhin vergleichbar und waechst nicht mit unsicheren Vorhersagen mit,
+  # zeigt aber den ganzen Korridor-Ausschnitt (z. B. Gegenverkehr auf der
+  # anderen Seite). "fixed_radius" nutzt stattdessen eine feste, enge Box
+  # (box_radius_m) um die Zielperson, wenn ein garantiert gleich grosser
+  # Nahbereich wichtiger ist als der Ueberblick.
+  box_mode: scene
+  box_margin_m: 1.0   # Rand um die Szene, nur bei box_mode: scene
+  box_radius_m: 6.0   # Radius um die Zielperson, nur bei box_mode: fixed_radius
+  # Gemeinsames horizontales Fokusfenster der beiden Analyse-GIFs.
+  x_limits: [-5.0, 5.0]
+
+  # Ab hier zaehlt ein Nachbar als "relevant" fuer die Infobox und den
+  # Winkelvergleich (statt der Gesamtzahl aller Personen im Sichtfeld).
+  neighbor_radius_m: 3.0
+  # Fallback fuer duenn besetzte Szenen: sind weniger als so viele Personen
+  # im Radius, werden stattdessen die naechsten so vielen gezaehlt.
+  min_relevant_neighbors: 3
+
+  # Richtungsklassifikation der Nachbarn relativ zur Zielperson (Kosinus der
+  # Geschwindigkeitsvektoren): > same_direction_cos = gleiche Richtung,
+  # < opposite_direction_cos = entgegenkommend, dazwischen = querend.
+  same_direction_cos: 0.3
+  opposite_direction_cos: -0.3
+
+  # Der Winkelvergleich in der Infobox wird unterdrueckt, wenn entweder die
+  # lokale Beobachtungsrichtung zu langsam ist (Richtung waere nur Rauschen)
+  # oder mehr als dieser Anteil der relevanten Nachbarn entgegenkommt (dann
+  # gibt es keine einzelne aussagekraeftige Vergleichsrichtung).
+  field_speed_threshold_mps: 0.05
+  oncoming_warning_fraction: 0.2
+
+# Optionaler Vergleich mit dem unretillierten Flow-Matching-Teacher (vor der
+# IMLE-Destillation). Erzeugt zusaetzlich sample_XXXXX_vector_field_teacher.png.
+# Braucht vector_field.enabled: true; es gibt dafuer keine Gradienten-Saliency,
+# da FlowMatcher.sample() unter torch.no_grad laeuft (nur Vorhersagevergleich).
+teacher:
+  enabled: true
+  checkpoint: auto
+  checkpoint_glob: outputs/moflow_bi/cor_fm_bi/*/models/checkpoint_best.pt
+  run_config: auto
+  # Feld weglassen = dasselbe Geraet wie model.device (Standard). Zum
+  # Ueberschreiben hier explizit cpu, mps, cuda oder auto eintragen.
+
+output:
+  directory: outputs/saliency
+  save_png: true
+  save_npz: true
+  save_csv: true
+  dpi: 150

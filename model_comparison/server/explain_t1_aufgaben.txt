@@ -1,0 +1,13 @@
+# Aufgaben von H6 bei t+1 (Plan A vom 19.11.2026: alle 63 Szenen des H6-Hauptlaufs, ohne SPDiff), gelesen von
+# explain_t1.job. Spalten: Modell, Teile (Prozesse). Lange zuerst. Die Teile sind so gewählt, dass jeder etwa gleich
+# lange rechnet (geschätzt aus dem alten Lauf und der Probe vom 20.11.: Student etwa doppelt so lange wie ein Teacher,
+# Social-GRU und jede Policy zusammen weniger als ein Teacher-Teil).
+student 10
+teacher_d1_s42 5
+teacher_d1_s43 5
+agent_s44 1
+agent_s46 1
+agent_s45 1
+agent_s42 1
+agent_s43 1
+gru 1

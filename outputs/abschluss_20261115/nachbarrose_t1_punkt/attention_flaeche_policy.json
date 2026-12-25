@@ -1,0 +1,143 @@
+{
+  "modell": "agent_s42",
+  "name": "Policy s42",
+  "lauf": "nachbarrose_t1_punkt",
+  "verschiebungsart": "punkt",
+  "szenen": 63,
+  "weiten": {
+    "10cm": {
+      "Attention": {
+        "ziele": 616,
+        "wichtigster_gleich": 0.8555194805194806,
+        "top3_gleich": 0.8825757575757576,
+        "spearman_median": 0.9642857142857145,
+        "deckung_median": 0.8910388015226933,
+        "anteil_des_echten_wichtigsten_median": 0.5051391938035231,
+        "reichweite_90_median_m": 1.7746917814460164,
+        "von_vorn_median": 0.9684919295578669,
+        "ziele_gehend": 616
+      },
+      "Gradient": {
+        "ziele": 616,
+        "wichtigster_gleich": 0.9594155844155844,
+        "top3_gleich": 0.9729437229437228,
+        "spearman_median": 0.9975535085829204,
+        "deckung_median": 0.9684820489113732,
+        "anteil_des_echten_wichtigsten_median": 0.5289412806072102,
+        "reichweite_90_median_m": 1.7670628867760856,
+        "von_vorn_median": 0.9617817886435291,
+        "ziele_gehend": 616
+      },
+      "Weglassen": {
+        "ziele": 616,
+        "wichtigster_gleich": 0.702922077922078,
+        "top3_gleich": 0.8528138528138529,
+        "spearman_median": 0.9560439560439561,
+        "deckung_median": 0.8250807927203506,
+        "anteil_des_echten_wichtigsten_median": 0.4675069893156937,
+        "reichweite_90_median_m": 1.9041202034553004,
+        "von_vorn_median": 0.9421965991777701,
+        "ziele_gehend": 616
+      },
+      "Nähe": {
+        "ziele": 616,
+        "wichtigster_gleich": 0.19805194805194806,
+        "top3_gleich": 0.4734848484848485,
+        "spearman_median": 0.5034632034632034,
+        "deckung_median": 0.306101328253669,
+        "anteil_des_echten_wichtigsten_median": 0.0694378275960841,
+        "reichweite_90_median_m": 5.260895076802623,
+        "von_vorn_median": 0.5933294180256885,
+        "ziele_gehend": 616
+      },
+      "Zufall": {
+        "ziele": 616,
+        "wichtigster_gleich": 0.03361184606670107,
+        "top3_gleich": 0.10083553820010319,
+        "spearman_median": 0.0,
+        "deckung_median": 0.1708352101898502,
+        "anteil_des_echten_wichtigsten_median": 0.029411764705882353,
+        "reichweite_90_median_m": 7.318834781696852,
+        "von_vorn_median": 0.7142857142857143
+      },
+      "echt": {
+        "ziele": 616,
+        "anteil_des_echten_wichtigsten_median": 0.5165930979874185,
+        "reichweite_90_median_m": 1.7824096845428046,
+        "von_vorn_median": 0.9603127132669541,
+        "ziele_gehend": 616,
+        "nachbarn_median": 34.0,
+        "ueber_messgrenze_median": 12.0,
+        "ohne_gueltige_richtung": 0,
+        "eigengewicht_median": 0.0
+      }
+    },
+    "30cm": {
+      "Attention": {
+        "ziele": 625,
+        "wichtigster_gleich": 0.8608,
+        "top3_gleich": 0.8853333333333332,
+        "spearman_median": 0.9690402476780186,
+        "deckung_median": 0.8964445541485857,
+        "anteil_des_echten_wichtigsten_median": 0.5114656473807988,
+        "reichweite_90_median_m": 1.7674408962063501,
+        "von_vorn_median": 0.9686597577907462,
+        "ziele_gehend": 625
+      },
+      "Gradient": {
+        "ziele": 625,
+        "wichtigster_gleich": 0.9008,
+        "top3_gleich": 0.9312,
+        "spearman_median": 0.9892857142857142,
+        "deckung_median": 0.9246492932081751,
+        "anteil_des_echten_wichtigsten_median": 0.5358356717065782,
+        "reichweite_90_median_m": 1.7499887528918583,
+        "von_vorn_median": 0.9623131393948279,
+        "ziele_gehend": 625
+      },
+      "Weglassen": {
+        "ziele": 625,
+        "wichtigster_gleich": 0.7104,
+        "top3_gleich": 0.8394666666666666,
+        "spearman_median": 0.9627594627594628,
+        "deckung_median": 0.8201918218172898,
+        "anteil_des_echten_wichtigsten_median": 0.47602221875639955,
+        "reichweite_90_median_m": 1.8969909069627149,
+        "von_vorn_median": 0.9427804035801928,
+        "ziele_gehend": 625
+      },
+      "Nähe": {
+        "ziele": 625,
+        "wichtigster_gleich": 0.1872,
+        "top3_gleich": 0.4768,
+        "spearman_median": 0.6,
+        "deckung_median": 0.32414064687936833,
+        "anteil_des_echten_wichtigsten_median": 0.06862924134497185,
+        "reichweite_90_median_m": 5.2959148603353325,
+        "von_vorn_median": 0.5937764504075308,
+        "ziele_gehend": 625
+      },
+      "Zufall": {
+        "ziele": 625,
+        "wichtigster_gleich": 0.03470430607157587,
+        "top3_gleich": 0.1041129182147276,
+        "spearman_median": 0.0,
+        "deckung_median": 0.17820316054836122,
+        "anteil_des_echten_wichtigsten_median": 0.03125,
+        "reichweite_90_median_m": 7.314348502823516,
+        "von_vorn_median": 0.7142857142857143
+      },
+      "echt": {
+        "ziele": 625,
+        "anteil_des_echten_wichtigsten_median": 0.49580785968265234,
+        "reichweite_90_median_m": 1.8070186685024392,
+        "von_vorn_median": 0.9556770950801259,
+        "ziele_gehend": 625,
+        "nachbarn_median": 32.0,
+        "ueber_messgrenze_median": 14.0,
+        "ohne_gueltige_richtung": 0,
+        "eigengewicht_median": 0.0
+      }
+    }
+  }
+}

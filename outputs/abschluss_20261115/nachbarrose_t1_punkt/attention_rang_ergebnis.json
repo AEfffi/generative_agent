@@ -1,0 +1,199 @@
+{
+  "modelle": {
+    "agent_s42": {
+      "name": "Policy s42",
+      "ziele": 624,
+      "zufall_wichtigster": 0.1666764948014948,
+      "zufall_top3": 0.5000294844044845,
+      "Eingriff~Gradient": {
+        "wichtigster": 0.8701923076923077,
+        "top3": 0.9326923076923077,
+        "spearman": 0.9642857142857145
+      },
+      "Eingriff~Gewicht": {
+        "wichtigster": 0.8349358974358975,
+        "top3": 0.8915598290598289,
+        "spearman": 0.942857142857143
+      },
+      "Gradient~Gewicht": {
+        "wichtigster": 0.8717948717948718,
+        "top3": 0.9155982905982905,
+        "spearman": 0.942857142857143
+      },
+      "Eingriff~Weglassen": {
+        "wichtigster": 0.7147435897435898,
+        "top3": 0.8744658119658121,
+        "spearman": 0.9411255411255411
+      }
+    },
+    "gru": {
+      "name": "Social-GRU",
+      "ziele": 609,
+      "zufall_wichtigster": 0.18246822052240774,
+      "zufall_top3": 0.5474046615672231,
+      "Eingriff~Gradient": {
+        "wichtigster": 0.8620689655172413,
+        "top3": 0.9261083743842364,
+        "spearman": 0.9642857142857145
+      },
+      "Eingriff~Gewicht": {
+        "wichtigster": 0.8702791461412152,
+        "top3": 0.9304871373836893,
+        "spearman": 0.9523809523809524
+      },
+      "Gradient~Gewicht": {
+        "wichtigster": 0.9392446633825944,
+        "top3": 0.9567597153804052,
+        "spearman": 0.9999999999999999
+      },
+      "Eingriff~Weglassen": {
+        "wichtigster": 0.7799671592775042,
+        "top3": 0.9020251778872467,
+        "spearman": 0.942857142857143
+      }
+    },
+    "teacher_d1_s42": {
+      "name": "Teacher s42",
+      "ziele": 633,
+      "zufall_wichtigster": 0.14138814247010703,
+      "zufall_top3": 0.4241644274103211,
+      "Eingriff~Gradient": {
+        "wichtigster": 0.5323854660347551,
+        "top3": 0.7156398104265402,
+        "spearman": 0.7714285714285715
+      },
+      "Eingriff~Gewicht": {
+        "wichtigster": 0.3744075829383886,
+        "top3": 0.6503422854133754,
+        "spearman": 0.6
+      },
+      "Gradient~Gewicht": {
+        "wichtigster": 0.41390205371248023,
+        "top3": 0.6550816219062664,
+        "spearman": 0.6
+      },
+      "Eingriff~Weglassen": {
+        "wichtigster": 0.334913112164297,
+        "top3": 0.5913638757240653,
+        "spearman": 0.4642857142857144
+      }
+    },
+    "student": {
+      "name": "Student",
+      "ziele": 633,
+      "zufall_wichtigster": 0.14138814247010703,
+      "zufall_top3": 0.4241644274103211,
+      "Eingriff~Gradient": {
+        "wichtigster": 0.5308056872037915,
+        "top3": 0.7630331753554502,
+        "spearman": 0.7999999999999999
+      },
+      "Eingriff~Gewicht": {
+        "wichtigster": 0.36492890995260663,
+        "top3": 0.6340179041600843,
+        "spearman": 0.6
+      },
+      "Gradient~Gewicht": {
+        "wichtigster": 0.45023696682464454,
+        "top3": 0.6714060031595577,
+        "spearman": 0.6166666666666666
+      },
+      "Eingriff~Weglassen": {
+        "wichtigster": 0.36334913112164297,
+        "top3": 0.6029489204844656,
+        "spearman": 0.42857142857142866
+      }
+    }
+  },
+  "untereinander": {
+    "agent_s42": {
+      "agent_s42": {
+        "anteil": 1.0,
+        "zufall": 0.1666764948014948,
+        "ziele": 624
+      },
+      "gru": {
+        "anteil": 0.6842105263157895,
+        "zufall": 0.1604099589827582,
+        "ziele": 608
+      },
+      "teacher_d1_s42": {
+        "anteil": 0.483974358974359,
+        "zufall": 0.14086329196086178,
+        "ziele": 624
+      },
+      "student": {
+        "anteil": 0.44551282051282054,
+        "zufall": 0.14086329196086178,
+        "ziele": 624
+      }
+    },
+    "gru": {
+      "agent_s42": {
+        "anteil": 0.6842105263157895,
+        "zufall": 0.1604099589827582,
+        "ziele": 608
+      },
+      "gru": {
+        "anteil": 1.0,
+        "zufall": 0.18246822052240774,
+        "ziele": 609
+      },
+      "teacher_d1_s42": {
+        "anteil": 0.4630541871921182,
+        "zufall": 0.14041084091968092,
+        "ziele": 609
+      },
+      "student": {
+        "anteil": 0.4482758620689655,
+        "zufall": 0.14041084091968092,
+        "ziele": 609
+      }
+    },
+    "teacher_d1_s42": {
+      "agent_s42": {
+        "anteil": 0.483974358974359,
+        "zufall": 0.14086329196086178,
+        "ziele": 624
+      },
+      "gru": {
+        "anteil": 0.4630541871921182,
+        "zufall": 0.14041084091968092,
+        "ziele": 609
+      },
+      "teacher_d1_s42": {
+        "anteil": 1.0,
+        "zufall": 0.14138814247010703,
+        "ziele": 633
+      },
+      "student": {
+        "anteil": 0.5813586097946287,
+        "zufall": 0.14138814247010703,
+        "ziele": 633
+      }
+    },
+    "student": {
+      "agent_s42": {
+        "anteil": 0.44551282051282054,
+        "zufall": 0.14086329196086178,
+        "ziele": 624
+      },
+      "gru": {
+        "anteil": 0.4482758620689655,
+        "zufall": 0.14041084091968092,
+        "ziele": 609
+      },
+      "teacher_d1_s42": {
+        "anteil": 0.5813586097946287,
+        "zufall": 0.14138814247010703,
+        "ziele": 633
+      },
+      "student": {
+        "anteil": 1.0,
+        "zufall": 0.14138814247010703,
+        "ziele": 633
+      }
+    }
+  },
+  "verschiebungsart": "punkt"
+}

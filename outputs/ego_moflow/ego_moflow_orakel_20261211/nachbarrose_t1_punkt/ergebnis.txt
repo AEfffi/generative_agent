@@ -1,0 +1,70 @@
+Nachbarrose t+1 von CAT-K und Ego-MoFlow alt, Stempel 48f8d911ca5d123a (63 val-Szenen, dieselben Zielpersonen und Nachbarn wie Policy, GRU und MoFlow; nur der letzte beobachtete Punkt von N verschoben, 24 Richtungen; Antwort von Z bei t+1). Hauptweite 10 cm, 30 cm als Belastungsprobe.
+CAT-K A = Ego-MoFlow W6b-A (Feinabstimmung im geschlossenen Kreis, mit Fächer-Anker). „+ Orakel“: Wahl je Person und Schritt nach O2-schonend, Top-15 (mittigster Kandidat ohne Kontakt in 2 s bei konstanter Geschwindigkeit der Nachbarn, sonst größter Abstand); „Medoid“: Medoid der 20 Kandidaten. Beide eine Welt. Gradient beim Orakel bei festgehaltener Wahl (nur Generator), Attention die des Generators.
+
+1. Prüfungen
+  CAT-K A + Orakel (O2-schonend, Top-15): 63 Szenen; Auswahl wie im Hauptlauf in allen Szenen: True; Grundlauf gegen normale Vorhersage höchstens 0.48 µm; Nullzeilen 0.48 µm, mit anderer Wahl 0; Weglassen per Maske gegen echtes Streichen 0.48 µm
+  CAT-K A (Medoid): 63 Szenen; Auswahl wie im Hauptlauf in allen Szenen: True; Grundlauf gegen normale Vorhersage höchstens 0.48 µm; Nullzeilen 0.48 µm, mit anderer Wahl 0; Weglassen per Maske gegen echtes Streichen –
+
+2. Gradient gegen Eingriff (R1): Treffer = Richtung ≤ 45° und echt ÷ Gradient ½–2; Anteil der bewerteten Hälften. Paare = 6 nächste Nachbarn + Begegnungspartner.
+  Modell                 Weite   näher  weiter    Richtung n/w  Stärke n/w    echt÷Grad. n/w   Wahl kippt    ohne Kippen n/w
+  CAT-K A + Orakel (O2-schonend, Top-15)  10cm    60 %    70 %    72 % /  75 %  75 % /  89 %     1,13 /   1,04        7,9 %        80 % / 78 %
+                          30cm    21 %    49 %    57 % /  62 %  33 % /  77 %    16,18 /   1,08       12,0 %        54 % / 57 %
+                          50cm    15 %    40 %    56 % /  60 %  25 % /  65 %    10,41 /   1,08       13,0 %        45 % / 48 %
+  CAT-K A (Medoid)        10cm    80 %    78 %    80 % /  79 %  99 % /  99 %     1,05 /   1,01        0,1 %        80 % / 78 %
+                          30cm    57 %    57 %    65 % /  64 %  87 % /  89 %     1,12 /   1,00        0,2 %        57 % / 57 %
+                          50cm    46 %    47 %    59 % /  60 %  76 % /  77 %     1,07 /   0,95        0,4 %        46 % / 47 %
+  Agenten-Policy s42      10cm    88 %    77 %    89 % /  78 %  98 % /  99 %     1,26 /   0,84                                
+                          30cm    38 %    37 %    84 % /  55 %  48 % /  77 %     2,02 /   0,68                                
+                          50cm    21 %    17 %    81 % /  49 %  29 % /  49 %     3,11 /   0,56                                
+  Social-GRU              10cm    75 %    68 %    76 % /  68 %  99 % / 100 %     1,18 /   0,98                                
+                          30cm    34 %    32 %    70 % /  52 %  55 % /  70 %     1,73 /   0,91                                
+                          50cm    18 %    17 %    68 % /  51 %  36 % /  41 %     2,46 /   0,69                                
+  MoFlow Teacher D1 s42   10cm    75 %    76 %    81 % /  78 %  93 % /  96 %     1,10 /   0,94                                
+                          30cm    56 %    48 %    69 % /  63 %  80 % /  77 %     1,14 /   0,79                                
+                          50cm    44 %    34 %    61 % /  57 %  71 % /  61 %     1,08 /   0,63                                
+  MoFlow Student          10cm    71 %    73 %    79 % /  76 %  89 % /  96 %     1,09 /   0,95                                
+                          30cm    53 %    47 %    69 % /  61 %  78 % /  77 %     1,12 /   0,79                                
+                          50cm    45 %    34 %    65 % /  56 %  70 % /  61 %     1,04 /   0,63                                
+  Wahl kippt = Anteil der gültigen Schübe, bei denen Z einen anderen der 20 Kandidaten wählt (nur Ego-MoFlow); ohne Kippen = R1 nur über Hälften, in deren stärkster echter Richtung die Wahl bleibt.
+  CAT-K A + Orakel (O2-schonend, Top-15): Weglassen eines Nachbarn lässt die Wahl kippen in 5,7 % der Paare
+  CAT-K A (Medoid): Weglassen eines Nachbarn lässt die Wahl kippen in 0,2 % der Paare
+
+3./4. Wer beeinflusst Z, und nennen Attention und Gradient dieselben Nachbarn? Weite 10 cm
+  Modell                  Antwort     90 % wichtigster  Top 3 Top 10 Reichw. von vorn nah÷fern | Att. wichtigster Att. Deckung Rollout w. Rollout D. | Grad. w. Grad. D. | Weglassen w. Nähe w. Zufall w. Zufall D.
+  CAT-K A + Orakel (O2-schonend, Top-15)  1,11 mm  72,3 mm        32 %   58 %   82 %   5,3 m     83 %      3,2 |              3 %         46 %        6 %       50 % |     15 %     52 % |         30 %    24 %       4 %      49 %
+  CAT-K A (Medoid)        0,69 mm   2,2 mm         8 %   21 %   54 %   6,7 m     77 %      1,1 |              6 %         77 %       15 %       81 % |     85 %     97 % |         29 %     2 %       4 %      75 %
+  Agenten-Policy s42      1,15 mm  16,7 mm        52 %   89 %  100 %   1,8 m     96 %  13026,3 |             86 %         89 %                       |     96 %     97 % |         70 %    20 %       3 %      17 %
+  Social-GRU              1,01 mm  16,7 mm        48 %   91 %  100 %   2,7 m     97 %    271,7 |             91 %         95 %                       |     99 %     99 % |         62 %    11 %       3 %      16 %
+  MoFlow Teacher D1 s42   2,42 mm   6,7 mm        11 %   27 %   59 %   6,2 m     80 %      2,9 |             33 %         45 %                       |     74 %     95 % |         30 %    18 %       4 %      71 %
+  MoFlow Student          1,87 mm   5,8 mm        12 %   28 %   61 %   6,0 m     81 %      2,9 |             30 %         45 %                       |     74 %     95 % |         31 %    14 %       4 %      69 %
+  Antwort: stärkste gültige Antwort je Paar (Median, 90 %). wichtigster/Top 3/Top 10: Anteil am Flächenanteil (Median); Reichweite: Abstand, in dem 90 % des Anteils liegen; von vorn: Anteil von Nachbarn vor Z (nur gehende Z); nah÷fern: mittlerer Anteil eines Nachbarn unter 1,5 m ÷ über 4 m (Median; 1 = der Abstand spielt keine Rolle). „w.“ = wichtigster Nachbar gleich wie beim Eingriff; „D.“ = Deckung Σ min(echt, Ablesung), Median; „Zufall D.“ = Deckung eines gleich verteilten Anteils (je breiter der echte Einfluss gestreut ist, desto höher schon ohne jedes Wissen). Attention bei Ego-MoFlow = Schicht 1, Rollout = alle 6 Schichten; bei MoFlow die Attention des Decoders, bei Policy und GRU das Paargewicht.
+  Modelle untereinander (Flächenanteil, gemeinsame Zielpersonen): wichtigster gleich / Deckung
+    CAT-K A + Orakel (O2-schonend, Top-15) ~ CAT-K A (Medoid): 18 % / 52 % (633 Zielpersonen)
+    CAT-K A + Orakel (O2-schonend, Top-15) ~ Agenten-Policy s42: 13 % / 21 % (616 Zielpersonen)
+    CAT-K A + Orakel (O2-schonend, Top-15) ~ Social-GRU: 4 % / 15 % (613 Zielpersonen)
+    CAT-K A + Orakel (O2-schonend, Top-15) ~ MoFlow Teacher D1 s42: 14 % / 52 % (633 Zielpersonen)
+    CAT-K A + Orakel (O2-schonend, Top-15) ~ MoFlow Student: 10 % / 50 % (633 Zielpersonen)
+    CAT-K A (Medoid) ~ Agenten-Policy s42: 1 % / 16 % (616 Zielpersonen)
+    CAT-K A (Medoid) ~ Social-GRU: 2 % / 14 % (613 Zielpersonen)
+    CAT-K A (Medoid) ~ MoFlow Teacher D1 s42: 3 % / 67 % (633 Zielpersonen)
+    CAT-K A (Medoid) ~ MoFlow Student: 5 % / 67 % (633 Zielpersonen)
+
+3./4. Wer beeinflusst Z, und nennen Attention und Gradient dieselben Nachbarn? Weite 30 cm
+  Modell                  Antwort     90 % wichtigster  Top 3 Top 10 Reichw. von vorn nah÷fern | Att. wichtigster Att. Deckung Rollout w. Rollout D. | Grad. w. Grad. D. | Weglassen w. Nähe w. Zufall w. Zufall D.
+  CAT-K A + Orakel (O2-schonend, Top-15) 50,59 mm 101,4 mm        17 %   38 %   71 %   5,8 m     79 %      3,2 |              3 %         58 %        6 %       61 % |      9 %     62 % |         30 %    18 %       4 %      60 %
+  CAT-K A (Medoid)        2,41 mm   7,0 mm         7 %   19 %   51 %   6,7 m     77 %      1,1 |              6 %         80 %       15 %       85 % |     55 %     89 % |         29 %     3 %       4 %      79 %
+  Agenten-Policy s42      4,20 mm  50,1 mm        50 %   88 %  100 %   1,8 m     96 %  11503,1 |             86 %         90 %                       |     90 %     92 % |         71 %    19 %       3 %      18 %
+  Social-GRU              2,23 mm  46,3 mm        45 %   89 %  100 %   2,8 m     96 %    199,8 |             88 %         93 %                       |     88 %     93 % |         64 %    10 %       3 %      18 %
+  MoFlow Teacher D1 s42   7,30 mm  19,7 mm        10 %   25 %   56 %   6,4 m     80 %      2,6 |             35 %         44 %                       |     48 %     87 % |         35 %    19 %       4 %      73 %
+  MoFlow Student          5,52 mm  16,9 mm        10 %   25 %   58 %   6,0 m     81 %      2,7 |             34 %         44 %                       |     54 %     86 % |         35 %    16 %       4 %      72 %
+  Antwort: stärkste gültige Antwort je Paar (Median, 90 %). wichtigster/Top 3/Top 10: Anteil am Flächenanteil (Median); Reichweite: Abstand, in dem 90 % des Anteils liegen; von vorn: Anteil von Nachbarn vor Z (nur gehende Z); nah÷fern: mittlerer Anteil eines Nachbarn unter 1,5 m ÷ über 4 m (Median; 1 = der Abstand spielt keine Rolle). „w.“ = wichtigster Nachbar gleich wie beim Eingriff; „D.“ = Deckung Σ min(echt, Ablesung), Median; „Zufall D.“ = Deckung eines gleich verteilten Anteils (je breiter der echte Einfluss gestreut ist, desto höher schon ohne jedes Wissen). Attention bei Ego-MoFlow = Schicht 1, Rollout = alle 6 Schichten; bei MoFlow die Attention des Decoders, bei Policy und GRU das Paargewicht.
+  Modelle untereinander (Flächenanteil, gemeinsame Zielpersonen): wichtigster gleich / Deckung
+    CAT-K A + Orakel (O2-schonend, Top-15) ~ CAT-K A (Medoid): 10 % / 63 % (633 Zielpersonen)
+    CAT-K A + Orakel (O2-schonend, Top-15) ~ Agenten-Policy s42: 11 % / 27 % (625 Zielpersonen)
+    CAT-K A + Orakel (O2-schonend, Top-15) ~ Social-GRU: 3 % / 20 % (622 Zielpersonen)
+    CAT-K A + Orakel (O2-schonend, Top-15) ~ MoFlow Teacher D1 s42: 17 % / 66 % (633 Zielpersonen)
+    CAT-K A + Orakel (O2-schonend, Top-15) ~ MoFlow Student: 14 % / 63 % (633 Zielpersonen)
+    CAT-K A (Medoid) ~ Agenten-Policy s42: 1 % / 17 % (625 Zielpersonen)
+    CAT-K A (Medoid) ~ Social-GRU: 2 % / 16 % (622 Zielpersonen)
+    CAT-K A (Medoid) ~ MoFlow Teacher D1 s42: 5 % / 71 % (633 Zielpersonen)
+    CAT-K A (Medoid) ~ MoFlow Student: 5 % / 71 % (633 Zielpersonen)

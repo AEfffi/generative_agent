@@ -1,0 +1,89 @@
+#!/bin/bash --login
+# Trainiert einen Lauf der Ego-Policy (agent_based_pedestrians) auf bi2009.
+# Eingereicht von agent_based_pedestrians/server/submit.sh mit
+#   RUN_DIR   Zielordner des Laufs (Pflicht)
+#   MODE      ego_one_step oder joint_rollout (Pflicht)
+#   ANCHORS   all (Standard) oder first, nur für ego_one_step
+#   KERNEL    distance (Standard) oder approach
+#   NEIGHBOR_HISTORY=1  Zusammenfassung der beobachteten Bahn jedes Nachbarn; =2: die acht Punkte direkt
+#   FILL_HISTORY=1      fehlende frühere Punkte mit der ersten beobachteten Position füllen (Geschwindigkeit null)
+#   EXIT_SPEED          Versuch: gesetztes Ziel beim Austritt, 0 = bleibt stehen, 420 = geht mit 420 m/s weiter;
+#                       leer oder "-" = kein Ziel (Standard). Nur ego_one_step.
+#   VARIANT   full (Standard), no_social oder no_walls
+#   BANDWIDTH Kernweite der Nachbarn in m (leer = Standard 1,5 m)
+#   OWN_POSITION absolute (Standard) oder relative: eigene Bahn relativ zum eigenen jetzigen Punkt
+#   EPOCHS, VAL_EVERY (Validierung nach jeder so vielten Epoche), LR_SCHEDULE, SEED, DEVICE, RESUME=1
+# Benutzt das auf dem Server vorhandene Paket moflow_objectives (Wände, Kontaktgrenze, Datenlader) sowie die
+# Szenen unter data/interim/moflow_bi2009. Die Auswertung (run_evaluate, run_interventions) läuft
+# danach lokal, weil sie model_comparison braucht.
+
+#SBATCH --job-name=agent-ped
+#SBATCH --output=logs/%x-%j.out
+#SBATCH --time=06:00:00
+#SBATCH --mem=16G
+#SBATCH --cpus-per-task=4
+#SBATCH --gres=gpu:1,gpu_mem:12G,ccc:75
+#SBATCH --mail-type=END,FAIL
+
+set -eo pipefail
+
+: "${RUN_DIR:?RUN_DIR fehlt}"
+: "${MODE:?MODE fehlt (ego_one_step oder joint_rollout)}"
+PROJECT_DIR="/work/${USER}/MoFlow"
+ENV_DIR="/work/${USER}/moflow-env"
+DATA="data/interim/moflow_bi2009/original/bi2009"
+
+cd "${PROJECT_DIR}"
+mkdir -p logs
+for split in train val; do
+  if [[ ! -f "${DATA}/bi2009_${split}.pkl" ]]; then
+    echo "Fehlende Voraussetzung: ${DATA}/bi2009_${split}.pkl" >&2
+    exit 1
+  fi
+done
+
+eval "$(conda shell.bash hook)"
+conda activate "${ENV_DIR}"
+module load cuda/13.0.1
+
+export PYTHONUNBUFFERED=1
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
+export MPLCONFIGDIR="${PROJECT_DIR}/.mpl-cache"
+# Datenlader wie bei den Teacher-Läufen: die zuletzt hochgeladene, eingefrorene Kopie von moflow_official.
+if [[ -d "${PROJECT_DIR}/moflow_objectives_runtime/moflow_official" ]]; then
+  export MOFLOW_OFFICIAL_DIR="${PROJECT_DIR}/moflow_objectives_runtime/moflow_official"
+fi
+mkdir -p "${MPLCONFIGDIR}"
+
+echo "Ego-Policy: ${MODE} (Anker ${ANCHORS:-all}), Kern ${KERNEL:-distance}, Nachbarhistorie ${NEIGHBOR_HISTORY:-0}, Auffüllen ${FILL_HISTORY:-0}, Austrittsziel ${EXIT_SPEED:--}, Variante ${VARIANT:-full}, Kernweite ${BANDWIDTH:-1.5} m, eigene Bahn ${OWN_POSITION:-absolute}, Seed ${SEED:-42}"
+echo "Host: $(hostname)   Job: ${SLURM_JOB_ID:-lokal}   Start: $(date -Is)"
+python --version
+nvidia-smi --query-gpu=name,memory.total --format=csv || true
+
+RESUME_FLAG=""
+[[ "${RESUME:-0}" == "1" ]] && RESUME_FLAG="--resume"
+HISTORY_FLAG=""
+[[ "${NEIGHBOR_HISTORY:-0}" == "1" ]] && HISTORY_FLAG="--neighbor-history"
+[[ "${NEIGHBOR_HISTORY:-0}" == "2" ]] && HISTORY_FLAG="--neighbor-track"
+FILL_FLAG=""
+[[ "${FILL_HISTORY:-0}" == "1" ]] && FILL_FLAG="--fill-history"
+EXIT_FLAG=""
+[[ -n "${EXIT_SPEED:-}" && "${EXIT_SPEED}" != "-" ]] && EXIT_FLAG="--exit-speed-mps ${EXIT_SPEED}"
+WIDTH_FLAG=""
+[[ -n "${BANDWIDTH:-}" ]] && WIDTH_FLAG="--bandwidth-m ${BANDWIDTH}"
+
+python -m agent_based_pedestrians.run_train \
+  --mode "${MODE}" \
+  --anchors "${ANCHORS:-all}" \
+  --kernel "${KERNEL:-distance}" \
+  --variant "${VARIANT:-full}" \
+  --own-position "${OWN_POSITION:-absolute}" \
+  --epochs "${EPOCHS:-16}" \
+  --val-every "${VAL_EVERY:-1}" \
+  --lr-schedule "${LR_SCHEDULE:-cosine}" \
+  --seed "${SEED:-42}" \
+  --device "${DEVICE:-cuda}" \
+  --num-threads "${SLURM_CPUS_PER_TASK:-4}" \
+  --run-dir "${RUN_DIR}" ${HISTORY_FLAG} ${FILL_FLAG} ${EXIT_FLAG} ${WIDTH_FLAG} ${RESUME_FLAG}
+
+echo "Ende: $(date -Is)"

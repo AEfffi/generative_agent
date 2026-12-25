@@ -1,0 +1,98 @@
+# SPDiff v1t: v1 with a learned field of view. Extra run out of interest after the
+# freeze of 29.11. (decision E1: v1 stays the final model; v1t is not part of the thesis).
+# Changes against config.yaml (v1), nothing else:
+# - kernel width 4 m instead of 1.5 m (weight 1/10 at 8.6 m, i.e. almost no fixed limit),
+# - history positions still divided by 1.5 m (position_scale_m), as in v1,
+# - learned pair gate, as in Social-GRU and v2,
+# - two mirror-invariant direction features for messages and gate: ahead/behind
+#   (r . v_i) and same/opposite heading (v_i . v_j); no lateral force, no left/right sign.
+# Training, sampling, selection (5 DDIM steps, K = 4) and reports (50 steps) exactly as v1.
+# No rule enters the loss: no collision, wall or diversity term.
+# Independent causal SPDiff-inspired adaptation, not the original AAAI benchmark.
+data:
+  directory: data/interim/moflow_bi2009
+  subset: bi2009
+  past_frames: 8
+  future_frames: 12
+  dt: 0.4
+
+model:
+  hidden_dim: 64
+  history_dim: 64
+  egnn_layers: 3
+  diffusion_steps: 50
+  # "auto": RMS of the teacher-forced next accelerations over the training
+  # scenes (about 0.5 m/s^2), so the diffusion target has roughly unit scale.
+  acceleration_scale_mps2: auto
+  train_sampling_steps: 3
+  rollout_weight: 0.1
+  use_social: true
+  # The network learns the whole next acceleration. true restores the former
+  # hand-set relaxation force towards the past mean velocity (ablation).
+  fixed_traction: false
+  # Normalized scene position as input, like Social-GRU and MoFlow. false makes
+  # the network translation invariant (geometry-blind ablation).
+  use_absolute_position: true
+  beta_schedule: cosine
+  beta_start: 0.0001
+  beta_end: 0.05
+  bandwidth_m: 4.0
+  position_scale_m: 1.5
+  use_pair_gate: true
+  use_direction_features: true
+  intent_relaxation_s: 1.0
+
+training:
+  seed: 42
+  # Dense scenes store graph activations across the differentiable rollout.
+  # Two scenes keep memory bounded on the 12-GB experiment GPU; 100 epochs
+  # preserve scene exposures, but optimizer-update budgets differ from GRU.
+  batch_size: 2
+  learning_rate: 0.001
+  lr_schedule: cosine
+  lr_min_ratio: 0.05
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  epochs: 100
+  max_updates: null
+  # Leaves two hours of the 14-hour cluster job for tests and the final comparison.
+  max_minutes: 720
+  validate_every_updates: null
+  curriculum: [[0.0, 1], [0.03, 4], [0.08, 8], [0.15, 12]]
+  max_train_scenes: null
+  max_val_scenes: null
+
+# Fixed across epochs and saved in the checkpoint. JADE_avg uses the expected
+# scene error of samples; no best-of-K or per-agent sample picking for selection.
+# sampling_steps is the cheap setting for checkpoint selection after each epoch;
+# reports (evaluate/compare) use final_sampling_steps, because few DDIM steps
+# lose a large part of the learned sample spread.
+evaluation:
+  batch_size: 4
+  num_samples: 4
+  sampling_steps: 5
+  final_sampling_steps: 50
+  sampler: ddim
+  seed: 4200
+
+profiles:
+  smoke:
+    training:
+      epochs: 2
+      max_updates: 4
+      max_minutes: 5
+      max_train_scenes: 8
+      max_val_scenes: 4
+      batch_size: 2
+    evaluation:
+      num_samples: 2
+      sampling_steps: 3
+      final_sampling_steps: 5
+  pilot:
+    training:
+      epochs: 15
+      max_minutes: 35
+      lr_schedule: constant
+  full: {}
+
+output_root: outputs/spdiff_baseline

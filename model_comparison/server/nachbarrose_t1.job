@@ -1,0 +1,168 @@
+#!/bin/bash --login
+# Nachbarrose bei t+1 (Entscheidungen vom 24.11.2026): jeder Nachbar wird mit seiner ganzen beobachteten
+# Bahn starr verschoben, in 24 Richtungen (alle 15°) um 10, 30 und 50 cm; dazu Weglassen, Gradient und Gewicht
+# (Attention) wie im H6-Lauf bei t+1. Dieselben 63 val-Szenen, Zielpersonen und Nachbarn wie H6, alle neun Modelle
+# ohne SPDiff. Nur CPU, nur feste Gewichte, nur val. Läuft lokal und auf dem Cluster.
+#
+# Lokal (über Nacht, Mac wach halten mit caffeinate):
+#   MOFLOW_ENV_DIR=.venv PROZESSE=4 caffeinate -i bash model_comparison/server/nachbarrose_t1.job
+# Nur die Probe (Szene 12, alle Modelle), danach Schluss:
+#   MOFLOW_ENV_DIR=.venv PROZESSE=4 NUR_PROBE=1 bash model_comparison/server/nachbarrose_t1.job
+#
+# Ablauf:
+# (1) Laufstempel schreiben oder prüfen (anderer Stempel als erklaerung_t1: andere Richtungen und Weiten).
+# (2) Probe: Szene 12 für alle Modelle der Aufgabenliste, je PROZESSE gleichzeitig, Fall für Fall gegen den alten H6-Lauf vom
+#     15./16.11. (erklaerung/): Grundlauf, Weglassen und die Schübe +x/+y um 10 und 30 cm müssen bei t+12 und im
+#     Mittel bis auf 0,1 mm die alten Werte ergeben. Sonst endet der Lauf, bevor der Hauptlauf beginnt.
+# (3) Hauptlauf: Aufgaben aus nachbarrose_t1_aufgaben.txt, in dieser Reihenfolge (die wichtigsten Modelle zuerst),
+#     PROZESSE gleichzeitig, je ein Rechenfaden. Schlägt eine Aufgabe fehl, startet keine neue mehr.
+# Fertige Szenen werden übersprungen: Nach einem Abbruch einfach noch einmal starten, der Lauf macht dort weiter.
+#
+# Variablen: PROZESSE (Standard SLURM_CPUS_PER_TASK oder 4), MOFLOW_ENV_DIR (Standard /work/$USER/moflow-env),
+# NUR_PROBE=1. Nur für einen Probelauf im Kleinen: ROSE_ZIEL (anderer Ausgabeordner), ROSE_MAX_SZENEN (nur die ersten
+# Szenen, mindestens 3, damit Szene 12 dabei ist).
+#
+# Nur letzter Punkt (Entscheidung vom 27.11.2026): ROSE_ART=punkt verschiebt nur den letzten beobachteten
+# Punkt von N, die sieben Punkte davor bleiben echt. Ausgabe dann nach nachbarrose_t1_punkt (eigener Stempel); die
+# Probe vergleicht mit den Punkt-Schüben des alten H6-Laufs. Ohne ROSE_ART bleibt alles wie am 25.11. (ganze Bahn).
+# ROSE_AUFGABEN: andere Aufgabenliste, z. B. nur die vier Hauptmodelle:
+#   MOFLOW_ENV_DIR=.venv PROZESSE=4 ROSE_ART=punkt \
+#     ROSE_AUFGABEN=model_comparison/server/nachbarrose_t1_kern_aufgaben.txt caffeinate -i bash model_comparison/server/nachbarrose_t1.job
+#
+# SPDiff (Wunsch vom 03.12.2026, auf dem Cluster): Aufgabenliste nachbarrose_t1_spdiff_aufgaben.txt,
+# eingereicht von submit_nachbarrose_spdiff.sh. SPDiff fehlt im alten H6-Lauf; mit ROSE_PROBE_REFERENZ (Ordner eines
+# lokalen Laufs im t+1-Format, mit lauf.json und teile/<modell>/szene_0012.npz) rechnet die Probe ohne --streng und
+# wird danach mit model_comparison.server.rose_probe_check gegen diesen Ordner geprüft (gleiche Auswahl, Ausgaben bis
+# 1e-4 m). Der Stempel wird mit dem ersten Modell der Aufgabenliste geschrieben (der Stempel hängt nicht am Modell).
+# ROSE_GERAET=cuda: SPDiff rechnet auf der GPU (auf den CPU-Kernen des Clusters bräuchte die größte Szene allein
+# 19–37 h); Szene 12 wird dann GPU gegen die lokale CPU-Referenz geprüft, wie bei der SPDiff-Ausdünnung (1e-4 m).
+#SBATCH --job-name=nachbarrose-t1
+#SBATCH --output=logs/nachbarrose-t1-%j.out
+#SBATCH --time=08:00:00
+#SBATCH --mem=40G
+#SBATCH --cpus-per-task=16
+#SBATCH --mail-type=END,FAIL
+
+set -eo pipefail
+cd "${SLURM_SUBMIT_DIR:-.}"
+PROZESSE="${PROZESSE:-${SLURM_CPUS_PER_TASK:-4}}"
+ENV_DIR="${MOFLOW_ENV_DIR:-/work/${USER}/moflow-env}"
+PYTHON="${ENV_DIR}/bin/python"
+ART="${ROSE_ART:-bahn}"
+[[ "${ART}" =~ ^(bahn|punkt)$ ]] || { echo "ROSE_ART muss bahn oder punkt sein" >&2; exit 2; }
+if [[ "${ART}" == bahn ]]; then STANDARD_ZIEL=outputs/abschluss_20261115/nachbarrose_t1
+else STANDARD_ZIEL=outputs/abschluss_20261115/nachbarrose_t1_punkt; fi
+ZIEL="${ROSE_ZIEL:-${STANDARD_ZIEL}}"
+NUR_PROBE="${NUR_PROBE:-0}"
+PROBE_SZENE=12
+EXTRA=""
+[[ -n "${ROSE_MAX_SZENEN:-}" ]] && EXTRA="--max-szenen ${ROSE_MAX_SZENEN}"
+[[ "${PROZESSE}" =~ ^[1-9][0-9]?$ ]] || { echo "PROZESSE muss eine Zahl von 1 bis 99 sein" >&2; exit 2; }
+[[ "${NUR_PROBE}" =~ ^[01]$ ]] && [[ "${ROSE_MAX_SZENEN:-3}" =~ ^[1-9][0-9]*$ ]] && (( ${ROSE_MAX_SZENEN:-3} >= 3 )) &&
+  [[ "${ZIEL}" =~ ^[A-Za-z0-9_./-]+$ ]] || { echo "Ungültiges NUR_PROBE, ROSE_MAX_SZENEN oder ROSE_ZIEL" >&2; exit 2; }
+PROBE_REFERENZ="${ROSE_PROBE_REFERENZ:-}"
+if [[ -n "${PROBE_REFERENZ}" ]]; then
+  [[ "${PROBE_REFERENZ}" =~ ^[A-Za-z0-9_./-]+$ ]] && test -f "${PROBE_REFERENZ}/lauf.json" ||
+    { echo "ROSE_PROBE_REFERENZ ${PROBE_REFERENZ}: lauf.json fehlt" >&2; exit 2; }
+fi
+test -x "${PYTHON}"
+test -f model_comparison/explain_t1_run.py || { echo "Falscher Arbeitsordner: $(pwd)" >&2; exit 2; }
+# Nur der eigene Ordner: Code, Daten und Checkpoints kommen von hier.
+export PYTHONPATH="$(pwd):$(pwd)/src"
+export PYTHONNOUSERSITE=1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+# Fest für diesen Lauf: 24 Richtungen, 10/30/50 cm, Verschiebungsart (geht in den Stempel ein).
+EINSTELLUNG="--richtungen 24 --verschiebungen 0.1 0.3 0.5 --verschiebungsart ${ART} --output-dir ${ZIEL} ${EXTRA}"
+# ROSE_GERAET (03.12.2026): cuda oder mps nur für SPDiff allein (explain_t1_run prüft das); nicht im Stempel.
+GERAET="${ROSE_GERAET:-cpu}"
+[[ "${GERAET}" =~ ^(cpu|cuda|mps)$ ]] || { echo "ROSE_GERAET muss cpu, cuda oder mps sein" >&2; exit 2; }
+[[ "${GERAET}" == cpu ]] || EINSTELLUNG="${EINSTELLUNG} --device ${GERAET}"
+AUFGABEN="${ROSE_AUFGABEN:-model_comparison/server/nachbarrose_t1_aufgaben.txt}"
+[[ "${AUFGABEN}" =~ ^[A-Za-z0-9_./-]+$ ]] && test -f "${AUFGABEN}" || { echo "Aufgabenliste ${AUFGABEN} fehlt" >&2; exit 2; }
+# Modelle für Probe und Schlussstand: genau die aus der Aufgabenliste, in ihrer Reihenfolge.
+read -r -a MODELLE <<< "$(awk '!/^#/ && NF {print $1}' "${AUFGABEN}" | tr '\n' ' ')"
+(( ${#MODELLE[@]} > 0 )) || { echo "Aufgabenliste ${AUFGABEN} ist leer" >&2; exit 2; }
+mkdir -p "${ZIEL}/logs"
+BEGINN=$(date +%s)
+
+echo "Job ${SLURM_JOB_ID:-lokal} auf $(hostname), $(date -u +%Y-%m-%dT%H:%M:%SZ), Ordner $(pwd), ${PROZESSE} Prozesse"
+lscpu 2>/dev/null | grep -E "^Model name|^CPU\(s\)" || sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize 2>/dev/null || true
+"${PYTHON}" -c 'import numpy, torch; print("numpy", numpy.__version__, "torch", torch.__version__)'
+if [[ "${GERAET}" == cuda ]]; then
+  "${PYTHON}" -c 'import torch; assert torch.cuda.is_available(), "keine GPU sichtbar"; print("GPU", torch.cuda.get_device_name(0), round(torch.cuda.get_device_properties(0).total_memory / 2**30, 1), "GiB")'
+fi
+
+echo "== Stempel =="
+# shellcheck disable=SC2086
+"${PYTHON}" -m model_comparison.explain_t1_run --modelle "${MODELLE[0]}" --nur-stempel ${EINSTELLUNG}
+
+echo "== Probe: Szene ${PROBE_SZENE}, ${#MODELLE[@]} Modelle (${PROZESSE} gleichzeitig), Art ${ART}, gegen ${PROBE_REFERENZ:-den alten H6-Lauf} =="
+probe() {
+  local modell=$1 log
+  log="${ZIEL}/logs/probe_${modell}.log"
+  if [[ -z "${PROBE_REFERENZ}" ]]; then
+    # shellcheck disable=SC2086
+    "${PYTHON}" -u -m model_comparison.explain_t1_run --modelle "${modell}" --szenen "${PROBE_SZENE}" --streng \
+      --pruefen 0 ${EINSTELLUNG} > "${log}" 2>&1 || {
+      echo "Probe ${modell} fehlgeschlagen, siehe ${log}:"; tail -n 15 "${log}"; exit 255; }
+  else
+    # Ohne alten H6-Lauf: rechnen, dann gegen den lokalen Lauf in PROBE_REFERENZ prüfen.
+    # shellcheck disable=SC2086
+    "${PYTHON}" -u -m model_comparison.explain_t1_run --modelle "${modell}" --szenen "${PROBE_SZENE}" --referenz "" \
+      --pruefen 0 ${EINSTELLUNG} > "${log}" 2>&1 &&
+    "${PYTHON}" -m model_comparison.server.rose_probe_check --referenz "${PROBE_REFERENZ}" --probe "${ZIEL}" \
+      --modell "${modell}" --szene "${PROBE_SZENE}" >> "${log}" 2>&1 || {
+      echo "Probe ${modell} fehlgeschlagen, siehe ${log}:"; tail -n 15 "${log}"; exit 255; }
+    grep -h "^Probe " "${log}"
+  fi
+  grep -h "Szene ${PROBE_SZENE} in" "${log}" || echo "${modell}: Szene ${PROBE_SZENE} lag schon vor"
+}
+export -f probe
+export PYTHON ZIEL EINSTELLUNG PROBE_SZENE PROBE_REFERENZ
+FEHLER=0
+printf '%s\0' "${MODELLE[@]}" | xargs -0 -P "${PROZESSE}" -n 1 bash -c 'probe $1' _ || FEHLER=1
+if [[ "${FEHLER}" != 0 ]]; then
+  echo "Probe nicht bestanden; Hauptlauf nicht gestartet." >&2
+  exit 1
+fi
+echo "Probe bestanden ($(( ($(date +%s) - BEGINN) / 60 )) min seit Start)."
+if [[ "${NUR_PROBE}" == 1 ]]; then
+  echo "NUR_PROBE=1: Hauptlauf nicht gestartet."
+  exit 0
+fi
+
+LISTE="${ZIEL}/logs/aufgaben_${SLURM_JOB_ID:-lokal}.txt"
+: > "${LISTE}"
+while read -r modell teile; do
+  [[ -z "${modell}" || "${modell}" == \#* ]] && continue
+  for ((teil = 0; teil < teile; teil++)); do
+    echo "${modell} ${teil}/${teile}" >> "${LISTE}"
+  done
+done < "${AUFGABEN}"
+echo "== Hauptlauf: $(wc -l < "${LISTE}" | tr -d ' ') Aufgaben in ${PROZESSE} Prozessen (Liste ${LISTE}) =="
+
+aufgabe() {
+  local modell=$1 teil=$2 log
+  log="${ZIEL}/logs/${modell}_${teil/\//von}.log"
+  # shellcheck disable=SC2086
+  "${PYTHON}" -u -m model_comparison.explain_t1_run --modelle "${modell}" --teil "${teil}" ${EINSTELLUNG} \
+    >> "${log}" 2>&1 || { echo "FEHLER: ${modell} ${teil} (siehe ${log})"; tail -n 15 "${log}"; exit 255; }
+  echo "fertig: ${modell} ${teil} ($(date +%H:%M:%S))"
+}
+export -f aufgabe
+# Exitcode 255 einer Aufgabe: xargs startet keine weitere mehr.
+tr '\n' '\0' < "${LISTE}" | xargs -0 -P "${PROZESSE}" -n 1 bash -c 'aufgabe $1' _ || FEHLER=1
+
+echo "== Stand $(date -u +%Y-%m-%dT%H:%M:%SZ), $(( ($(date +%s) - BEGINN) / 60 )) min seit Start =="
+"${PYTHON}" - "${ZIEL}" "${MODELLE[@]}" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+folder, models = Path(sys.argv[1]), sys.argv[2:]
+planned = len(json.loads((folder / "lauf.json").read_text(encoding="utf-8"))["indizes"])
+for name in models:
+    done = [path for path in (folder / "teile" / name).glob("szene_*.npz") if not path.name.endswith(".tmp.npz")]
+    print(f"{name:15s} {len(done):3d} von {planned} Szenen")
+PY
+exit "${FEHLER}"

@@ -1,0 +1,76 @@
+#!/bin/bash --login
+# W6b/W7: Feinabstimmung des Ego-MoFlow-Students im geschlossenen Kreis nach CAT-K, eine Variante je Job.
+# Eingereicht von ego_moflow/server/submit_finetune.sh (W6b) oder submit_w7.sh (W7) mit
+#   RUN_DIR        Zielordner (Pflicht), zum Beispiel outputs/ego_moflow/<Reihe>/w6b_a_seed42
+#   START          checkpoints/last.pt des Ausgangs-Students (Pflicht); score_last.pt liegt daneben
+#   ANCHOR_WEIGHT  1.0 (W6b-A) oder 0.0 (W6b-B) (Pflicht)
+#   MOFLOW_DIR     eingefrorene Kopie von moflow_official, mit der der Ausgangs-Student trainiert wurde (Pflicht)
+#   SEED (42), EPOCHS (16), K_ROLLOUT (15), LOSS_TARGET (winner = W6b; mean = W7), DEVICE (cuda), EXTRA_ARGS
+# Gibt es im Laufordner schon checkpoints/last.pt (oder metrics.jsonl), setzt der Job dort fort.
+
+#SBATCH --job-name=egomf-W6b
+#SBATCH --output=logs/%x-%j.out
+#SBATCH --time=08:00:00
+#SBATCH --mem=32G
+#SBATCH --cpus-per-task=4
+#SBATCH --gres=gpu:1,gpu_mem:12G,ccc:75
+#SBATCH --mail-type=END,FAIL
+
+set -eo pipefail
+
+: "${RUN_DIR:?RUN_DIR fehlt}"
+: "${START:?START fehlt}"
+: "${ANCHOR_WEIGHT:?ANCHOR_WEIGHT fehlt}"
+PROJECT_DIR="/work/${USER}/MoFlow"
+ENV_DIR="/work/${USER}/moflow-env"
+DATA="data/interim/moflow_bi2009/original/bi2009"
+
+cd "${PROJECT_DIR}"
+mkdir -p logs
+for file in "${DATA}/bi2009_train.pkl" "${DATA}/bi2009_val.pkl" "${START}" "$(dirname "${START}")/score_last.pt"; do
+  if [[ ! -f "${file}" ]]; then
+    echo "Fehlende Voraussetzung: ${file}" >&2
+    exit 1
+  fi
+done
+
+eval "$(conda shell.bash hook)"
+conda activate "${ENV_DIR}"
+module load cuda/13.0.1
+
+export PYTHONUNBUFFERED=1
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
+export MPLCONFIGDIR="${PROJECT_DIR}/.mpl-cache"
+export PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True"
+: "${MOFLOW_DIR:?MOFLOW_DIR fehlt (Kopie von moflow_official der Ausgangsreihe)}"
+if [[ ! -f "${MOFLOW_DIR}/models/flow_matching.py" ]]; then
+  echo "Fehlende Voraussetzung: ${MOFLOW_DIR}" >&2
+  exit 1
+fi
+export MOFLOW_OFFICIAL_DIR="${MOFLOW_DIR}"
+mkdir -p "${MPLCONFIGDIR}"
+
+RESUME_FLAG=""
+if [[ -f "${RUN_DIR}/checkpoints/last.pt" || -f "${RUN_DIR}/metrics.jsonl" ]]; then
+  RESUME_FLAG="--resume"   # auch nach Abbruch in Epoche 1: Ausgangslage steht schon im Log, Training beginnt neu
+fi
+
+echo "Feinabstimmung: Verlustziel ${LOSS_TARGET:-winner}, Ankergewicht ${ANCHOR_WEIGHT}, k = ${K_ROLLOUT:-15}, Seed ${SEED:-42}, Epochen ${EPOCHS:-16}, ${RESUME_FLAG:-neu}"
+echo "Start: ${START}"
+echo "Host: $(hostname)   Job: ${SLURM_JOB_ID:-lokal}   Start: $(date -Is)   moflow_official: ${MOFLOW_OFFICIAL_DIR}"
+python --version
+nvidia-smi --query-gpu=name,memory.total --format=csv || true
+
+# shellcheck disable=SC2086  # EXTRA_ARGS soll in einzelne Schalter zerfallen
+python -m ego_moflow.finetune \
+  --start "${START}" \
+  --run-dir "${RUN_DIR}" \
+  --anchor-weight "${ANCHOR_WEIGHT}" \
+  --k-rollout "${K_ROLLOUT:-15}" \
+  --loss-target "${LOSS_TARGET:-winner}" \
+  --seed "${SEED:-42}" \
+  --epochs "${EPOCHS:-16}" \
+  --device "${DEVICE:-cuda}" \
+  --num-threads "${SLURM_CPUS_PER_TASK:-4}" ${EXTRA_ARGS:-} ${RESUME_FLAG}
+
+echo "Ende: $(date -Is)"

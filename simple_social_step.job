@@ -1,0 +1,127 @@
+#!/bin/bash --login
+# Social-GRU (einfaches soziales Schrittmodell) auf den Juelich-2009-Daten
+# trainieren und mit dem vorhandenen F12-MoFlow-Lauf vergleichen.
+#
+# Normalerweise ueber ./upload_and_submit_simple_social_step.sh abschicken.
+# Direkt im Projektordner:
+#   mkdir -p logs
+#   PROFILE=full RUN_NAME=full_seed42 sbatch simple_social_step.job
+#
+# Variablen: PROFILE (smoke|pilot|full), RUN_NAME, SEED, RESUME=1 (setzt
+# checkpoint_last.pt fort), ANALYSIS_ONLY=1 (nur Auswertung), DEVICE,
+# NO_SOCIAL=1 (trainierte Ablation ohne Nachbarpfad, sonst identisch),
+# PAIR_GATE=1 (gelerntes Paargewicht, Gegenstueck zur MoFlow-Attention),
+# BANDWIDTH=1.0 (Distanzbandbreite in Metern, Standard aus config.yaml).
+
+#SBATCH --job-name=social-gru
+#SBATCH --output=logs/social-gru-%j.out
+#SBATCH --time=14:00:00
+#SBATCH --mem=32G
+#SBATCH --cpus-per-task=4
+#SBATCH --gres=gpu:1,gpu_mem:12G,ccc:75
+#SBATCH --mail-type=BEGIN,END,FAIL
+
+set -eo pipefail
+
+PROJECT_DIR="/work/${USER}/MoFlow"
+ENV_DIR="/work/${USER}/moflow-env"
+
+PROFILE="${PROFILE:-full}"
+SEED="${SEED:-42}"
+RUN_NAME="${RUN_NAME:-${PROFILE}_seed${SEED}}"
+RESUME="${RESUME:-0}"
+ANALYSIS_ONLY="${ANALYSIS_ONLY:-0}"
+DEVICE="${DEVICE:-cuda}"
+NO_SOCIAL="${NO_SOCIAL:-0}"
+TRAIN_EXTRA=""
+if [ "${NO_SOCIAL}" = "1" ]; then
+  TRAIN_EXTRA="--no-social"
+fi
+PAIR_GATE="${PAIR_GATE:-0}"
+if [ "${PAIR_GATE}" = "1" ]; then
+  TRAIN_EXTRA="${TRAIN_EXTRA} --pair-gate"
+fi
+BANDWIDTH="${BANDWIDTH:-}"
+if [ -n "${BANDWIDTH}" ]; then
+  TRAIN_EXTRA="${TRAIN_EXTRA} --bandwidth-m ${BANDWIDTH}"
+fi
+RUN_DIR="outputs/simple_social_step/${RUN_NAME}"
+REFERENCE_DIR="${RUN_DIR}/moflow_reference"
+DATA_DIR="data/interim/moflow_bi2009/original/bi2009"
+
+cd "${PROJECT_DIR}"
+mkdir -p logs
+
+# Dieselben vorverarbeiteten Szenen wie der F12-Lauf bi2009_ar_hier_v2_12g_m8.
+for split in train val test; do
+  if [ ! -f "${DATA_DIR}/bi2009_${split}.pkl" ]; then
+    echo "Fehler: ${DATA_DIR}/bi2009_${split}.pkl fehlt." >&2
+    exit 1
+  fi
+done
+
+eval "$(conda shell.bash hook)"
+conda activate "${ENV_DIR}"
+if [ "${DEVICE}" = "cuda" ]; then
+  module load cuda/13.0.1
+  nvidia-smi
+fi
+
+export PYTHONUNBUFFERED=1
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-4}"
+
+echo "Projekt:  ${PROJECT_DIR}"
+echo "Lauf:     ${RUN_NAME} (Profil ${PROFILE}, Seed ${SEED}, Geraet ${DEVICE})"
+echo "Modus:    RESUME=${RESUME}, ANALYSIS_ONLY=${ANALYSIS_ONLY}, NO_SOCIAL=${NO_SOCIAL}, PAIR_GATE=${PAIR_GATE}, BANDWIDTH=${BANDWIDTH:-config}"
+python --version
+
+python -m pytest tests/test_simple_social_step.py -q
+
+if [ "${ANALYSIS_ONLY}" != "1" ]; then
+  if [ "${RESUME}" = "1" ] && [ -f "${RUN_DIR}/checkpoint_last.pt" ]; then
+    python -m simple_social_step.train --profile "${PROFILE}" --run-name "${RUN_NAME}" \
+      --seed "${SEED}" --device "${DEVICE}" --resume "${RUN_DIR}/checkpoint_last.pt" ${TRAIN_EXTRA}
+  else
+    python -m simple_social_step.train --profile "${PROFILE}" --run-name "${RUN_NAME}" \
+      --seed "${SEED}" --device "${DEVICE}" ${TRAIN_EXTRA}
+  fi
+fi
+
+if [ ! -f "${RUN_DIR}/checkpoint_best.pt" ]; then
+  echo "Fehler: ${RUN_DIR}/checkpoint_best.pt fehlt." >&2
+  exit 1
+fi
+
+# MoFlow-Referenz einmal pro Split erzeugen (Student, Seed 42, fester Index 0).
+for split in val test; do
+  if [ ! -f "${REFERENCE_DIR}/moflow_student_${split}_metrics.json" ]; then
+    python -m simple_social_step.moflow_reference --model-kind student --split "${split}" \
+      --device "${DEVICE}" --seed 42 --fixed-index 0 --output-dir "${REFERENCE_DIR}"
+  fi
+done
+
+# Validierung: Kurven und Pilotbilder. Test: nur Zahlen der festgehaltenen
+# Konfiguration (keine Auswahl, kein Tuning auf Test).
+for split in val test; do
+  python -m simple_social_step.evaluate --checkpoint "${RUN_DIR}/checkpoint_best.pt" \
+    --split "${split}" --device "${DEVICE}" \
+    --moflow-metrics "${REFERENCE_DIR}/moflow_student_${split}_metrics.json"
+done
+
+python -m simple_social_step.intervention --checkpoint "${RUN_DIR}/checkpoint_best.pt" \
+  --split val --step 3 --device cpu
+
+# Schrittgenaue Einfluesse auf eine Person wie in der MoFlow-Diagnose: dieselbe
+# Auswahlregel (Test: Szene 420, ID 166), derselbe physikalische Filter und
+# Vergleich mit der gespeicherten MoFlow-Diagnose dieser Person.
+MOFLOW_PERSON_NPZ="outputs/bi2009_ar_hier_v2_12g_m8/analysis/student/student_saliency/anchor_01_scene_00420.npz"
+python -m simple_social_step.person_influence --checkpoint "${RUN_DIR}/checkpoint_best.pt" \
+  --split test --device cpu --moflow-npz "${MOFLOW_PERSON_NPZ}"
+python -m simple_social_step.person_influence --checkpoint "${RUN_DIR}/checkpoint_best.pt" \
+  --split val --device cpu
+python -m simple_social_step.figures --run-dir "${RUN_DIR}" --split val \
+  --moflow-metrics "${REFERENCE_DIR}/moflow_student_val_metrics.json"
+
+echo "Fertig. Erzeugte Dateien:"
+find "${RUN_DIR}" "${REFERENCE_DIR}" -maxdepth 2 -type f -print | sort
+du -sh "${RUN_DIR}" "${REFERENCE_DIR}"

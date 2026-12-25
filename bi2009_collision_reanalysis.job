@@ -1,0 +1,137 @@
+#!/bin/bash --login
+# Vorhandene 2009- und Transfer-Checkpoints auf denselben Testszenen neu
+# auswerten. Kein Training. Erzeugt Vektorfelder, Student-Saliency und einen
+# gemeinsamen Nahkontakt-/Kollisionsvergleich.
+
+#SBATCH --job-name=moflow-collision
+#SBATCH --output=logs/bi2009-collision-%j.out
+#SBATCH --time=04:00:00
+#SBATCH --mem=32G
+#SBATCH --cpus-per-task=4
+#SBATCH --gres=gpu:1,gpu_mem:12G,ccc:75
+#SBATCH --mail-type=END,FAIL
+
+set -eo pipefail
+
+PROJECT_DIR="/work/${USER}/MoFlow"
+ENV_DIR="/work/${USER}/moflow-env"
+OUTPUT_BASE="outputs/bi2009_collision_reanalysis"
+OUTPUT_DIR="${OUTPUT_BASE}/job_${SLURM_JOB_ID:-local}"
+ANCHOR_COUNT=6
+
+cd "${PROJECT_DIR}"
+mkdir -p logs "${OUTPUT_DIR}"
+
+eval "$(conda shell.bash hook)"
+conda activate "${ENV_DIR}"
+module load cuda/13.0.1
+
+export PYTHONUNBUFFERED=1
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
+
+# Reproduzierbare Auswahl: entweder genau ein Treffer oder ein explizit
+# gesetzter Pfad. Die vier MOFLOW_*_CHECKPOINT-Variablen ueberschreiben die
+# Suche, falls mehrere Laeufe nebeneinander liegen.
+source scripts/select_checkpoint.sh
+
+CHECKPOINT_PATTERN='models/checkpoint_best.pt'
+NATIVE_STUDENT="$(select_checkpoint 'Native Student' \
+  outputs/bi2009_smoke/imle_bi2009 "${CHECKPOINT_PATTERN}" \
+  "${MOFLOW_NATIVE_STUDENT_CHECKPOINT:-}")" || exit 1
+NATIVE_TEACHER="$(select_checkpoint 'Native Teacher' \
+  outputs/bi2009_smoke/cor_fm_bi2009 "${CHECKPOINT_PATTERN}" \
+  "${MOFLOW_NATIVE_TEACHER_CHECKPOINT:-}")" || exit 1
+TRANSFER_STUDENT="$(select_checkpoint 'Transfer Student' \
+  outputs/bi_teacher_50/imle_bi "${CHECKPOINT_PATTERN}" \
+  "${MOFLOW_TRANSFER_STUDENT_CHECKPOINT:-}")" || exit 1
+TRANSFER_TEACHER="$(select_checkpoint 'Transfer Teacher' \
+  outputs/bi_teacher_50/cor_fm_bi "${CHECKPOINT_PATTERN}" \
+  "${MOFLOW_TRANSFER_TEACHER_CHECKPOINT:-}")" || exit 1
+
+echo "Vier-Modell-Neuauswertung, kein Training"
+echo "Native Student:   ${NATIVE_STUDENT}"
+echo "Native Teacher:   ${NATIVE_TEACHER}"
+echo "Transfer Student: ${TRANSFER_STUDENT}"
+echo "Transfer Teacher: ${TRANSFER_TEACHER}"
+
+# Die tatsaechlich verwendeten Checkpoints mitschreiben, damit die Zahlen
+# spaeter einem konkreten Lauf zuzuordnen sind.
+{
+  echo "native/student   ${NATIVE_STUDENT}"
+  echo "native/teacher   ${NATIVE_TEACHER}"
+  echo "transfer/student ${TRANSFER_STUDENT}"
+  echo "transfer/teacher ${TRANSFER_TEACHER}"
+} > "${OUTPUT_DIR}/checkpoints.txt"
+
+python --version
+nvidia-smi
+
+python -m pytest tests/test_saliency.py tests/test_collision_reanalysis.py -q
+
+if [ ! -f data/interim/moflow_bi2009/original/bi2009/bi2009_test.pkl ]; then
+  echo "Fehler: nativer 2009-Testdatensatz fehlt. Zuerst Smoke-Training vorbereiten." >&2
+  exit 1
+fi
+
+# Der Transferdatensatz verwendet den 2013-Trainingssplit ausschliesslich als
+# Normierungsanker und die 2009-Aufnahmen als Testsplit.
+python scripts/build_transfer_dataset_2009.py
+
+COMMON_ARGS=(
+  --device cuda
+  --split test
+  --selection midpoint
+  --time-fraction 0.5
+  --anchor-count "${ANCHOR_COUNT}"
+  --anchor-gap-steps 10
+  --min-scene-agents 20
+  --max-distance-m 0.4
+  --opposite-direction-cos -0.7
+  --edge-margin-steps 2
+)
+
+echo "[1/4] Auf 2009 trainierter Student (2 Epochen)"
+python model_outputs.py \
+  --model "${NATIVE_STUDENT}" \
+  --outputs metrics vector-field saliency \
+  --data-dir data/interim/moflow_bi2009 \
+  --subset bi2009 \
+  --output-dir "${OUTPUT_DIR}/native/student" \
+  "${COMMON_ARGS[@]}"
+
+echo "[2/4] Auf 2009 trainierter Teacher (2 Epochen)"
+python model_outputs.py \
+  --model "${NATIVE_TEACHER}" \
+  --outputs metrics vector-field \
+  --data-dir data/interim/moflow_bi2009 \
+  --subset bi2009 \
+  --output-dir "${OUTPUT_DIR}/native/teacher" \
+  "${COMMON_ARGS[@]}"
+
+echo "[3/4] Auf 2013 trainierter Student (50 Epochen), Transfer auf 2009"
+python model_outputs.py \
+  --model "${TRANSFER_STUDENT}" \
+  --outputs vector-field saliency \
+  --data-dir data/interim/moflow_bi2009_transfer \
+  --subset bi2009tr \
+  --output-dir "${OUTPUT_DIR}/transfer/student" \
+  "${COMMON_ARGS[@]}"
+
+echo "[4/4] Auf 2013 trainierter Teacher (50 Epochen), Transfer auf 2009"
+python model_outputs.py \
+  --model "${TRANSFER_TEACHER}" \
+  --outputs vector-field \
+  --data-dir data/interim/moflow_bi2009_transfer \
+  --subset bi2009tr \
+  --output-dir "${OUTPUT_DIR}/transfer/teacher" \
+  "${COMMON_ARGS[@]}"
+
+# Bricht ab, wenn die vier Varianten nicht auf denselben Ankern, mit
+# demselben Horizont und denselben Schwellen ausgewertet wurden.
+python scripts/summarize_collision_reanalysis.py \
+  --root "${OUTPUT_DIR}" \
+  --expected-anchors "${ANCHOR_COUNT}"
+
+echo "Fertig. Wichtigste Dateien:"
+find "${OUTPUT_DIR}" -maxdepth 4 -type f -print | sort
+du -sh "${OUTPUT_DIR}"

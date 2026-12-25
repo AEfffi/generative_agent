@@ -1,0 +1,94 @@
+# SPDiff v2a: opt-in repair of the same causal SPDiff adaptation (not a new model).
+# config.yaml stays the v1 configuration of full_seed42_server_20261027.
+# Changes against v1: learned pair gate, lateral force vectors with four extra
+# pair invariants, kernel width 4 m (history positions still divided by 1.5 m),
+# per-axis acceleration scales from the training split, dropout, larger batches,
+# stronger weight decay, EMA weights, no free-rollout term (v2b: config_v2_r005.yaml)
+# and the same 20 DDIM steps for checkpoint selection and reports.
+# No rule enters the loss: no collision, wall or diversity term.
+data:
+  directory: data/interim/moflow_bi2009
+  subset: bi2009
+  past_frames: 8
+  future_frames: 12
+  dt: 0.4
+
+model:
+  hidden_dim: 64
+  history_dim: 64
+  egnn_layers: 3
+  diffusion_steps: 50
+  # Scalar RMS of the training accelerations (logs, force magnitude reference).
+  acceleration_scale_mps2: auto
+  # Target scale per axis [x, y]: RMS of each component over the training scenes.
+  per_axis_acceleration_scale: true
+  acceleration_scale_xy_mps2: auto
+  # Only used by the free-rollout term, which is off in v2a.
+  train_sampling_steps: 5
+  rollout_weight: 0.0
+  use_social: true
+  fixed_traction: false
+  use_absolute_position: true
+  beta_schedule: cosine
+  beta_start: 0.0001
+  beta_end: 0.05
+  bandwidth_m: 4.0
+  # Keeps the history encoder input of v1 (relative positions / 1.5 m).
+  position_scale_m: 1.5
+  intent_relaxation_s: 1.0
+  use_pair_gate: true
+  use_lateral_force: true
+  social_scale_init: 0.25
+  dropout: 0.1
+
+training:
+  seed: 42
+  batch_size: 8
+  learning_rate: 0.001
+  lr_schedule: cosine
+  lr_min_ratio: 0.05
+  weight_decay: 0.001
+  grad_clip: 1.0
+  ema_decay: 0.995
+  epochs: 80
+  max_updates: null
+  max_minutes: 720
+  validate_every_updates: null
+  # Validation with 20 DDIM steps costs about 3 min per epoch on the cluster GPU.
+  validate_every_epochs: 2
+  # Without the free-rollout term every update supervises all 12 teacher-forced steps.
+  curriculum: [[0.0, 12]]
+  max_train_scenes: null
+  max_val_scenes: null
+
+# Checkpoint selection (sampling_steps) and reports (final_sampling_steps) use
+# the same sampler, so that the selected spread is the reported spread.
+evaluation:
+  batch_size: 4
+  num_samples: 8
+  sampling_steps: 20
+  final_sampling_steps: 20
+  sampler: ddim
+  seed: 4200
+
+profiles:
+  smoke:
+    training:
+      epochs: 2
+      max_updates: 4
+      max_minutes: 5
+      max_train_scenes: 8
+      max_val_scenes: 4
+      batch_size: 2
+    evaluation:
+      num_samples: 2
+      sampling_steps: 3
+      final_sampling_steps: 3
+  pilot:
+    training:
+      epochs: 15
+      max_minutes: 35
+      lr_schedule: constant
+  full: {}
+
+output_root: outputs/spdiff_baseline

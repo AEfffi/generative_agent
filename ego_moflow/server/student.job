@@ -1,0 +1,81 @@
+#!/bin/bash --login
+# Student-Folgejob des Ego-MoFlow: Teacher-Ziehungen, Original-Student (IMLE je Person), z-Probe, Bewertungskopf.
+# Eingereicht von ego_moflow/server/submit.sh (nach dem Teacher-Job, --dependency=afterok) mit
+#   RUN_DIR       Zielordner (Pflicht), zum Beispiel outputs/ego_moflow/<Reihe>/student_seed42
+#   TEACHER_DIR   Laufordner des Teachers (Pflicht); sein checkpoints/last.pt muss auf Epoche TEACHER_EPOCHS stehen
+#   MOFLOW_DIR    eingefrorene Kopie von moflow_official dieser Reihe (Pflicht)
+#   SEED, EPOCHS (50), TEACHER_EPOCHS (50), NUM_TO_GEN (4), SCORE_EPOCHS (20), DEVICE (cuda), EXTRA_ARGS
+# Gibt es im Laufordner schon teacher_tables.pt oder checkpoints/last.pt, setzt der Job dort fort.
+
+#SBATCH --job-name=egomoflow-S
+#SBATCH --output=logs/%x-%j.out
+#SBATCH --time=24:00:00
+#SBATCH --mem=32G
+#SBATCH --cpus-per-task=4
+#SBATCH --gres=gpu:1,gpu_mem:12G,ccc:75
+#SBATCH --mail-type=END,FAIL
+
+set -eo pipefail
+
+: "${RUN_DIR:?RUN_DIR fehlt}"
+: "${TEACHER_DIR:?TEACHER_DIR fehlt}"
+PROJECT_DIR="/work/${USER}/MoFlow"
+ENV_DIR="/work/${USER}/moflow-env"
+DATA="data/interim/moflow_bi2009/original/bi2009"
+
+cd "${PROJECT_DIR}"
+mkdir -p logs
+for split in train val; do
+  if [[ ! -f "${DATA}/bi2009_${split}.pkl" ]]; then
+    echo "Fehlende Voraussetzung: ${DATA}/bi2009_${split}.pkl" >&2
+    exit 1
+  fi
+done
+
+eval "$(conda shell.bash hook)"
+conda activate "${ENV_DIR}"
+module load cuda/13.0.1
+
+export PYTHONUNBUFFERED=1
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
+export MPLCONFIGDIR="${PROJECT_DIR}/.mpl-cache"
+export PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True"
+# moflow_official: die eingefrorene Kopie dieser Reihe (submit.sh lädt sie hoch und prüft die Prüfsummen).
+: "${MOFLOW_DIR:?MOFLOW_DIR fehlt (Kopie von moflow_official dieser Reihe)}"
+if [[ ! -f "${MOFLOW_DIR}/models/flow_matching.py" ]]; then
+  echo "Fehlende Voraussetzung: ${MOFLOW_DIR}" >&2
+  exit 1
+fi
+export MOFLOW_OFFICIAL_DIR="${MOFLOW_DIR}"
+mkdir -p "${MPLCONFIGDIR}"
+
+# Nie von einem unfertigen Teacher destillieren.
+TEACHER_STATE="$(python -m ego_moflow.status --run-dir "${TEACHER_DIR}" --kind teacher --epochs "${TEACHER_EPOCHS:-50}")"
+if [[ "${TEACHER_STATE}" != "fertig" ]]; then
+  echo "Der Teacher in ${TEACHER_DIR} ist nicht fertig (${TEACHER_STATE}); Student nicht gestartet." >&2
+  exit 1
+fi
+
+RESUME_FLAG=""
+if [[ -f "${RUN_DIR}/checkpoints/last.pt" || -f "${RUN_DIR}/teacher_tables.pt" ]]; then
+  RESUME_FLAG="--resume"
+fi
+
+echo "Ego-Student: Seed ${SEED:-42}, Epochen ${EPOCHS:-50}, M = ${NUM_TO_GEN:-4}, Kopf ${SCORE_EPOCHS:-20} Epochen, ${RESUME_FLAG:-neu}"
+echo "Teacher: ${TEACHER_DIR}/checkpoints/last.pt"
+echo "Host: $(hostname)   Job: ${SLURM_JOB_ID:-lokal}   Start: $(date -Is)   moflow_official: ${MOFLOW_OFFICIAL_DIR:-Projektordner}"
+python --version
+nvidia-smi --query-gpu=name,memory.total --format=csv || true
+
+# shellcheck disable=SC2086
+python -m ego_moflow.train_student \
+  --teacher "${TEACHER_DIR}/checkpoints/last.pt" \
+  --run-dir "${RUN_DIR}" \
+  --seed "${SEED:-42}" \
+  --epochs "${EPOCHS:-50}" \
+  --num-to-gen "${NUM_TO_GEN:-4}" \
+  --score-epochs "${SCORE_EPOCHS:-20}" \
+  --device "${DEVICE:-cuda}" \
+  --num-threads "${SLURM_CPUS_PER_TASK:-4}" ${EXTRA_ARGS:-} ${RESUME_FLAG}
+
+echo "Ende: $(date -Is)"

@@ -1,0 +1,96 @@
+# Eingabekonfiguration des Students v2 (Student aus Teacher D2, MoFlow v2). Kopie von student_bi2009_base.yml
+# mit diesen Änderungen (27.11.; Bauplan Gemini 26.11., Rückmeldung Gemini 27.11., Entscheidungen 27.11.):
+#   MODEL.PER_MODE_NOISE true: eigenes Rauschen je Zukunft, unabhängig zwischen den 20 Zukünften wie beim Teacher
+#     (ein Aufruf von torch.randn, backbone_juelich.JuelichIMLETransformer). Neue Parameter gibt es dafür nicht.
+#   MODEL.MOTION_DECODER: dazu die 8 Schlüssel aus variants.DECODER_V2, also derselbe Decoder wie Teacher D2;
+#     sonst übernimmt der Student dessen Gewichte nicht (student.py prüft das vor beiden Schritten).
+#   loss_reg_agent_aux_weight 0.25 -> 0.0: rein szenenweise wie D2. Der Anteil je Person bestimmt in imle.py auch
+#     mit, welcher Kandidat gewinnt, und passt die Personen einer Zukunft einzeln an verschiedene Teacher-Zukünfte an.
+#   num_to_gen 8 -> 16 (von Hand gesetzt, Bauplan 26.11.). Speicher bei 143 Personen gemessen (27.11.): etwa 11 GiB,
+#     das passt nicht in eine 12-GB-Karte. Deshalb Einreichen mit GPU_GRES=gpu:rtx_6000ada:1 (submit_student.sh prüft).
+#   train_batch_size und test_batch_size 2 -> 1, gradient_accumulate_every 4: wirksamer Batch 4 Szenen (Bauplan 26.11.).
+#   use_ema_eval true: Validierung mit den EMA-Gewichten, gespeichert unter 'model' (roh unter 'raw_model'), wie D2.
+# Weiter keine Regeln im Trainingsziel (Entscheidung 12.11.). 50 Epochen und Lernrate 1e-4 wie beim Student aus D1
+# (Standard von student.py, Entscheidung 27.11.). results_root_dir setzt moflow_objectives.student.
+MODEL:
+  CLASSIFICATION_MLPS:
+  - 128
+  - 128
+  - 1
+  CONTEXT_ENCODER:
+    AGENTS: 2
+    DROPOUT_OF_ATTN: 0.1
+    D_MODEL: 128
+    NAME: JuelichEncoder
+    NUM_ATTN_HEAD: 8
+    NUM_ATTN_LAYERS: 4
+    NUM_CHANNEL_IN_MLP_AGENT: 256
+    NUM_INPUT_CONTEXT: 6
+    NUM_LAYER_IN_MLP_AGENT: 3
+    PAST_FRAMES: 8
+  MODEL_OUT_DIM: 24
+  MOTION_DECODER:
+    DROPOUT_OF_ATTN: 0.1
+    D_MODEL: 128
+    EGO_MIN_SPEED_MPS: 0.2
+    HIERARCHICAL_LOCAL_RESIDUAL: true
+    LOCAL_PAIR_ATTENTION: true
+    LOCAL_RESIDUAL_MAX_MPS2: 2.0
+    MAX_ACCELERATION_MPS2: 4.0
+    NAME: JointAutoregressiveDecoder
+    NUM_ATTN_HEAD: 8
+    NUM_DECODER_BLOCKS: 4
+    NUM_PLAN_BLOCKS: 1
+    NUM_SOCIAL_HEADS: 4
+    PAIR_MLP_DIM: 16
+    PAIR_VALUE_DIM: 16
+    SOCIAL_CHECKPOINT: true
+    SOCIAL_RADIUS_M: 4.0
+    TTC_HORIZON_S: 4.800000000000001
+    TTC_PAIR_FEATURES: true
+    USE_SCENE_CENTER: false
+    USE_SCENE_HIDDEN: false
+  NUM_PROPOSED_QUERY: 20
+  PER_MODE_NOISE: true
+  REGRESSION_MLPS:
+  - 128
+  - 256
+  - 24
+  USE_AGENT_ORDER_EMBEDDING: false
+OPTIMIZATION:
+  GRAD_NORM_CLIP: 1.0
+  LOSS_WEIGHTS:
+    cls: 1.0
+    reg: 1.0
+    vel: 0.2
+  LR: 0.0001
+  LR_CLIP: 1.0e-06
+  NUM_EPOCHS: 150
+  OPTIMIZER: AdamW
+  SCHEDULER: cosineAnnealingLRwithWarmup
+  WEIGHT_DECAY: 0.01
+agents: 2
+checkpt_freq: 10
+collision_ignore_preexisting: true
+collision_radius_m: 0.4
+dataset: juelich
+denoising_head_preds: 20
+description: MoFlow (imle) auf Juelich (bidirectional-2009), Student v2 aus Teacher D2
+future_frames: 12
+gradient_accumulate_every: 4
+k_preds: 20
+latent_tau: 0
+loss_collision_weight: 0.0
+loss_diversity_weight: 0.0
+loss_reg_agent_aux_weight: 0.0
+mode_diversity_margin_m: 0.35
+multi_agent_scenes: true
+normalize_context: true
+notes: IMLE Distillation
+num_to_gen: 16
+objective: set
+past_frames: 8
+target_dt: 0.4
+test_batch_size: 1
+train_batch_size: 1
+use_ema_eval: true

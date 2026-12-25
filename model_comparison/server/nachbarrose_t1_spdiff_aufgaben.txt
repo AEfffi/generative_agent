@@ -1,0 +1,8 @@
+# Nur SPDiff v1 (03.12.2026, Lauf „nur letzter Punkt“, Wunsch: SPDiff in die Nachbarrose, auf dem Cluster),
+# gelesen von nachbarrose_t1.job über ROSE_AUFGABEN; eingereicht von submit_nachbarrose_spdiff.sh. Spalten: Modell,
+# Teile. Gerechnet wird auf einer GPU (ROSE_GERAET=cuda, 03.12.): Die erste Schätzung (≈ 4× Teacher, nach Szene 6
+# mit 9 Personen) war zu niedrig. Szene 12 (16 Personen) braucht auf dem Mac 356 s, 15× so lange wie ein Teacher,
+# und die Zeit wächst etwa mit Personen^2,4. Auf den CPU-Kernen des Clusters wären es 18–33 h mit 16 Prozessen, die
+# größte Szene (89 Personen) allein 19–37 h, und eine Szene lässt sich nicht mittendrin fortsetzen. 32 Teile (größte
+# Szenen zuerst), die sich PROZESSE Prozesse auf der einen GPU teilen; fertige Szenen bleiben nach dem Zeitlimit liegen.
+spdiff 32

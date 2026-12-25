@@ -1,0 +1,353 @@
+{
+  "stempel": "48f8d911ca5d123a",
+  "quelle": "outputs/ego_moflow/ego_moflow_orakel_20261211/nachbarrose_t1_punkt/ergebnis.json",
+  "original_sha256": "31596c2cc1c31cb08ce83330824d1678c1f1ee515389dd29e41a280ec9b848d9",
+  "abgleich": "10 cm. Werte je Modell bis 1e-10 bestätigt. Gemeinsam nach Fenster und Ziel-ID, identische Sender-IDs, Abstände und Vorne-Masken. Attention bei GRU und Policy = Paargewicht.",
+  "gemeinsame_fenster_mit_zielen": 56,
+  "gemeinsame_ziele": 609,
+  "gemeinsame_ziel_nachbar_paare": 22089,
+  "modelle": {
+    "egomf_w6b_a_orakel": {
+      "sha256": "aff9b9f3f9318333009356bdebcba57b365af4c36ef818c4499aca0e2695167d",
+      "urspruenglich": {
+        "echt": {
+          "ziele": 633,
+          "ziele_gehend": 633,
+          "von_vorn_median": 0.8269752879149489
+        },
+        "Zufall": {
+          "ziele": 633,
+          "wichtigster_gleich": 0.0362667582328619,
+          "deckung_median": 0.48544625702271427,
+          "von_vorn_median": 0.7142857142857143
+        },
+        "Gradient": {
+          "ziele": 633,
+          "ziele_gehend": 633,
+          "wichtigster_gleich": 0.15165876777251186,
+          "deckung_median": 0.5154640135357116,
+          "von_vorn_median": 0.7710422760737005
+        },
+        "Attention": {
+          "ziele": 633,
+          "ziele_gehend": 633,
+          "wichtigster_gleich": 0.03317535545023697,
+          "deckung_median": 0.4640387137026006,
+          "von_vorn_median": 0.7977179090784962
+        }
+      },
+      "gemeinsam": {
+        "echt": {
+          "ziele": 609,
+          "ziele_gehend": 609,
+          "von_vorn_median": 0.8232322633289482
+        },
+        "Zufall": {
+          "ziele": 609,
+          "wichtigster_gleich": 0.033065671113313495,
+          "deckung_median": 0.4807061367576066,
+          "von_vorn_median": 0.7142857142857143
+        },
+        "Gradient": {
+          "ziele": 609,
+          "ziele_gehend": 609,
+          "wichtigster_gleich": 0.13957307060755336,
+          "deckung_median": 0.5054034251836879,
+          "von_vorn_median": 0.769841573202687
+        },
+        "Attention": {
+          "ziele": 609,
+          "ziele_gehend": 609,
+          "wichtigster_gleich": 0.031198686371100164,
+          "deckung_median": 0.46042624534711357,
+          "von_vorn_median": 0.7956381062138503
+        }
+      }
+    },
+    "egomf_w6b_a": {
+      "sha256": "aff9b9f3f9318333009356bdebcba57b365af4c36ef818c4499aca0e2695167d",
+      "urspruenglich": {
+        "echt": {
+          "ziele": 633,
+          "ziele_gehend": 633,
+          "von_vorn_median": 0.772025677645166
+        },
+        "Zufall": {
+          "ziele": 633,
+          "wichtigster_gleich": 0.0362667582328619,
+          "deckung_median": 0.7527186231421579,
+          "von_vorn_median": 0.7142857142857143
+        },
+        "Gradient": {
+          "ziele": 633,
+          "ziele_gehend": 633,
+          "wichtigster_gleich": 0.8515007898894155,
+          "deckung_median": 0.9738231106028731,
+          "von_vorn_median": 0.7704086983570232
+        },
+        "Attention": {
+          "ziele": 633,
+          "ziele_gehend": 633,
+          "wichtigster_gleich": 0.05687203791469194,
+          "deckung_median": 0.7743109745800845,
+          "von_vorn_median": 0.7977179090784962
+        }
+      },
+      "gemeinsam": {
+        "echt": {
+          "ziele": 609,
+          "ziele_gehend": 609,
+          "von_vorn_median": 0.7699545460639643
+        },
+        "Zufall": {
+          "ziele": 609,
+          "wichtigster_gleich": 0.033065671113313495,
+          "deckung_median": 0.7542212862951873,
+          "von_vorn_median": 0.7142857142857143
+        },
+        "Gradient": {
+          "ziele": 609,
+          "ziele_gehend": 609,
+          "wichtigster_gleich": 0.8489326765188834,
+          "deckung_median": 0.973461026062918,
+          "von_vorn_median": 0.7692886072387505
+        },
+        "Attention": {
+          "ziele": 609,
+          "ziele_gehend": 609,
+          "wichtigster_gleich": 0.05582922824302135,
+          "deckung_median": 0.7756227079838535,
+          "von_vorn_median": 0.7956381062138503
+        }
+      }
+    },
+    "agent_s42": {
+      "sha256": "6430bfd98272002fba2cd9763a446a0a577a9b0e1c70d6f46ac554d7be834aa8",
+      "urspruenglich": {
+        "echt": {
+          "ziele": 616,
+          "ziele_gehend": 616,
+          "von_vorn_median": 0.9603127132669541
+        },
+        "Zufall": {
+          "ziele": 616,
+          "wichtigster_gleich": 0.03361184606670107,
+          "deckung_median": 0.1708352101898502,
+          "von_vorn_median": 0.7142857142857143
+        },
+        "Gradient": {
+          "ziele": 616,
+          "ziele_gehend": 616,
+          "wichtigster_gleich": 0.9594155844155844,
+          "deckung_median": 0.9684820489113732,
+          "von_vorn_median": 0.9617817886435291
+        },
+        "Attention": {
+          "ziele": 616,
+          "ziele_gehend": 616,
+          "wichtigster_gleich": 0.8555194805194806,
+          "deckung_median": 0.8910388015226933,
+          "von_vorn_median": 0.9684919295578669
+        }
+      },
+      "gemeinsam": {
+        "echt": {
+          "ziele": 609,
+          "ziele_gehend": 609,
+          "von_vorn_median": 0.9606026784631202
+        },
+        "Zufall": {
+          "ziele": 609,
+          "wichtigster_gleich": 0.033065671113313495,
+          "deckung_median": 0.1708132085911815,
+          "von_vorn_median": 0.7142857142857143
+        },
+        "Gradient": {
+          "ziele": 609,
+          "ziele_gehend": 609,
+          "wichtigster_gleich": 0.9589490968801314,
+          "deckung_median": 0.968651571029974,
+          "von_vorn_median": 0.9620351103974608
+        },
+        "Attention": {
+          "ziele": 609,
+          "ziele_gehend": 609,
+          "wichtigster_gleich": 0.8538587848932676,
+          "deckung_median": 0.8902899953502417,
+          "von_vorn_median": 0.9686597577907462
+        }
+      }
+    },
+    "gru": {
+      "sha256": "ab850978086b485022d4bb477afc74c47f5ddee1a18db12bb76447e82fb2962f",
+      "urspruenglich": {
+        "echt": {
+          "ziele": 613,
+          "ziele_gehend": 613,
+          "von_vorn_median": 0.9668815150186885
+        },
+        "Zufall": {
+          "ziele": 613,
+          "wichtigster_gleich": 0.033585602120986595,
+          "deckung_median": 0.16374758330154854,
+          "von_vorn_median": 0.7142857142857143
+        },
+        "Gradient": {
+          "ziele": 613,
+          "ziele_gehend": 613,
+          "wichtigster_gleich": 0.9853181076672104,
+          "deckung_median": 0.9914067513027721,
+          "von_vorn_median": 0.9676933771632773
+        },
+        "Attention": {
+          "ziele": 613,
+          "ziele_gehend": 613,
+          "wichtigster_gleich": 0.9070146818923328,
+          "deckung_median": 0.9514249848337456,
+          "von_vorn_median": 0.9642445259115194
+        }
+      },
+      "gemeinsam": {
+        "echt": {
+          "ziele": 609,
+          "ziele_gehend": 609,
+          "von_vorn_median": 0.9668815150186885
+        },
+        "Zufall": {
+          "ziele": 609,
+          "wichtigster_gleich": 0.033065671113313495,
+          "deckung_median": 0.16368276140186938,
+          "von_vorn_median": 0.7142857142857143
+        },
+        "Gradient": {
+          "ziele": 609,
+          "ziele_gehend": 609,
+          "wichtigster_gleich": 0.9852216748768473,
+          "deckung_median": 0.9914003901162276,
+          "von_vorn_median": 0.9676933771632773
+        },
+        "Attention": {
+          "ziele": 609,
+          "ziele_gehend": 609,
+          "wichtigster_gleich": 0.9080459770114943,
+          "deckung_median": 0.9514249848337456,
+          "von_vorn_median": 0.9642445259115194
+        }
+      }
+    },
+    "teacher_d1_s42": {
+      "sha256": "6b116b4a00c48d57f43b1ae3de37e14702ce07e9bb47ca150e96ecf9288b7621",
+      "urspruenglich": {
+        "echt": {
+          "ziele": 633,
+          "ziele_gehend": 633,
+          "von_vorn_median": 0.7977722867063982
+        },
+        "Zufall": {
+          "ziele": 633,
+          "wichtigster_gleich": 0.0362667582328619,
+          "deckung_median": 0.7109293002943775,
+          "von_vorn_median": 0.7142857142857143
+        },
+        "Gradient": {
+          "ziele": 633,
+          "ziele_gehend": 633,
+          "wichtigster_gleich": 0.7393364928909952,
+          "deckung_median": 0.9469782205912887,
+          "von_vorn_median": 0.7914630214049223
+        },
+        "Attention": {
+          "ziele": 633,
+          "ziele_gehend": 633,
+          "wichtigster_gleich": 0.3333333333333333,
+          "deckung_median": 0.45176843777297043,
+          "von_vorn_median": 0.7157401594754313
+        }
+      },
+      "gemeinsam": {
+        "echt": {
+          "ziele": 609,
+          "ziele_gehend": 609,
+          "von_vorn_median": 0.7989449158304964
+        },
+        "Zufall": {
+          "ziele": 609,
+          "wichtigster_gleich": 0.033065671113313495,
+          "deckung_median": 0.7103084887183785,
+          "von_vorn_median": 0.7142857142857143
+        },
+        "Gradient": {
+          "ziele": 609,
+          "ziele_gehend": 609,
+          "wichtigster_gleich": 0.7372742200328407,
+          "deckung_median": 0.9469782205912887,
+          "von_vorn_median": 0.7954939907325193
+        },
+        "Attention": {
+          "ziele": 609,
+          "ziele_gehend": 609,
+          "wichtigster_gleich": 0.32676518883415434,
+          "deckung_median": 0.45351429691036627,
+          "von_vorn_median": 0.7172279611965002
+        }
+      }
+    },
+    "student": {
+      "sha256": "f439f7e0325694c56fa4129243edf6ac3bda920a35bb518e1d68de3829ac8c75",
+      "urspruenglich": {
+        "echt": {
+          "ziele": 633,
+          "ziele_gehend": 633,
+          "von_vorn_median": 0.8087993714037737
+        },
+        "Zufall": {
+          "ziele": 633,
+          "wichtigster_gleich": 0.0362667582328619,
+          "deckung_median": 0.6909901244721998,
+          "von_vorn_median": 0.7142857142857143
+        },
+        "Gradient": {
+          "ziele": 633,
+          "ziele_gehend": 633,
+          "wichtigster_gleich": 0.7361769352290679,
+          "deckung_median": 0.9463537541718422,
+          "von_vorn_median": 0.801586960845324
+        },
+        "Attention": {
+          "ziele": 633,
+          "ziele_gehend": 633,
+          "wichtigster_gleich": 0.2985781990521327,
+          "deckung_median": 0.4540716704493116,
+          "von_vorn_median": 0.7513512236847735
+        }
+      },
+      "gemeinsam": {
+        "echt": {
+          "ziele": 609,
+          "ziele_gehend": 609,
+          "von_vorn_median": 0.8117347172367946
+        },
+        "Zufall": {
+          "ziele": 609,
+          "wichtigster_gleich": 0.033065671113313495,
+          "deckung_median": 0.690464679780073,
+          "von_vorn_median": 0.7142857142857143
+        },
+        "Gradient": {
+          "ziele": 609,
+          "ziele_gehend": 609,
+          "wichtigster_gleich": 0.7307060755336617,
+          "deckung_median": 0.9459813409686625,
+          "von_vorn_median": 0.8044774600401154
+        },
+        "Attention": {
+          "ziele": 609,
+          "ziele_gehend": 609,
+          "wichtigster_gleich": 0.2955665024630542,
+          "deckung_median": 0.456354312039646,
+          "von_vorn_median": 0.7520318375968293
+        }
+      }
+    }
+  }
+}

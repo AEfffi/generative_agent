@@ -1,0 +1,111 @@
+#!/bin/bash --login
+# Destilliert einen MoFlow-Student (IMLE, ein Schritt) aus einem Teacher des neuen Trainingsziels
+# (moflow_objectives.student). Eingereicht von moflow_objectives/server/submit_student.sh mit
+# RUN_LABEL, TEACHER_RUN (Ordner teacher_<Variante> des Teacher-Laufs), CHECKPOINT (last, best oder
+# best_avg), TEACHER_SHA (Prüfsumme des Teacher-Checkpoints, lokal und auf dem Server gleich) und
+# BASE_CONFIG; wahlweise EPOCHS, LR, NUM_TO_GEN, BATCH_SIZE, SEED (ohne: Standard von student.py und BASE_CONFIG,
+# Seed 42; SEED gilt für die Teacher-Ziele und das Training).
+#
+# Schritt 1 (samples): Der Teacher zieht mit seinem eigenen Sampler 20 Zukünfte je Trainingsszene.
+# Schritt 2 (train):   imle_juelich.py mit BASE_CONFIG, ohne Kollisions- und Abstandsregel (Entscheidung
+#                      12.11.). Alter Student: M = 8, Batch 2, 50 Epochen. Student v2 (student_bi2009_v2.yml):
+#                      Decoder v2, M = 16, Batch 1 mit 4 gesammelten Schritten, EMA-Auswertung.
+# Code: die hochgeladene, eingefrorene moflow_official-Kopie unter moflow_objectives_runtime/<RUN_LABEL>/.
+# Daten: die von submit.sh hochgeladenen bi2009-Dateien unter moflow_objectives_runtime/data/moflow_bi2009
+# (student.py prüft sie gegen die Kalibrierung). Die Teacher-Ziele (einige hundert MB) landen unter
+# moflow_objectives_runtime/<RUN_LABEL>/data, nicht in outputs/, und kommen beim Abholen nicht mit.
+
+#SBATCH --job-name=moflow-obj-student
+#SBATCH --output=logs/%x-%j.out
+#SBATCH --time=08:00:00
+#SBATCH --mem=32G
+#SBATCH --cpus-per-task=4
+# Alter Student (06.08.): knapp 3 h für 50 Epochen; Teacher-Ziele des alten Teachers etwa 7 min.
+# Student v2 (M = 16) braucht bei 143 Personen etwa 11 GiB (gemessen 27.11.), mit Zuschlag für CUDA und Verschnitt
+# 12,5 GiB: Dann verlangt submit_student.sh mit GPU_GRES eine große Karte. Die Zeile hier gilt nur ohne GPU_GRES.
+#SBATCH --gres=gpu:1,gpu_mem:12G,ccc:75
+#SBATCH --mail-type=END,FAIL
+
+set -eo pipefail
+
+: "${RUN_LABEL:?RUN_LABEL fehlt}"
+: "${TEACHER_RUN:?TEACHER_RUN fehlt (z. B. outputs/moflow_objectives/bi2009_d1_20261113/teacher_D1)}"
+: "${TEACHER_SHA:?TEACHER_SHA fehlt}"
+CHECKPOINT="${CHECKPOINT:-last}"
+BASE_CONFIG="${BASE_CONFIG:-moflow_objectives/configs/student_bi2009_base.yml}"
+PROJECT_DIR="/work/${USER}/MoFlow"
+ENV_DIR="/work/${USER}/moflow-env"
+RUNTIME="${PROJECT_DIR}/moflow_objectives_runtime"
+DATA_DIR="${RUNTIME}/data/moflow_bi2009"
+STUDENT_RUNTIME="${RUNTIME}/${RUN_LABEL}"
+OUTPUT_ROOT="outputs/moflow_objectives/${RUN_LABEL}"
+
+cd "${PROJECT_DIR}"
+mkdir -p logs
+
+for required in \
+  "${STUDENT_RUNTIME}/moflow_official/eval_juelich.py" \
+  "${STUDENT_RUNTIME}/moflow_official/imle_juelich.py" \
+  "${STUDENT_RUNTIME}/checksums.sha256" \
+  "${DATA_DIR}/original/bi2009/bi2009_train.pkl" \
+  "moflow_objectives/student.py" \
+  "${BASE_CONFIG}" \
+  "moflow_objectives/configs/calibration_bi2009.json"; do
+  if [[ ! -f "${required}" ]]; then
+    echo "Fehlende Voraussetzung: ${required}" >&2
+    exit 1
+  fi
+done
+
+eval "$(conda shell.bash hook)"
+conda activate "${ENV_DIR}"
+module load cuda/13.0.1
+
+export PYTHONUNBUFFERED=1
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
+export MPLCONFIGDIR="${PROJECT_DIR}/.mpl-cache"
+export MOFLOW_OFFICIAL_DIR="${STUDENT_RUNTIME}/moflow_official"
+# Weniger Verschnitt im Kartenspeicher bei wechselnder Szenengröße; ändert keine Rechnung.
+export PYTORCH_CUDA_ALLOC_CONF="${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}"
+mkdir -p "${MPLCONFIGDIR}"
+
+ARGS=(--teacher-run "${TEACHER_RUN}" --checkpoint "${CHECKPOINT}" --expect-teacher-sha "${TEACHER_SHA}"
+      --output-root "${OUTPUT_ROOT}" --imle-data-dir "${STUDENT_RUNTIME}/data" --data-dir "${DATA_DIR}"
+      --base-config "${BASE_CONFIG}" --num-workers 4)
+for pair in "EPOCHS=--epochs" "LR=--lr" "NUM_TO_GEN=--num-to-gen" "BATCH_SIZE=--batch-size" "SEED=--seed"; do
+  name="${pair%%=*}"
+  if [[ -n "${!name:-}" ]]; then
+    ARGS+=("${pair#*=}" "${!name}")
+  fi
+done
+
+echo "MoFlow-Student aus ${TEACHER_RUN} (checkpoint_${CHECKPOINT}, SHA-256 ${TEACHER_SHA:0:12}), Lauf ${RUN_LABEL}"
+echo "Konfiguration: ${BASE_CONFIG}; Schalter: ${ARGS[*]}"
+echo "Host: $(hostname)   Job: ${SLURM_JOB_ID:-lokal}   Start: $(date -Is)"
+python --version
+nvidia-smi --query-gpu=name,memory.total --format=csv
+# Kartenspeicher alle 5 Minuten ins Log (Speicherprüfung Student v2, 27.11.); student_run.json hält die Spitze fest.
+( while sleep 300; do
+    echo "Kartenspeicher $(date +%H:%M): $(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader)"
+  done ) &
+GPU_LOG_PID=$!
+trap 'kill "${GPU_LOG_PID}" 2>/dev/null || true' EXIT
+
+echo "Prüfsummen des hochgeladenen Codes ..."
+(cd "${STUDENT_RUNTIME}" && sha256sum --quiet -c checksums.sha256)
+
+echo "Tests gegen die eingefrorene moflow_official-Kopie ..."
+if python -c "import pytest" 2>/dev/null; then
+  python -m pytest -q -p no:cacheprovider moflow_objectives/tests
+else
+  echo "pytest fehlt in ${ENV_DIR}: Tests übersprungen (sie liefen lokal vor dem Hochladen)."
+fi
+
+echo "Schritt 1: Teacher-Ziele für alle Trainingsszenen ($(date -Is))"
+python -m moflow_objectives.student --step samples "${ARGS[@]}"
+echo "Schritt 2: Student trainieren ($(date -Is))"
+python -m moflow_objectives.student --step train "${ARGS[@]}"
+
+echo "Fertig: $(date -Is)"
+find "${OUTPUT_ROOT}" -maxdepth 4 \( -name 'student_run.json' -o -name 'metrics_*.json' -o -name 'checkpoint_best*.pt' \
+  -o -name 'checkpoint_last.pt' \) -print | sort

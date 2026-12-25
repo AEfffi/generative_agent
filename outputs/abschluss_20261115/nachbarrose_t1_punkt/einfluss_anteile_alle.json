@@ -1,0 +1,94 @@
+{
+  "verschiebungsart": "punkt",
+  "weiten_cm": [
+    10,
+    30,
+    50
+  ],
+  "modelle": {
+    "agent_s42": {
+      "name": "Policy s42",
+      "ziele": 625,
+      "nachbarn_median": 32.0,
+      "anteil_30cm_median": {
+        "wichtigster": 0.4958078596826524,
+        "top3": 0.8766790587314497,
+        "top10": 0.9979021644068701
+      },
+      "10~30cm": {
+        "wichtigster_gleich": 0.9168,
+        "top3_gleich": 0.9418666666666667,
+        "spearman_median": 0.9912087912087912
+      },
+      "30~50cm": {
+        "wichtigster_gleich": 0.8944,
+        "top3_gleich": 0.9274666666666667,
+        "spearman_median": 0.9837438423645317
+      },
+      "flaeche~spitze_30cm_wichtigster_gleich": 0.896
+    },
+    "gru": {
+      "name": "Social-GRU",
+      "ziele": 622,
+      "nachbarn_median": 34.0,
+      "anteil_30cm_median": {
+        "wichtigster": 0.4501382013444204,
+        "top3": 0.8940073819212737,
+        "top10": 0.9989602906840782
+      },
+      "10~30cm": {
+        "wichtigster_gleich": 0.8922829581993569,
+        "top3_gleich": 0.9485530546623794,
+        "spearman_median": 0.9888589671198367
+      },
+      "30~50cm": {
+        "wichtigster_gleich": 0.7508038585209004,
+        "top3_gleich": 0.9035369774919614,
+        "spearman_median": 0.9752784367335452
+      },
+      "flaeche~spitze_30cm_wichtigster_gleich": 0.819935691318328
+    },
+    "teacher_d1_s42": {
+      "name": "Teacher s42",
+      "ziele": 633,
+      "nachbarn_median": 31.0,
+      "anteil_30cm_median": {
+        "wichtigster": 0.09992322746055758,
+        "top3": 0.2470496095610571,
+        "top10": 0.5633005822465029
+      },
+      "10~30cm": {
+        "wichtigster_gleich": 0.617693522906793,
+        "top3_gleich": 0.7356503422854134,
+        "spearman_median": 0.920690718470552
+      },
+      "30~50cm": {
+        "wichtigster_gleich": 0.6097946287519748,
+        "top3_gleich": 0.7151132174828858,
+        "spearman_median": 0.9217061764231576
+      },
+      "flaeche~spitze_30cm_wichtigster_gleich": 0.6303317535545023
+    },
+    "student": {
+      "name": "Student",
+      "ziele": 633,
+      "nachbarn_median": 31.0,
+      "anteil_30cm_median": {
+        "wichtigster": 0.10323650829432773,
+        "top3": 0.2530931610440872,
+        "top10": 0.5800524278589054
+      },
+      "10~30cm": {
+        "wichtigster_gleich": 0.6145339652448657,
+        "top3_gleich": 0.741969457609268,
+        "spearman_median": 0.9188034188034188
+      },
+      "30~50cm": {
+        "wichtigster_gleich": 0.6224328593996841,
+        "top3_gleich": 0.732490784623486,
+        "spearman_median": 0.9310168189191496
+      },
+      "flaeche~spitze_30cm_wichtigster_gleich": 0.6192733017377567
+    }
+  }
+}
