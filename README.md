@@ -40,6 +40,7 @@ Alle Zeilen, 95-%-Bereiche und Erklärungen: [ERGEBNIS.md](outputs/abschluss_202
 ```text
 ├── src/pedestrian_fm/         Datenpipeline: Rohdaten lesen, Szenen und Masken bilden, Aufteilung der Aufnahmen
 ├── scripts/                   Datenimport und Bilder
+│   └── nachrechnung_modelle/  Modellgleichungen getrennt nachgebaut und mit dem Modellcode verglichen
 ├── moflow_official/           Code der MoFlow-Autoren, angepasst (MIT-Lizenz der Autoren)
 ├── moflow_objectives/         Trainingsziel D1 für den Teacher, Destillation des Students
 ├── ego_moflow/                Ego-MoFlow: Teacher, Student, Feinabstimmung, Schrittwahl
@@ -157,6 +158,20 @@ Weltbaukasten im Browser (nur auf dem eigenen Rechner erreichbar):
 ```bash
 .venv/bin/python -m model_comparison.worldbuilder
 ```
+
+## Nachrechnung der Modellgleichungen
+
+In [`scripts/nachrechnung_modelle/`](scripts/nachrechnung_modelle/) sind die Gleichungen der fünf Modelle aus der Arbeit ein
+zweites Mal umgesetzt, getrennt vom Modellcode. Die Skripte rechnen mit den Gewichten der Endmodelle und vergleichen die
+vorhergesagten Orte auf Szenen der Validierungsaufnahmen. Die größte Abweichung beträgt 0,023 mm und stammt aus der einfachen
+Rechengenauigkeit. Alle Werte und Aufrufe: [ergebnis.txt](scripts/nachrechnung_modelle/ergebnis.txt). Zum Beispiel:
+
+```bash
+.venv/bin/python -B scripts/nachrechnung_modelle/nachrechnung_gru.py 164,2,58,289
+```
+
+Gebraucht werden die Daten und die Gewichte, dazu die Dateien, die das Training neben die Gewichte schreibt (bei MoFlow
+`*_updated.yml`, bei SPDiff `run_manifest.json`). Nicht nachgerechnet sind die Verluste beim Training.
 
 ## Modell, Konfiguration, Gewichte und Tabellenzeile
 

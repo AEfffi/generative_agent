@@ -10,7 +10,7 @@ Verglichen wurde Datei für Datei mit [DSL-Lab/MoFlow](https://github.com/DSL-La
 | SPDiff | Chen et al., AAAI 2024 | eigene, kausale Umsetzung der Idee, kein Code der Autoren |
 | Social-GRU | Idee von Social LSTM, Alahi et al., CVPR 2016 | eigene Umsetzung |
 | Agenten-Policy | bekannte Bausteine | eigener Entwurf |
-| Daten, Auswertung, Weltbaukasten | – | eigene Umsetzung |
+| Daten, Auswertung, Weltbaukasten, Nachrechnung der Gleichungen (`scripts/nachrechnung_modelle/`) | – | eigene Umsetzung |
 
 Die veröffentlichten Zahlen der Originale gelten für keines dieser Modelle.
 

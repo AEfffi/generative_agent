@@ -1,0 +1,40 @@
+Nachrechnung der Modellgleichungen aus Kapitel 2, 25.12.2026
+Die Gleichungen sind außerhalb des Modellcodes nachgebaut und rechnen mit den Gewichten der eingefrorenen Endmodelle.
+Verglichen werden die vorhergesagten Orte auf Szenen des Validierungssatzes. Nur CPU, liest nur.
+MoFlow, SPDiff und Agenten-Policy: Skripte vom 12./13.12., auf den Ortsvergleich gekürzt.
+Social-GRU und Ego-MoFlow: neu geschrieben am 25.12. abends.
+
+Vom Hauptordner aus, D = scripts/nachrechnung_modelle (Gewichte und Daten sind nicht enthalten, siehe README.md):
+  .venv/bin/python -B $D/nachrechnung_policy.py
+  FREQ32=1 .venv/bin/python -B $D/nachrechnung_moflow.py 0,140,257,300 42        (ebenso 43 und student)
+  .venv/bin/python -B $D/nachrechnung_spdiff.py 0                               (ebenso 1, 2, 3)
+  .venv/bin/python -B $D/nachrechnung_gru.py 164,2,58,289
+  .venv/bin/python -B $D/nachrechnung_ego.py 164,2,58,289                       (mit float64 dahinter rechnet auch der Modellcode doppelt genau)
+
+Agenten-Policy (Startwert 42)
+  policy: ein Schritt, 12 Szenen, größte Abweichung [m] 4.440892098500626e-16 | 12 Schritte, 4 Szenen mit Personen [2, 32, 70, 29] größte Abweichung [m] 1.687538997430238e-14
+MoFlow-Teacher D1, ganze Ziehung mit 20 Welten (ziehen_max_abs_m)
+  42 {"scenes": [0, 140, 257, 300], "N_k": [2, 15, 78, 85], "enc_input_max_abs": 3.0926492289307106e-07, "encoder_max_abs": 3.1086244689504383e-15, "netzaufruf_max_abs_norm": 1.5543122344752192e-15, "ziehen_max_abs_norm": 2.3808757743104536e-08, "ziehen_max_abs_m": 2.3953391423398384e-07}
+  43 {"scenes": [0, 140, 257, 300], "N_k": [2, 15, 78, 85], "enc_input_max_abs": 3.0926492289307106e-07, "encoder_max_abs": 3.3306690738754696e-15, "netzaufruf_max_abs_norm": 1.5543122344752192e-15, "ziehen_max_abs_norm": 5.750614379129715e-08, "ziehen_max_abs_m": 5.785548269027651e-07}
+MoFlow-Student (ziehen_max_abs_m)
+  student {"netzaufruf_max_abs_norm": 2.7755575615628914e-14, "ziehen_max_abs_m": 2.792418546471376e-13, "N_k": [2, 15, 78, 85], "scenes": [0, 140, 257, 300]}
+SPDiff, 12 Schritte zu je 50 Entrauschungsschritten
+  Szene 164, 1 Personen: 2.3e-06 m
+  Szene 58, 32 Personen: 2.1e-06 m
+  Szene 289, 91 Personen: 2.8e-06 m
+  Szene 2, 5 Personen: 7.0e-07 m
+Social-GRU, 12 Schritte, Modellcode in float32 wie in der Auswertung (in Klammern float64)
+  Szene 164, 1 Personen: 1.9e-07 m (6.1e-08)
+  Szene 2, 5 Personen: 4.2e-07 m (7.3e-08)
+  Szene 58, 32 Personen: 1.3e-06 m (3.5e-07)
+  Szene 289, 91 Personen: 1.5e-06 m (3.7e-07)
+Ego-MoFlow (Endmodell mit Vorausschau), 12 Schritte im Closed-Loop, Modellcode in float32 wie in der Auswertung (in Klammern float64)
+  Szene 164, 1 Personen: K = 1 3.4e-07 m (2.2e-15), K = 20 (Welt 1 und 20) 2.0e-06 m (1.8e-15)
+  Szene 2, 5 Personen: K = 1 2.9e-06 m (4.4e-15), K = 20 6.6e-06 m (3.6e-15)
+  Szene 58, 32 Personen: K = 1 6.5e-06 m (1.2e-14), K = 20 6.6e-06 m (1.0e-14)
+  Szene 289, 91 Personen: K = 1 1.0e-05 m (1.5e-14), K = 20 2.3e-05 m (2.4e-14)
+  Alle gewählten Vorschläge sind gleich, je Lauf 1 548 (129 Personen mal 12 Schritte). Nachgebaut sind Netz, Abstandssumme, Vorauswahl der 15
+  zentralsten Vorschläge, Vorausschau über 2 s und die Wahl. Bei K = 20 kommen nur die Zufallszahlen aus denselben Generatoren wie im Code.
+
+Größte Abweichung über alle: 2.3e-05 m, also 0,023 mm (Ego-MoFlow). Sie stammt aus der einfachen Genauigkeit des Modellcodes, in float64 sind es 2.4e-14 m.
+Nicht nachgerechnet sind die Verluste beim Training und die Agenten-Policy mit den Startwerten 43 bis 46 (gleicher Code, andere Gewichte).
