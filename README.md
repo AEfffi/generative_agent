@@ -147,9 +147,11 @@ bitgleiche Gewichte.
 
 ## Auswertung
 
-Alle Auswertungen erwarten die Gewichte an den Pfaden aus [GEWICHTE.sha256](GEWICHTE.sha256):
+Alle Auswertungen erwarten die Gewichte an den Pfaden aus [GEWICHTE.sha256](GEWICHTE.sha256). Dafür `gewichte_v1.0.zip` aus dem
+[Release v1.0](https://github.com/AEfffi/generative_agent/releases/tag/v1.0) in den Hauptordner legen, entpacken und prüfen:
 
 ```bash
+unzip gewichte_v1.0.zip
 shasum -a 256 -c GEWICHTE.sha256
 ```
 
@@ -228,8 +230,8 @@ Gebraucht werden die Daten und die Gewichte, dazu die Dateien, die das Training 
 | Agenten-Policy 6 m (Seeds 42–46) | Aufruf oben | `…/ego_all_distance_track_fill_bw6_seed42…46/checkpoints/last.pt` | siehe Datei |
 
 Vollständige Pfade und Prüfsummen stehen in [GEWICHTE.sha256](GEWICHTE.sha256), die Zuordnung in maschinenlesbarer Form in
-[Endstand_Liste_Testlauf_2026-12-23.json](docs/Endstand_Liste_Testlauf_2026-12-23.json). Die Gewichte selbst (571 MB) sind
-nicht enthalten.
+[Endstand_Liste_Testlauf_2026-12-23.json](docs/Endstand_Liste_Testlauf_2026-12-23.json). Die Gewichte selbst (571 MB) liegen
+im [Release v1.0](https://github.com/AEfffi/generative_agent/releases/tag/v1.0).
 
 ## Tests
 

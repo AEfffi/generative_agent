@@ -77,14 +77,16 @@ def training(runs: Path) -> dict[str, dict]:
             batch = int(re.search(r"--batch_size (\d+)", record["befehl"]).group(1))
             per_epoch = math.ceil(record["eintraege"]["train"] / batch)
             steps = {name: int(torch.load(path.with_name(f"checkpoint_{name}.pt"), map_location="cpu",
-                                          weights_only=True)["step"]) for name in ("best", "last")}
-            log = (path.parent.parent / "log" / "log.txt").read_text(encoding="utf-8", errors="replace")
+                                          weights_only=True)["step"]) for name in ("best", "last")
+                     if path.with_name(f"checkpoint_{name}.pt").exists()}  # „last“ und das Protokoll sind nicht veröffentlicht
+            log = path.parent.parent / "log" / "log.txt"
+            log = log.read_text(encoding="utf-8", errors="replace") if log.exists() else ""
             noted = re.findall(r"Current best ADE_MIN: ([\d.]+)", log)
             files = {name: sha256(ROOT / "moflow_baseline" / name) for name in TRAINING_CODE}
             data = {name: sha256(ROOT / "data/interim/moflow_bi2009/original/bi2009" / name) for name in record["daten_sha256"]}
             found[f"{view}_{phase}"] = {
                 "pfad": shown(path), "sha256": sha256(path), "epoche": (steps["best"] + 1) / per_epoch,
-                "epochen": steps["last"] / per_epoch, "minade_trainer_m": float(noted[-1]) if noted else None,
+                "epochen": steps["last"] / per_epoch if "last" in steps else None, "minade_trainer_m": float(noted[-1]) if noted else None,
                 "wie_trainiert": data == record["daten_sha256"] and all(record["code_sha256"].get(n) == v for n, v in files.items())}
     return found
 

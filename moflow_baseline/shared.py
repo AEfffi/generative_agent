@@ -70,8 +70,8 @@ def best(runs: Path, view: str, phase: str) -> Path:
     """Der Stand mit dem kleinsten minADE auf den Validierungsdaten; der Lauf muss fertig sein."""
     folder = run_dir(runs, view) / phase
     found = {name: sorted(folder.glob(f"*/models/checkpoint_{name}.pt")) for name in ("best", "last")}
-    if len(found["best"]) != 1 or len(found["last"]) != 1:
-        raise SystemExit(f"{folder}: kein fertiger Lauf mit genau einem checkpoint_best.pt und checkpoint_last.pt")
+    if len(found["best"]) != 1 or len(found["last"]) > 1:  # veröffentlicht ist nur checkpoint_best.pt
+        raise SystemExit(f"{folder}: kein fertiger Lauf mit genau einem checkpoint_best.pt")
     return found["best"][0]
 
 
