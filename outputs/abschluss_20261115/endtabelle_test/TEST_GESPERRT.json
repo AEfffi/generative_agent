@@ -1,0 +1,202 @@
+{
+  "angelegt": "2026-12-26T00:28:28",
+  "git": {
+    "commit": "b02f3c249ff8659ebf7743541c6ebfa83b3225f1",
+    "aenderungen": true
+  },
+  "erwartet": [
+    "agent_s42",
+    "agent_s43",
+    "agent_s44",
+    "agent_s45",
+    "agent_s46",
+    "egomf_student",
+    "egomf_student_top15",
+    "egomf_w6b_a",
+    "egomf_w6b_a_o2s_top15",
+    "egomf_w6b_a_o2z_top15",
+    "egomf_w6b_a_top15",
+    "egomf_w6b_b",
+    "egomf_w6b_b_top15",
+    "gru",
+    "spdiff",
+    "student",
+    "teacher_d1_s42",
+    "teacher_d1_s43",
+    "teacher_d2a"
+  ],
+  "gruppen": {
+    "schnell": {
+      "stamp_id": "74fbf42591f24d90",
+      "beginn": "2026-12-26T00:28:28",
+      "checkpoints": {
+        "student": {
+          "pfad": "outputs/moflow_objectives/student_d1_20261115/student_D1/student_D1_IMLE_gen_set_M_8_load_enc_GT_0.00_Chamfer_1.00_REG_M_bi2009_min_max_LR0.0001_WD0.01_BS2_EP50/models/checkpoint_last.pt",
+          "sha256": "f439f7e0325694c56fa4129243edf6ac3bda920a35bb518e1d68de3829ac8c75"
+        },
+        "teacher_d1_s42": {
+          "pfad": "outputs/moflow_objectives/bi2009_d1_20261113/teacher_D1/D1_FM_S10_log_m1.6465_s1.5_dire_drop_None_m0.5_k20.0_IS_NN_S_REG_M_bi2009_min_max_LR0.0001_WD0.01_CLS_1.0_BS2_EP50/models/checkpoint_last.pt",
+          "sha256": "6b116b4a00c48d57f43b1ae3de37e14702ce07e9bb47ca150e96ecf9288b7621"
+        },
+        "teacher_d1_s43": {
+          "pfad": "outputs/moflow_objectives/bi2009_v0d1_seed43_20261113/teacher_D1/D1_FM_S10_log_m1.6465_s1.5_dire_drop_None_m0.5_k20.0_IS_NN_S_REG_M_bi2009_min_max_LR0.0001_WD0.01_CLS_1.0_BS2_EP50/models/checkpoint_last.pt",
+          "sha256": "a9293eec8a7f0b9b2080247ed6d1c68f9930a26d0d0bbb4484cab10c5b464775"
+        },
+        "gru": {
+          "pfad": "downloads/simple_social_step/full_pairgate_seed42/checkpoint_best.pt",
+          "sha256": "ab850978086b485022d4bb477afc74c47f5ddee1a18db12bb76447e82fb2962f"
+        },
+        "agent_s42": {
+          "pfad": "outputs/agent_based_pedestrians/schritt_20261114/ego_all_distance_track_fill_bw6_seed42/checkpoints/last.pt",
+          "sha256": "6430bfd98272002fba2cd9763a446a0a577a9b0e1c70d6f46ac554d7be834aa8"
+        },
+        "agent_s43": {
+          "pfad": "outputs/agent_based_pedestrians/schritt_20261114/ego_all_distance_track_fill_bw6_seed43/checkpoints/last.pt",
+          "sha256": "01730efcd760d9e2d2c88da02cefddf67d92a70f5baab6f19d85410f124a103d"
+        },
+        "agent_s44": {
+          "pfad": "outputs/agent_based_pedestrians/schritt_20261114/ego_all_distance_track_fill_bw6_seed44/checkpoints/last.pt",
+          "sha256": "dca4b801a9d262b6d6c431d5d24396aa23da9c68063837c9630aa134097c190e"
+        },
+        "agent_s45": {
+          "pfad": "outputs/agent_based_pedestrians/schritt_20261114/ego_all_distance_track_fill_bw6_seed45/checkpoints/last.pt",
+          "sha256": "f320f1646de0319b71ed9580ed93e5d9b71ada7ca9cab7d45fb7fdeba62a1120"
+        },
+        "agent_s46": {
+          "pfad": "outputs/agent_based_pedestrians/schritt_20261114/ego_all_distance_track_fill_bw6_seed46/checkpoints/last.pt",
+          "sha256": "ac86815444ab34a766c676c8fc7a99071c65984de1774687b3bf967cc76858b0"
+        }
+      },
+      "daten_sha256": {
+        "train": "f5284dd5000977e47cc93e4f6d66c6b39b7fe6ea7a788dfe0e21d7e71c97ba48",
+        "test": "ed3ab407dcad38cf067fd699eed5da7062291bc62493cd8280c90fa6e3ab3a1d"
+      },
+      "spdiff": null
+    },
+    "spdiff": {
+      "stamp_id": "7ce177e29ba4145e",
+      "beginn": "2026-12-26T01:05:36",
+      "checkpoints": {
+        "spdiff": {
+          "pfad": "outputs/spdiff_baseline/full_seed42_server_20261027/checkpoint_best.pt",
+          "sha256": "13b4a3ddf599c90708075289165c702f70cf91209c8f92f7e1abb29d23d8ff1e"
+        }
+      },
+      "daten_sha256": {
+        "train": "f5284dd5000977e47cc93e4f6d66c6b39b7fe6ea7a788dfe0e21d7e71c97ba48",
+        "test": "ed3ab407dcad38cf067fd699eed5da7062291bc62493cd8280c90fa6e3ab3a1d"
+      },
+      "spdiff": {
+        "num_samples": 20,
+        "sampling_steps": 50,
+        "sampler": "ddim",
+        "seed": 0
+      }
+    },
+    "ego_voraus": {
+      "stamp_id": "67806011c5da1f22",
+      "beginn": "2026-12-26T08:49:32",
+      "checkpoints": {
+        "egomf_w6b_a_o2s_top15": {
+          "pfad": "outputs/ego_moflow/ego_moflow_w6b_20261205/w6b_a_seed42/checkpoints/last.pt",
+          "sha256": "aff9b9f3f9318333009356bdebcba57b365af4c36ef818c4499aca0e2695167d"
+        }
+      },
+      "daten_sha256": {
+        "train": "f5284dd5000977e47cc93e4f6d66c6b39b7fe6ea7a788dfe0e21d7e71c97ba48",
+        "test": "ed3ab407dcad38cf067fd699eed5da7062291bc62493cd8280c90fa6e3ab3a1d"
+      },
+      "spdiff": null
+    },
+    "ego_voraus_welten": {
+      "stamp_id": "410b729944333c79",
+      "beginn": "2026-12-26T08:51:47",
+      "checkpoints": {
+        "egomf_w6b_a_o2z_top15": {
+          "pfad": "outputs/ego_moflow/ego_moflow_w6b_20261205/w6b_a_seed42/checkpoints/last.pt",
+          "sha256": "aff9b9f3f9318333009356bdebcba57b365af4c36ef818c4499aca0e2695167d"
+        }
+      },
+      "daten_sha256": {
+        "train": "f5284dd5000977e47cc93e4f6d66c6b39b7fe6ea7a788dfe0e21d7e71c97ba48",
+        "test": "ed3ab407dcad38cf067fd699eed5da7062291bc62493cd8280c90fa6e3ab3a1d"
+      },
+      "spdiff": null
+    },
+    "vergleich": {
+      "stamp_id": "8f34d2d0e3fb86f6",
+      "beginn": "2026-12-26T09:29:29",
+      "checkpoints": {
+        "teacher_d2a": {
+          "pfad": "outputs/moflow_objectives/bi2009_d2_20261126/teacher_D2a/D2a_FM_S10_log_m1.6465_s1.5_dire_drop_None_m0.5_k20.0_IS_NN_S_REG_M_bi2009_min_max_LR0.0002_WD0.01_CLS_1.0_BS2_EP80/models/checkpoint_best_avg.pt",
+          "sha256": "8fd520a4c7b07778b33a2eb1b6f326bcf8ea654c346c0c53c1c46c6a711066d8"
+        }
+      },
+      "daten_sha256": {
+        "train": "f5284dd5000977e47cc93e4f6d66c6b39b7fe6ea7a788dfe0e21d7e71c97ba48",
+        "test": "ed3ab407dcad38cf067fd699eed5da7062291bc62493cd8280c90fa6e3ab3a1d"
+      },
+      "spdiff": null
+    },
+    "ego_medoid": {
+      "stamp_id": "6eb41486510da6a7",
+      "beginn": "2026-12-26T09:54:22",
+      "checkpoints": {
+        "egomf_w6b_a": {
+          "pfad": "outputs/ego_moflow/ego_moflow_w6b_20261205/w6b_a_seed42/checkpoints/last.pt",
+          "sha256": "aff9b9f3f9318333009356bdebcba57b365af4c36ef818c4499aca0e2695167d"
+        },
+        "egomf_w6b_b": {
+          "pfad": "outputs/ego_moflow/ego_moflow_w6b_20261205/w6b_b_seed42/checkpoints/last.pt",
+          "sha256": "2c216920722612271eddf4bddb8e569d096fc7dce101e508a23ce108c5c3bf55"
+        }
+      },
+      "daten_sha256": {
+        "train": "f5284dd5000977e47cc93e4f6d66c6b39b7fe6ea7a788dfe0e21d7e71c97ba48",
+        "test": "ed3ab407dcad38cf067fd699eed5da7062291bc62493cd8280c90fa6e3ab3a1d"
+      },
+      "spdiff": null
+    },
+    "ego_medoid_alt": {
+      "stamp_id": "315b1d90649f9dda",
+      "beginn": "2026-12-26T09:59:12",
+      "checkpoints": {
+        "egomf_student": {
+          "pfad": "outputs/ego_moflow/ego_moflow_20261205/student_seed42/checkpoints/last.pt",
+          "sha256": "2a802036ba00208268629e6317722ddcea33800c22726150d5cef415cf8bd5c4"
+        }
+      },
+      "daten_sha256": {
+        "train": "f5284dd5000977e47cc93e4f6d66c6b39b7fe6ea7a788dfe0e21d7e71c97ba48",
+        "test": "ed3ab407dcad38cf067fd699eed5da7062291bc62493cd8280c90fa6e3ab3a1d"
+      },
+      "spdiff": null
+    },
+    "ego_welten": {
+      "stamp_id": "7e3852e9b0871b24",
+      "beginn": "2026-12-26T10:01:29",
+      "checkpoints": {
+        "egomf_w6b_a_top15": {
+          "pfad": "outputs/ego_moflow/ego_moflow_w6b_20261205/w6b_a_seed42/checkpoints/last.pt",
+          "sha256": "aff9b9f3f9318333009356bdebcba57b365af4c36ef818c4499aca0e2695167d"
+        },
+        "egomf_student_top15": {
+          "pfad": "outputs/ego_moflow/ego_moflow_20261205/student_seed42/checkpoints/last.pt",
+          "sha256": "2a802036ba00208268629e6317722ddcea33800c22726150d5cef415cf8bd5c4"
+        },
+        "egomf_w6b_b_top15": {
+          "pfad": "outputs/ego_moflow/ego_moflow_w6b_20261205/w6b_b_seed42/checkpoints/last.pt",
+          "sha256": "2c216920722612271eddf4bddb8e569d096fc7dce101e508a23ce108c5c3bf55"
+        }
+      },
+      "daten_sha256": {
+        "train": "f5284dd5000977e47cc93e4f6d66c6b39b7fe6ea7a788dfe0e21d7e71c97ba48",
+        "test": "ed3ab407dcad38cf067fd699eed5da7062291bc62493cd8280c90fa6e3ab3a1d"
+      },
+      "spdiff": null
+    }
+  },
+  "abgeschlossen": true,
+  "abgeschlossen_am": "2026-12-26T12:05:35",
+  "szenen": 501
+}

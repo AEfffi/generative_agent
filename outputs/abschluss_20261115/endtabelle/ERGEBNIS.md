@@ -148,6 +148,86 @@ Kontrolle je Strom: Wer weicht aus? Seitliche Abweichung jeder Person zum Zeitpu
 | CAT-K B (eine Welt) | 22,0 (15,0–31,1) | 57,5 (46,0–65,9) | −13,8 (−19,7–−5,1) | 23,8 (17,1–33,7) | 52,8 (39,6–62,8) | −8,8 (−15,3–0,3) |
 | Vergleich: MoFlow Teacher D2a (Seed 42) | 47,2 (38,9–52,9) | 32,4 (28,2–38,8) | 7,0 (0,4–13,1) | 40,2 (32,3–48,4) | 42,9 (35,0–49,6) | −2,8 (−7,7–4,9) |
 
+## Modellvergleiche
+
+Unterschied A − B auf denselben Personen und denselben Bootstrap-Ziehungen, in Klammern der 95-%-Bereich. Alle Paare standen vor dem test-Lauf fest, nach Kenntnis der val-Zahlen (`docs/Modellvergleiche_Festlegung_2026-12-25.md`). Bezug ist je Maß das auf val beste Modell; auf test bleiben die Paare gleich. Kleiner ist bei allen Maßen außer der Streuung besser, ein positiver Wert spricht also für B.
+
+Die Bereiche sind nicht für Mehrfachvergleiche korrigiert. Mit dem Abschnitt zur Vorausschau sind es 60; auch ohne echten Unterschied schließt im Mittel etwa jeder zwanzigste die Null aus. Sie beschreiben die Schwankung innerhalb der Aufnahmen bei festen Trainingsständen. Rechts stehen deshalb die Werte je Aufnahme, in der Reihenfolge `bot-300-065-065` / `bot-360-120-120`.
+
+### Hauptvergleiche
+
+| Vergleich A − B | Maß | Unterschied | je Aufnahme | Null im Bereich |
+|---|---|---|---|---|
+| **Energy Score gegen SPDiff** |  |  |  |  |
+| Social-GRU − SPDiff | Energy Score [cm] | +5,6 (+5,0 bis +6,1) | +6,9 / +5,3 | nein |
+| Agenten-Policy 6 m (Seeds 42–46) − SPDiff | Energy Score [cm] | +6,8 (+6,0 bis +7,9) | +8,8 / +6,3 | nein |
+| MoFlow Teacher D1 (Seeds 42, 43) − SPDiff | Energy Score [cm] | +7,2 (+6,4 bis +7,8) | +5,4 / +7,6 | nein |
+| MoFlow Student (aus D1) − SPDiff | Energy Score [cm] | +10,6 (+9,7 bis +11,4) | +8,4 / +11,2 | nein |
+| Ego-MoFlow (20 Welten) − SPDiff | Energy Score [cm] | +3,5 (+2,1 bis +4,7) | +1,0 / +4,2 | nein |
+| Ego-MoFlow (eine Welt) − SPDiff | Energy Score [cm] | +15,6 (+13,9 bis +17,1) | +13,3 / +16,2 | nein |
+| **ADE gegen Social-GRU, nur Modelle mit einer Vorhersage** |  |  |  |  |
+| Agenten-Policy 6 m (Seeds 42–46) − Social-GRU | ADE [cm] | +1,2 (+0,5 bis +2,3) | +2,0 / +1,1 | nein |
+| Ego-MoFlow (eine Welt) − Social-GRU | ADE [cm] | +10,0 (+8,1 bis +11,8) | +6,4 / +10,9 | nein |
+| **Kontakt gegen Agenten-Policy, nur Modelle ohne Kontaktregel** |  |  |  |  |
+| Social-GRU − Agenten-Policy 6 m (Seeds 42–46) | Kontakt [Prozentpunkte] | +16,5 (+12,6 bis +21,0) | +18,4 / +16,0 | nein |
+| SPDiff − Agenten-Policy 6 m (Seeds 42–46) | Kontakt [Prozentpunkte] | +34,6 (+28,4 bis +39,7) | +23,4 / +37,3 | nein |
+| MoFlow Teacher D1 (Seeds 42, 43) − Agenten-Policy 6 m (Seeds 42–46) | Kontakt [Prozentpunkte] | +21,2 (+17,3 bis +24,1) | +13,3 / +23,1 | nein |
+| MoFlow Student (aus D1) − Agenten-Policy 6 m (Seeds 42–46) | Kontakt [Prozentpunkte] | +16,7 (+12,8 bis +19,7) | +12,6 / +17,7 | nein |
+| **Hinter der Wand gegen Agenten-Policy** |  |  |  |  |
+| Social-GRU − Agenten-Policy 6 m (Seeds 42–46) | hinter der Wand [Prozentpunkte] | +0,41 (+0,12 bis +0,78) | +1,63 / +0,11 | nein |
+| SPDiff − Agenten-Policy 6 m (Seeds 42–46) | hinter der Wand [Prozentpunkte] | +1,69 (+1,40 bis +2,01) | +3,84 / +1,17 | nein |
+| MoFlow Teacher D1 (Seeds 42, 43) − Agenten-Policy 6 m (Seeds 42–46) | hinter der Wand [Prozentpunkte] | +0,77 (+0,48 bis +1,18) | +1,59 / +0,57 | nein |
+| MoFlow Student (aus D1) − Agenten-Policy 6 m (Seeds 42–46) | hinter der Wand [Prozentpunkte] | +0,37 (+0,16 bis +0,69) | +1,15 / +0,19 | nein |
+| Ego-MoFlow (20 Welten) − Agenten-Policy 6 m (Seeds 42–46) | hinter der Wand [Prozentpunkte] | +3,33 (+2,63 bis +4,06) | +5,16 / +2,89 | nein |
+| Ego-MoFlow (eine Welt) − Agenten-Policy 6 m (Seeds 42–46) | hinter der Wand [Prozentpunkte] | +0,83 (+0,51 bis +1,29) | +2,09 / +0,53 | nein |
+| **Feinabstimmung mit CAT-K gegen vorher, beide ohne Vorausschau** |  |  |  |  |
+| CAT-K A ohne Vorausschau (20 Welten) − vor CAT-K (20 Welten) | Energy Score [cm] | −2,9 (−4,2 bis −1,8) | −4,7 / −2,5 | nein |
+| CAT-K A ohne Vorausschau (20 Welten) − vor CAT-K (20 Welten) | ADE [cm] | −0,5 (−1,7 bis +0,6) | −2,9 / +0,1 | **ja** |
+| CAT-K A ohne Vorausschau (20 Welten) − vor CAT-K (20 Welten) | Kontakt [Prozentpunkte] | +2,7 (+2,0 bis +3,4) | +0,8 / +3,2 | nein |
+| CAT-K A ohne Vorausschau (20 Welten) − vor CAT-K (20 Welten) | hinter der Wand [Prozentpunkte] | +0,40 (+0,21 bis +0,62) | +0,66 / +0,33 | nein |
+| CAT-K A ohne Vorausschau (eine Welt) − vor CAT-K (eine Welt) | ADE [cm] | −2,5 (−4,1 bis −1,0) | −4,9 / −1,9 | nein |
+| CAT-K A ohne Vorausschau (eine Welt) − vor CAT-K (eine Welt) | Kontakt [Prozentpunkte] | +0,1 (−1,2 bis +1,5) | +0,6 / 0,0 | **ja** |
+| CAT-K A ohne Vorausschau (eine Welt) − vor CAT-K (eine Welt) | hinter der Wand [Prozentpunkte] | +0,12 (−0,02 bis +0,31) | +0,21 / +0,10 | **ja** |
+
+### Ergänzende Vergleiche
+
+| Vergleich A − B | Maß | Unterschied | je Aufnahme | Null im Bereich |
+|---|---|---|---|---|
+| **Energy Score gegen Social-GRU** |  |  |  |  |
+| MoFlow Teacher D1 (Seeds 42, 43) − Social-GRU | Energy Score [cm] | +1,6 (+0,6 bis +2,4) | −1,5 / +2,3 | nein |
+| Ego-MoFlow (20 Welten) − Social-GRU | Energy Score [cm] | −2,1 (−3,6 bis −0,6) | −5,9 / −1,1 | nein |
+| **SPDiff gegen MoFlow-Teacher** |  |  |  |  |
+| SPDiff − MoFlow Teacher D1 (Seeds 42, 43) | Kontakt [Prozentpunkte] | +13,4 (+10,0 bis +16,5) | +10,1 / +14,2 | nein |
+| SPDiff − MoFlow Teacher D1 (Seeds 42, 43) | hinter der Wand [Prozentpunkte] | +0,92 (+0,53 bis +1,29) | +2,25 / +0,60 | nein |
+| **MoFlow-Student gegen Teacher** |  |  |  |  |
+| MoFlow Student (aus D1) − MoFlow Teacher D1 (Seeds 42, 43) | Energy Score [cm] | +3,5 (+2,6 bis +4,1) | +3,0 / +3,6 | nein |
+| MoFlow Student (aus D1) − MoFlow Teacher D1 (Seeds 42, 43) | ADE [cm] | −2,8 (−3,7 bis −2,2) | −2,6 / −2,9 | nein |
+| MoFlow Student (aus D1) − MoFlow Teacher D1 (Seeds 42, 43) | Streuung [cm] | −12,6 (−13,3 bis −11,9) | −11,1 / −12,9 | nein |
+| MoFlow Student (aus D1) − MoFlow Teacher D1 (Seeds 42, 43) | Kontakt [Prozentpunkte] | −4,5 (−6,2 bis −2,9) | −0,7 / −5,5 | nein |
+| MoFlow Student (aus D1) − MoFlow Teacher D1 (Seeds 42, 43) | hinter der Wand [Prozentpunkte] | −0,39 (−0,58 bis −0,24) | −0,44 / −0,38 | nein |
+| **MoFlow-Teacher D1 gegen D2a** |  |  |  |  |
+| MoFlow Teacher D1 (Seeds 42, 43) − Vergleich: MoFlow Teacher D2a (Seed 42) | Energy Score [cm] | +1,0 (−0,3 bis +2,2) | +0,8 / +1,0 | **ja** |
+| MoFlow Teacher D1 (Seeds 42, 43) − Vergleich: MoFlow Teacher D2a (Seed 42) | ADE [cm] | +1,8 (+0,5 bis +3,1) | +1,7 / +1,8 | nein |
+| MoFlow Teacher D1 (Seeds 42, 43) − Vergleich: MoFlow Teacher D2a (Seed 42) | Kontakt [Prozentpunkte] | −3,6 (−5,6 bis −1,9) | −4,4 / −3,4 | nein |
+| MoFlow Teacher D1 (Seeds 42, 43) − Vergleich: MoFlow Teacher D2a (Seed 42) | hinter der Wand [Prozentpunkte] | +0,25 (−0,09 bis +0,66) | +1,07 / +0,06 | **ja** |
+| **Ego-MoFlow, 20 Welten gegen eine Welt** |  |  |  |  |
+| Ego-MoFlow (20 Welten) − Ego-MoFlow (eine Welt) | hinter der Wand [Prozentpunkte] | +2,50 (+1,91 bis +3,08) | +3,07 / +2,37 | nein |
+| **Kontakt von Ego-MoFlow gegen Agenten-Policy** |  |  |  |  |
+| Ego-MoFlow (20 Welten) − Agenten-Policy 6 m (Seeds 42–46) | Kontakt [Prozentpunkte] | −3,5 (−6,3 bis −1,0) † | −11,7 / −1,5 | nein |
+| Ego-MoFlow (eine Welt) − Agenten-Policy 6 m (Seeds 42–46) | Kontakt [Prozentpunkte] | −6,1 (−8,3 bis −4,2) † | −11,6 / −4,8 | nein |
+| **Kontakt gegen die echten Bahnen** |  |  |  |  |
+| Agenten-Policy 6 m (Seeds 42–46) − echte Bahnen | Kontakt [Prozentpunkte] | +13,7 (+10,1 bis +17,7) | +23,8 / +11,2 | nein |
+| Ego-MoFlow (eine Welt) − echte Bahnen | Kontakt [Prozentpunkte] | +7,5 (+5,2 bis +10,0) † | +12,3 / +6,4 | nein |
+| **Konstante Geschwindigkeit gegen das jeweilige Bezugsmodell** |  |  |  |  |
+| konstante Geschwindigkeit − SPDiff | Energy Score [cm] | +36,6 (+35,0 bis +37,9) | +32,7 / +37,5 | nein |
+| konstante Geschwindigkeit − Social-GRU | ADE [cm] | +31,0 (+29,0 bis +32,6) | +25,8 / +32,2 | nein |
+| konstante Geschwindigkeit − Agenten-Policy 6 m (Seeds 42–46) | Kontakt [Prozentpunkte] | +47,3 (+39,0 bis +54,0) | +22,6 / +53,3 | nein |
+| konstante Geschwindigkeit − Agenten-Policy 6 m (Seeds 42–46) | hinter der Wand [Prozentpunkte] | +21,62 (+19,88 bis +23,62) | +25,86 / +20,61 | nein |
+
+† Ziel der Regel, kein unabhängiges Prüfmaß: Die Vorausschau wählt Vorschläge, die diese Kontaktgrenze einhalten. Das gilt auch für die Gegenbegegnungen, weil dort dieselbe Grenze zählt.
+
+Mit gegen ohne Vorausschau zählt ebenfalls zu den Hauptvergleichen und steht wegen der eigenen Lesart im nächsten Abschnitt.
+
 ## Gepaarte Unterschiede: mit gegen ohne Vorausschau
 
 Derselbe Generator, dieselbe Zahl der Welten, dieselben Personen und Bootstrap-Ziehungen; Unterschied = mit Vorausschau minus ohne. Vergleich und Lesart standen am 11.12. vor dem ersten Lauf fest (`docs/Orakel_Vorabfestlegung_2026-12-11.md`). Die Festlegung vom 21.12. (`docs/Ego_MoFlow_Festlegung_2026-12-21.md`) übernimmt sie, nennt bei der Wand aber einen Unterschied statt eines Anteils; deshalb stehen beide Lesarten da.
@@ -385,6 +465,10 @@ Feste Zukunft k je Szene nach der Regel aus H6 (Zufall aus [20261116, Szeneninde
 | vor CAT-K (20 Welten) | 0,494 (0,472–0,522) | 0,494 (0,473–0,521) | 0,949 (0,895–1,027) | 0,949 (0,896–1,023) |
 | CAT-K B (20 Welten) | 0,550 (0,531–0,570) | 0,546 (0,525–0,568) | 1,029 (0,993–1,065) | 1,021 (0,979–1,061) |
 | Vergleich: MoFlow Teacher D2a (Seed 42) | 0,377 (0,353–0,407) | 0,378 (0,354–0,407) | 0,721 (0,679–0,775) | 0,722 (0,681–0,776) |
+
+### Direkter Tempovergleich
+
+Personeneinträge, die sich in Wirklichkeit gar nicht bewegen und deshalb herausfallen: 0. Quotienten über 10, die gekappt werden: 0. Bei 0 und 0 stehen beide Tempowerte auf denselben Personen, und die Kappung bleibt ohne Wirkung.
 
 ### Strenge Kohorte gegen frühere Auswertungen
 

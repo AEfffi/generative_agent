@@ -1,0 +1,63 @@
+{
+  "angelegt": "2026-12-27T06:24:41",
+  "git": {
+    "commit": "b09b7d34595495af94ec065265d5a7d619979933",
+    "aenderungen": true
+  },
+  "erwartet": [
+    "original_student",
+    "original_teacher",
+    "solo_student_offen",
+    "solo_teacher_offen",
+    "solo_welt",
+    "solo_welten"
+  ],
+  "gruppen": {
+    "baselines": {
+      "stamp_id": "b2278c47efd48081",
+      "beginn": "2026-12-27T06:24:41",
+      "checkpoints": {
+        "scene_teacher": {
+          "pfad": "outputs/moflow_baseline/bi2009_20261226/scene_seed42/teacher/seed42_FM_S10_log_m-0.5_s1.5_dire_drop_emb_m0.5_k20.0_IS_TN_NN_A_REG_S_bi2009_min_max_LR0.0001_WD0.01_CLS_1.0_BS1_EP150/models/checkpoint_best.pt",
+          "sha256": "8359178f4983979df3f51018d7eafc5f7b08d732a9f51a6e6a75ebffb3398160",
+          "epoche": 41.0,
+          "epochen": 150.0,
+          "minade_trainer_m": 0.17506816701163153,
+          "wie_trainiert": true
+        },
+        "scene_student": {
+          "pfad": "outputs/moflow_baseline/bi2009_20261226/scene_seed42/student/seed42_IMLE_gen_set_M_20_load_enc_GT_0.00_Chamfer_1.00_REG_S_bi2009_min_max_LR0.0001_WD0.01_BS1_EP50/models/checkpoint_best.pt",
+          "sha256": "f4dd23955af8f2a6d76fb28c6ffba4ae5990081510a9dd312101921a5dfb33e2",
+          "epoche": 50.0,
+          "epochen": 50.0,
+          "minade_trainer_m": 0.17596846115290882,
+          "wie_trainiert": true
+        },
+        "solo_teacher": {
+          "pfad": "outputs/moflow_baseline/bi2009_20261226/solo_seed42/teacher/seed42_FM_S10_log_m-0.5_s1.5_dire_drop_emb_m0.5_k20.0_IS_TN_NN_A_REG_S_bi2009_rot_6_min_max_LR0.0001_WD0.01_CLS_1.0_BS32_EP150/models/checkpoint_best.pt",
+          "sha256": "a1a9840fd35163cb4fb84f94273d7892f244275531c12cb08bae8ecf04656150",
+          "epoche": 108.0,
+          "epochen": 150.0,
+          "minade_trainer_m": 0.18714650064067673,
+          "wie_trainiert": true
+        },
+        "solo_student": {
+          "pfad": "outputs/moflow_baseline/bi2009_20261226/solo_seed42/student/seed42_IMLE_gen_set_M_20_load_enc_GT_0.00_Chamfer_1.00_REG_S_bi2009_rot_6_min_max_LR0.0001_WD0.01_BS24_EP50/models/checkpoint_best.pt",
+          "sha256": "7d5b1261f49cfd8b38dcc1f2bd2a8737bff4a38687f6c75c27aa3dd25bbf9c1b",
+          "epoche": 45.0,
+          "epochen": 50.0,
+          "minade_trainer_m": 0.18764222404424685,
+          "wie_trainiert": true
+        }
+      },
+      "daten_sha256": {
+        "train": "f5284dd5000977e47cc93e4f6d66c6b39b7fe6ea7a788dfe0e21d7e71c97ba48",
+        "test": "ed3ab407dcad38cf067fd699eed5da7062291bc62493cd8280c90fa6e3ab3a1d"
+      },
+      "spdiff": null
+    }
+  },
+  "abgeschlossen": true,
+  "abgeschlossen_am": "2026-12-27T06:56:45",
+  "szenen": 501
+}

@@ -1,0 +1,157 @@
+% Baselines auf dem Validierungssatz, erzeugt mit baseline_tabellen.py aus den Ergebnisdateien.
+
+% ---------- Ersetzt tab:endtabelle_val
+\begin{table}[htb]
+  \centering
+  \caption[Genauigkeit und Streuung (Validierungssatz)]{Vorhersagegenauigkeit und Streuung auf dem Validierungssatz ($10\,072$ Personenfenster). Alle Werte außer der relativen Streuung $Q_S$ stehen in Metern, in Klammern steht der $95$-\%-Bereich. Bei $K=1$ ist der Energy Score gleich dem ADE.}
+  \label{tab:endtabelle_val}
+  \small
+  \setlength{\tabcolsep}{3.7pt}
+  \begin{tabular}{@{}lrrrrrrr@{\hspace{3pt}}l@{}}
+    \toprule
+    & $\overline{\mathrm{ADE}}$ & $\overline{\mathrm{FDE}}$ & minADE & minFDE & $S$ & $Q_S$ & \multicolumn{2}{c@{}}{Energy Score} \\
+    \midrule
+    \multicolumn{9}{@{}l}{Eine Welt ($K=1$)} \\
+    \enspace konstante Geschwindigkeit & $0{,}608$ & $1{,}235$ & -- & -- & -- & -- & $0{,}608$ & {\footnotesize$[0{,}587;\,0{,}628]$} \\
+    \enspace Solo-MoFlow & $0{,}590$ & $1{,}301$ & -- & -- & -- & -- & $0{,}590$ & {\footnotesize$[0{,}530;\,0{,}664]$} \\
+    \enspace Social-GRU & $0{,}298$ & $0{,}557$ & -- & -- & -- & -- & $0{,}298$ & {\footnotesize$[0{,}281;\,0{,}318]$} \\
+    \enspace Agenten-Policy & $0{,}310$ & $0{,}619$ & -- & -- & -- & -- & $0{,}310$ & {\footnotesize$[0{,}290;\,0{,}336]$} \\
+    \enspace Ego-MoFlow & $0{,}398$ & $0{,}767$ & -- & -- & -- & -- & $0{,}398$ & {\footnotesize$[0{,}378;\,0{,}420]$} \\
+    \addlinespace
+    \multicolumn{9}{@{}l}{$20$ Welten ($K=20$)} \\
+    \enspace MoFlow-Original, Teacher & $0{,}582$ & $1{,}068$ & $0{,}175$ & $0{,}222$ & $0{,}591$ & $1{,}02$ & $0{,}286$ & {\footnotesize$[0{,}266;\,0{,}308]$} \\
+    \enspace MoFlow-Original, Student & $0{,}574$ & $1{,}053$ & $0{,}177$ & $0{,}230$ & $0{,}569$ & $0{,}99$ & $0{,}290$ & {\footnotesize$[0{,}270;\,0{,}312]$} \\
+    \enspace Solo-MoFlow & $0{,}601$ & $1{,}300$ & $0{,}402$ & $0{,}870$ & $0{,}239$ & $0{,}40$ & $0{,}481$ & {\footnotesize$[0{,}426;\,0{,}550]$} \\
+    \enspace SPDiff & $0{,}368$ & $0{,}692$ & $0{,}188$ & $0{,}288$ & $0{,}252$ & $0{,}68$ & $0{,}242$ & {\footnotesize$[0{,}227;\,0{,}258]$} \\
+    \enspace MoFlow-Teacher & $0{,}396$ & $0{,}762$ & $0{,}258$ & $0{,}458$ & $0{,}164$ & $0{,}41$ & $0{,}314$ & {\footnotesize$[0{,}299;\,0{,}330]$} \\
+    \enspace MoFlow-Teacher D2a & $0{,}377$ & $0{,}721$ & $0{,}255$ & $0{,}453$ & $0{,}147$ & $0{,}39$ & $0{,}304$ & {\footnotesize$[0{,}283;\,0{,}329]$} \\
+    \enspace MoFlow-Student & $0{,}367$ & $0{,}714$ & $0{,}326$ & $0{,}614$ & $0{,}038$ & $0{,}10$ & $0{,}348$ & {\footnotesize$[0{,}333;\,0{,}367]$} \\
+    \enspace Ego-MoFlow & $0{,}459$ & $0{,}871$ & $0{,}208$ & $0{,}300$ & $0{,}363$ & $0{,}79$ & $0{,}277$ & {\footnotesize$[0{,}260;\,0{,}297]$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ---------- Ersetzt tab:verhalten_val
+\begin{table}[htb]
+  \centering
+  \caption[Verhalten (Validierungssatz)]{Verhalten auf dem Validierungssatz ($10\,072$ Personenfenster, beim Gehtempo $9\,160$), in Klammern steht der $95$-\%-Bereich. $^{\dagger}$\,Die Schrittwahl vermeidet Kontakte gezielt (\Cref{eq:ego_vorausschau_wahl}), der Kontaktanteil ist hier kein unabhängiges Prüfmaß.}
+  \label{tab:verhalten_val}
+  \small
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabular}{@{}lr@{\hspace{5pt}}lr@{\hspace{5pt}}lrr@{\hspace{3pt}}l@{}}
+    \toprule
+    & \multicolumn{2}{c}{Kontaktanteil} & \multicolumn{2}{c}{Wandanteil} & \multicolumn{3}{c@{}}{relatives Gehtempo} \\
+    & \multicolumn{2}{c}{in \%} & \multicolumn{2}{c}{in \%} & $\tilde\rho$ & \multicolumn{2}{c@{}}{$\tilde\rho^{\,\mathrm{dir}}$} \\
+    \midrule
+    beobachtete Bahnen & $3{,}8$ & {\footnotesize$[2{,}3;\,5{,}2]$} & $0$ & & $1{,}01$ & $1$ & \\
+    \addlinespace
+    \multicolumn{8}{@{}l}{Eine Welt ($K=1$)} \\
+    \enspace konstante Geschwindigkeit & $64{,}8$ & {\footnotesize$[57{,}0;\,70{,}5]$} & $21{,}66$ & {\footnotesize$[19{,}92;\,23{,}66]$} & $1{,}01$ & $0{,}99$ & {\footnotesize$[0{,}96;\,1{,}02]$} \\
+    \enspace Solo-MoFlow & $51{,}3$ & {\footnotesize$[46{,}2;\,57{,}2]$} & $6{,}77$ & {\footnotesize$[5{,}14;\,8{,}50]$} & $0{,}77$ & $0{,}76$ & {\footnotesize$[0{,}72;\,0{,}78]$} \\
+    \enspace Social-GRU & $34{,}0$ & {\footnotesize$[28{,}2;\,40{,}9]$} & $0{,}45$ & {\footnotesize$[0{,}16;\,0{,}83]$} & $0{,}98$ & $0{,}97$ & {\footnotesize$[0{,}96;\,0{,}98]$} \\
+    \enspace Agenten-Policy & $17{,}5$ & {\footnotesize$[14{,}7;\,20{,}7]$} & $0{,}04$ & {\footnotesize$[0{,}01;\,0{,}08]$} & $0{,}98$ & $0{,}97$ & {\footnotesize$[0{,}96;\,0{,}98]$} \\
+    \enspace Ego-MoFlow & $11{,}4$\rlap{$^{\dagger}$} & {\footnotesize$[9{,}4;\,13{,}8]$} & $0{,}87$ & {\footnotesize$[0{,}56;\,1{,}32]$} & $1{,}00$ & $0{,}99$ & {\footnotesize$[0{,}98;\,1{,}01]$} \\
+    \addlinespace
+    \multicolumn{8}{@{}l}{$20$ Welten ($K=20$)} \\
+    \enspace MoFlow-Original, Teacher & $53{,}6$ & {\footnotesize$[47{,}0;\,59{,}2]$} & $1{,}97$ & {\footnotesize$[1{,}38;\,2{,}64]$} & $1{,}00$ & $0{,}99$ & {\footnotesize$[0{,}96;\,1{,}01]$} \\
+    \enspace MoFlow-Original, Student & $53{,}0$ & {\footnotesize$[46{,}5;\,58{,}7]$} & $1{,}72$ & {\footnotesize$[1{,}19;\,2{,}33]$} & $1{,}00$ & $0{,}99$ & {\footnotesize$[0{,}95;\,1{,}01]$} \\
+    \enspace Solo-MoFlow & $59{,}3$ & {\footnotesize$[54{,}2;\,63{,}5]$} & $7{,}36$ & {\footnotesize$[5{,}83;\,9{,}07]$} & $0{,}79$ & $0{,}78$ & {\footnotesize$[0{,}74;\,0{,}80]$} \\
+    \enspace SPDiff & $52{,}1$ & {\footnotesize$[45{,}8;\,57{,}9]$} & $1{,}73$ & {\footnotesize$[1{,}46;\,2{,}04]$} & $1{,}03$ & $1{,}01$ & {\footnotesize$[1{,}00;\,1{,}02]$} \\
+    \enspace MoFlow-Teacher & $38{,}7$ & {\footnotesize$[34{,}6;\,42{,}5]$} & $0{,}81$ & {\footnotesize$[0{,}53;\,1{,}22]$} & $1{,}00$ & $0{,}99$ & {\footnotesize$[0{,}96;\,1{,}02]$} \\
+    \enspace MoFlow-Teacher D2a & $42{,}3$ & {\footnotesize$[37{,}9;\,46{,}3]$} & $0{,}56$ & {\footnotesize$[0{,}29;\,0{,}87]$} & $1{,}00$ & $0{,}99$ & {\footnotesize$[0{,}96;\,1{,}01]$} \\
+    \enspace MoFlow-Student & $34{,}2$ & {\footnotesize$[30{,}1;\,38{,}2]$} & $0{,}42$ & {\footnotesize$[0{,}20;\,0{,}74]$} & $0{,}99$ & $0{,}98$ & {\footnotesize$[0{,}96;\,1{,}01]$} \\
+    \enspace Ego-MoFlow & $14{,}0$\rlap{$^{\dagger}$} & {\footnotesize$[12{,}2;\,16{,}1]$} & $3{,}38$ & {\footnotesize$[2{,}67;\,4{,}09]$} & $1{,}00$ & $0{,}98$ & {\footnotesize$[0{,}96;\,1{,}01]$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ---------- Ersetzt tab:ego_bausteine_val
+\begin{table}[htb]
+  \centering
+  \caption[Von Solo-MoFlow zu Ego-MoFlow (Validierungssatz)]{Von Solo-MoFlow zu Ego-MoFlow in drei Stufen auf dem Validierungssatz, in Klammern steht der $95$-\%-Bereich. Zuerst sieht der Encoder auch die Nachbarn, dann kommt die Feinabstimmung nach CAT-K hinzu und zuletzt die Schrittwahl mit Vorausschau. $^{\dagger}$\,Wie in \Cref{tab:verhalten_val}.}
+  \label{tab:ego_bausteine_val}
+  \small
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{@{}lr@{\hspace{3pt}}lr@{\hspace{3pt}}lr@{\hspace{5pt}}lr@{\hspace{3pt}}l@{}}
+    \toprule
+    & \multicolumn{2}{c}{$\overline{\mathrm{ADE}}$} & \multicolumn{2}{c}{Energy Score} & \multicolumn{2}{c}{Kontaktanteil} & \multicolumn{2}{c@{}}{Wandanteil} \\
+    & \multicolumn{2}{c}{in m} & \multicolumn{2}{c}{in m} & \multicolumn{2}{c}{in \%} & \multicolumn{2}{c@{}}{in \%} \\
+    \midrule
+    \multicolumn{9}{@{}l}{Eine Welt ($K=1$)} \\
+    \quad Solo-MoFlow & $0{,}590$ & {\footnotesize$[0{,}530;\,0{,}664]$} & $0{,}590$ & {\footnotesize$[0{,}530;\,0{,}664]$} & $51{,}3$ & {\footnotesize$[46{,}2;\,57{,}2]$} & $6{,}77$ & {\footnotesize$[5{,}14;\,8{,}50]$} \\
+    \quad 1.~Nachbarn & $0{,}430$ & {\footnotesize$[0{,}406;\,0{,}460]$} & $0{,}430$ & {\footnotesize$[0{,}406;\,0{,}460]$} & $47{,}9$ & {\footnotesize$[42{,}1;\,54{,}4]$} & $0{,}32$ & {\footnotesize$[0{,}14;\,0{,}57]$} \\
+    \quad 2.~Feinabstimmung & $0{,}406$ & {\footnotesize$[0{,}384;\,0{,}427]$} & $0{,}406$ & {\footnotesize$[0{,}384;\,0{,}427]$} & $48{,}1$ & {\footnotesize$[42{,}7;\,54{,}4]$} & $0{,}44$ & {\footnotesize$[0{,}20;\,0{,}80]$} \\
+    \quad 3.~Ego-MoFlow & $0{,}398$ & {\footnotesize$[0{,}378;\,0{,}420]$} & $0{,}398$ & {\footnotesize$[0{,}378;\,0{,}420]$} & $11{,}4$\rlap{$^{\dagger}$} & {\footnotesize$[9{,}4;\,13{,}8]$} & $0{,}87$ & {\footnotesize$[0{,}56;\,1{,}32]$} \\
+    \addlinespace
+    \multicolumn{9}{@{}l}{$20$ Welten ($K=20$)} \\
+    \quad Solo-MoFlow & $0{,}601$ & {\footnotesize$[0{,}544;\,0{,}671]$} & $0{,}481$ & {\footnotesize$[0{,}426;\,0{,}550]$} & $59{,}3$ & {\footnotesize$[54{,}2;\,63{,}5]$} & $7{,}36$ & {\footnotesize$[5{,}83;\,9{,}07]$} \\
+    \quad 1.~Nachbarn & $0{,}494$ & {\footnotesize$[0{,}472;\,0{,}522]$} & $0{,}307$ & {\footnotesize$[0{,}286;\,0{,}333]$} & $63{,}5$ & {\footnotesize$[57{,}9;\,67{,}6]$} & $1{,}42$ & {\footnotesize$[1{,}19;\,1{,}71]$} \\
+    \quad 2.~Feinabstimmung & $0{,}489$ & {\footnotesize$[0{,}471;\,0{,}510]$} & $0{,}278$ & {\footnotesize$[0{,}262;\,0{,}295]$} & $66{,}2$ & {\footnotesize$[60{,}7;\,70{,}2]$} & $1{,}82$ & {\footnotesize$[1{,}45;\,2{,}27]$} \\
+    \quad 3.~Ego-MoFlow & $0{,}459$ & {\footnotesize$[0{,}438;\,0{,}484]$} & $0{,}277$ & {\footnotesize$[0{,}260;\,0{,}297]$} & $14{,}0$\rlap{$^{\dagger}$} & {\footnotesize$[12{,}2;\,16{,}1]$} & $3{,}38$ & {\footnotesize$[2{,}67;\,4{,}09]$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ---------- Anhang, festgelegte Vergleiche
+\begin{table}[htb]
+  \centering
+  \caption[Vergleiche mit den Baselines]{Vergleiche mit den beiden Baselines, Aufbau und $^{\dagger}$ wie in \Cref{tab:hauptvergleiche}.}
+  \label{tab:baseline_vergleiche}
+  \footnotesize
+  \setlength{\tabcolsep}{1.6pt}
+  \begin{tabular}{@{}lr@{\hspace{2.5pt}}lrr@{}}
+    \toprule
+    & \multicolumn{4}{c@{}}{Validierungssatz} \\
+    \cmidrule(l){2-5}
+    & \multicolumn{2}{c}{Differenz} & $0{,}65$ & $1{,}20$ \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{MoFlow-Teacher $-$ MoFlow-Original, Teacher}} \\
+    \enspace Energy Score & $2{,}7$ & {\footnotesize$[1{,}6;\,3{,}7]$} & $3{,}0$ & $2{,}6$ \\
+    \enspace $\overline{\mathrm{ADE}}$ & $-18{,}6$ & {\footnotesize$[-20{,}6;\,-17{,}0]$} & $-21{,}1$ & $-18{,}0$ \\
+    \enspace minADE & $8{,}3$ & {\footnotesize$[7{,}7;\,9{,}0]$} & $9{,}5$ & $8{,}0$ \\
+    \enspace Kontaktanteil & $-14{,}8$ & {\footnotesize$[-18{,}3;\,-11{,}0]$} & $-13{,}3$ & $-15{,}2$ \\
+    \enspace Wandanteil & $-1{,}16$ & {\footnotesize$[-1{,}77;\,-0{,}51]$} & $-1{,}40$ & $-1{,}11$ \\
+    \addlinespace
+    \multicolumn{5}{@{}l}{\emph{MoFlow-Student $-$ MoFlow-Original, Student}} \\
+    \enspace Energy Score & $5{,}8$ & {\footnotesize$[4{,}1;\,7{,}2]$} & $5{,}2$ & $6{,}0$ \\
+    \enspace $\overline{\mathrm{ADE}}$ & $-20{,}7$ & {\footnotesize$[-23{,}3;\,-18{,}5]$} & $-23{,}6$ & $-20{,}0$ \\
+    \enspace minADE & $14{,}9$ & {\footnotesize$[13{,}7;\,16{,}1]$} & $15{,}1$ & $14{,}9$ \\
+    \enspace Kontaktanteil & $-18{,}8$ & {\footnotesize$[-22{,}3;\,-14{,}6]$} & $-13{,}0$ & $-20{,}2$ \\
+    \enspace Wandanteil & $-1{,}31$ & {\footnotesize$[-1{,}90;\,-0{,}70]$} & $-1{,}30$ & $-1{,}31$ \\
+    \addlinespace
+    \multicolumn{5}{@{}l}{\emph{Ego-MoFlow $-$ Solo-MoFlow, $20$ Welten}} \\
+    \enspace Energy Score & $-20{,}4$ & {\footnotesize$[-26{,}0;\,-15{,}4]$} & $-35{,}0$ & $-16{,}9$ \\
+    \enspace $\overline{\mathrm{ADE}}$ & $-14{,}2$ & {\footnotesize$[-19{,}4;\,-9{,}8]$} & $-27{,}5$ & $-11{,}0$ \\
+    \enspace Kontaktanteil$^{\dagger}$ & $-45{,}3$ & {\footnotesize$[-48{,}1;\,-41{,}3]$} & $-35{,}1$ & $-47{,}7$ \\
+    \enspace Wandanteil & $-3{,}99$ & {\footnotesize$[-5{,}28;\,-2{,}80]$} & $-5{,}84$ & $-3{,}54$ \\
+    \addlinespace
+    \multicolumn{5}{@{}l}{\emph{Ego-MoFlow $-$ Solo-MoFlow, eine Welt}} \\
+    \enspace $\overline{\mathrm{ADE}}$ & $-19{,}2$ & {\footnotesize$[-25{,}3;\,-13{,}6]$} & $-34{,}3$ & $-15{,}5$ \\
+    \enspace Kontaktanteil$^{\dagger}$ & $-40{,}0$ & {\footnotesize$[-43{,}7;\,-36{,}3]$} & $-34{,}2$ & $-41{,}4$ \\
+    \enspace Wandanteil & $-5{,}90$ & {\footnotesize$[-7{,}61;\,-4{,}29]$} & $-6{,}47$ & $-5{,}76$ \\
+    \addlinespace
+    \multicolumn{5}{@{}l}{\emph{Stufe 1: Ego-MoFlow vor CAT-K $-$ Solo-MoFlow, $20$ Welten}} \\
+    \enspace Energy Score & $-17{,}4$ & {\footnotesize$[-22{,}6;\,-12{,}6]$} & $-31{,}0$ & $-14{,}2$ \\
+    \enspace $\overline{\mathrm{ADE}}$ & $-10{,}7$ & {\footnotesize$[-15{,}7;\,-6{,}0]$} & $-23{,}5$ & $-7{,}6$ \\
+    \enspace Kontaktanteil & $4{,}2$ & {\footnotesize$[2{,}0;\,6{,}4]$} & $7{,}0$ & $3{,}5$ \\
+    \enspace Wandanteil & $-5{,}94$ & {\footnotesize$[-7{,}49;\,-4{,}55]$} & $-8{,}24$ & $-5{,}39$ \\
+    \addlinespace
+    \multicolumn{5}{@{}l}{\emph{Stufe 3: Ego-MoFlow mit $-$ ohne Vorausschau, $20$ Welten}} \\
+    \enspace Energy Score & $-0{,}1$ & {\footnotesize$[-0{,}4;\,0{,}4]$} & $0{,}6$ & $-0{,}2$ \\
+    \enspace $\overline{\mathrm{ADE}}$ & $-3{,}0$ & {\footnotesize$[-3{,}6;\,-2{,}2]$} & $-1{,}0$ & $-3{,}5$ \\
+    \enspace Kontaktanteil$^{\dagger}$ & $-52{,}2$ & {\footnotesize$[-55{,}1;\,-48{,}1]$} & $-43{,}0$ & $-54{,}4$ \\
+    \enspace Wandanteil & $1{,}56$ & {\footnotesize$[1{,}15;\,1{,}95]$} & $1{,}74$ & $1{,}51$ \\
+    \addlinespace
+    \multicolumn{5}{@{}l}{\emph{MoFlow-Original $-$ Solo-MoFlow, Student im Open-Loop}} \\
+    \enspace Energy Score & $-3{,}4$ & {\footnotesize$[-4{,}9;\,-2{,}1]$} & $-5{,}8$ & $-2{,}9$ \\
+    \enspace $\overline{\mathrm{ADE}}$ & $-10{,}2$ & {\footnotesize$[-11{,}1;\,-9{,}3]$} & $-12{,}2$ & $-9{,}7$ \\
+    \enspace Kontaktanteil & $-4{,}5$ & {\footnotesize$[-8{,}3;\,-0{,}3]$} & $4{,}0$ & $-6{,}5$ \\
+    \enspace Wandanteil & $-13{,}70$ & {\footnotesize$[-16{,}21;\,-11{,}62]$} & $-20{,}94$ & $-11{,}97$ \\
+    \addlinespace
+    \multicolumn{5}{@{}l}{\emph{Agenten-Policy $-$ Solo-MoFlow, eine Welt}} \\
+    \enspace $\overline{\mathrm{ADE}}$ & $-28{,}0$ & {\footnotesize$[-33{,}1;\,-23{,}8]$} & $-38{,}7$ & $-25{,}4$ \\
+    \enspace Kontaktanteil & $-33{,}9$ & {\footnotesize$[-37{,}8;\,-30{,}0]$} & $-22{,}6$ & $-36{,}6$ \\
+    \enspace Wandanteil & $-6{,}73$ & {\footnotesize$[-8{,}48;\,-5{,}08]$} & $-8{,}56$ & $-6{,}29$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}

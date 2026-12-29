@@ -1,0 +1,33 @@
+% Erzeugt mit nachbar_tabelle.py, nicht von Hand ändern.
+\begin{table}[htb]
+  \centering
+  \caption[Reaktion auf die Nachbarn: Baselines und MoFlow-Modelle]{Reaktion auf die Nachbarn bei den Baselines und unseren MoFlow-Modellen (Validierungssatz, $609$ Zielpersonen, $22\,089$ Paare).
+  Links steht, um wie viel sich der nächste Ort der Zielperson ändert, wenn ein Nachbar $10\,\mathrm{cm}$ woanders steht, einmal für den einflussreichsten Nachbarn und einmal summiert über alle Nachbarn bis und ab $2\,\mathrm m$ Abstand, mit $95$-\%-Bereich.
+  Rechts steht der Einflussanteil je Bereich wie in \Cref{tab:sichtfeld}.
+  Solo-MoFlow bekommt die Nachbarn nicht als Eingabe.}
+  \label{tab:baseline_nachbarn}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lr@{\hspace{3pt}}lr@{\hspace{3pt}}lr@{\hspace{3pt}}lrrr@{}}
+    \toprule
+    & \multicolumn{6}{c}{Änderung des nächsten Orts in mm} & \multicolumn{3}{c@{}}{Einflussanteil in \%} \\
+    \cmidrule(lr){2-7}\cmidrule(l){8-10}
+    & \multicolumn{2}{c}{einflussreichster} & \multicolumn{2}{c}{alle bis} & \multicolumn{2}{c}{alle ab} & Sicht- & $90^\circ$- & Um- \\
+    & \multicolumn{2}{c}{Nachbar} & \multicolumn{2}{c}{$2\,\mathrm m$} & \multicolumn{2}{c}{$2\,\mathrm m$} & feld & Sektor & kreis \\
+    \midrule
+    \multicolumn{10}{@{}l}{Open-Loop, ganze Szene} \\
+    \quad MoFlow-Original, Teacher & $1{,}8$ & {\footnotesize$[1{,}5;\,2{,}1]$} & $4{,}2$ & {\footnotesize$[3{,}9;\,4{,}6]$} & $12{,}1$ & {\footnotesize$[11{,}1;\,13{,}2]$} & $76{,}7$ & $68{,}3$ & $26{,}4$ \\
+    \quad MoFlow-Teacher & $4{,}4$ & {\footnotesize$[4{,}0;\,4{,}7]$} & $14{,}2$ & {\footnotesize$[13{,}4;\,14{,}8]$} & $23{,}5$ & {\footnotesize$[21{,}6;\,25{,}4]$} & $76{,}4$ & $67{,}0$ & $39{,}3$ \\
+    \quad MoFlow-Original, Student & $1{,}4$ & {\footnotesize$[1{,}2;\,1{,}5]$} & $3{,}5$ & {\footnotesize$[3{,}3;\,3{,}7]$} & $10{,}0$ & {\footnotesize$[9{,}1;\,10{,}8]$} & $77{,}1$ & $68{,}6$ & $27{,}1$ \\
+    \quad MoFlow-Student & $3{,}9$ & {\footnotesize$[3{,}7;\,4{,}2]$} & $12{,}5$ & {\footnotesize$[11{,}5;\,13{,}3]$} & $20{,}0$ & {\footnotesize$[18{,}6;\,21{,}4]$} & $77{,}6$ & $67{,}6$ & $39{,}3$ \\
+    \addlinespace
+    \multicolumn{10}{@{}l}{Closed-Loop, eine Welt} \\
+    \quad Solo-MoFlow & $0$ & & $0$ & & $0$ & & -- & -- & -- \\
+    \quad 1.~Nachbarn & $1{,}6$ & {\footnotesize$[1{,}4;\,1{,}8]$} & $4{,}0$ & {\footnotesize$[3{,}7;\,4{,}4]$} & $13{,}5$ & {\footnotesize$[12{,}2;\,14{,}7]$} & $73{,}7$ & $64{,}9$ & $24{,}7$ \\
+    \quad 2.~Feinabstimmung & $1{,}8$ & {\footnotesize$[1{,}6;\,2{,}0]$} & $4{,}6$ & {\footnotesize$[4{,}4;\,4{,}8]$} & $15{,}4$ & {\footnotesize$[14{,}2;\,16{,}5]$} & $73{,}3$ & $64{,}5$ & $25{,}4$ \\
+    \quad 3.~Ego-MoFlow & $25{,}7$ & {\footnotesize$[22{,}8;\,28{,}4]$} & $33{,}3$ & {\footnotesize$[25{,}9;\,40{,}7]$} & $44{,}0$ & {\footnotesize$[36{,}5;\,52{,}5]$} & $77{,}4$ & $66{,}3$ & $40{,}8$ \\
+    \midrule
+    Nachbarn & & & & & & & $69{,}1$ & $61{,}5$ & $25{,}1$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}

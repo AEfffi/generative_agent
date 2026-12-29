@@ -1,0 +1,47 @@
+#!/bin/bash --login
+# Trainiert eine Baseline auf bi2009: erst ein winziger Probelauf auf der GPU, dann Teacher, Ziehen der Ziele, Student.
+# Eingereicht von moflow_baseline/server/submit.sh mit
+#   VIEW      scene = MoFlow-Original (ganze Szene), solo = Solo-MoFlow (jede Person einzeln)
+#   RUN_DIR   Zielordner, zum Beispiel outputs/moflow_baseline/bi2009_20261226/scene_seed42
+#   BASE_DIR  Serverordner dieser Aufgabe (eigene Kopie von Code und Daten)
+#   SEED (42), ENV_DIR (/work/$USER/moflow-env)
+# Fertige Schritte werden übersprungen; ein abgebrochener Schritt beginnt von vorn.
+
+#SBATCH --job-name=moflow-baseline
+#SBATCH --output=logs/%x-%j.out
+#SBATCH --time=24:00:00
+#SBATCH --mem=32G
+#SBATCH --cpus-per-task=4
+#SBATCH --gres=gpu:rtx_6000ada:1
+#SBATCH --mail-type=END,FAIL
+
+set -eo pipefail
+
+: "${VIEW:?VIEW fehlt}" "${RUN_DIR:?RUN_DIR fehlt}" "${BASE_DIR:?BASE_DIR fehlt}"
+ENV_DIR="${ENV_DIR:-/work/${USER}/moflow-env}"
+cd "${BASE_DIR}"
+sha256sum --quiet -c upload_manifest.sha256
+
+eval "$(conda shell.bash hook)"
+conda activate "${ENV_DIR}"
+module load cuda/13.0.1
+
+export PYTHONUNBUFFERED=1 PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
+export MPLCONFIGDIR="${BASE_DIR}/.mpl-cache"
+export PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True"
+export TQDM_MININTERVAL=60
+mkdir -p "${MPLCONFIGDIR}"
+
+echo "Baseline ${VIEW}, Seed ${SEED:-42}   Host: $(hostname)   Job: ${SLURM_JOB_ID:-lokal}   Start: $(date -Is)"
+nvidia-smi --query-gpu=name,memory.total --format=csv
+python -c 'import torch; assert torch.cuda.is_available(), "keine GPU sichtbar"; print("torch", torch.__version__)'
+
+echo "Probelauf aller drei Schritte auf dieser GPU ..."
+python -m moflow_baseline.check "${VIEW}"
+
+for phase in teacher samples student; do
+  echo "===== ${phase}: $(date -Is)"
+  python -m moflow_baseline.run "${phase}" --view "${VIEW}" --run-dir "${RUN_DIR}" --seed "${SEED:-42}"
+done
+echo "Fertig: $(date -Is)"

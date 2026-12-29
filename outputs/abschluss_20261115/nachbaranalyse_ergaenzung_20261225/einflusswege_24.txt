@@ -1,0 +1,23 @@
+Schlüsselart je Szene: {'id': 58}
+Zielpersonen 609 fehlend 0 Szenen 56
+
+Anteil an der gesamten Reaktion in %
+  abgelesene Attention                    26.1 (23.9 bis 28.3)
+  Encoder und Planblock                   57.3 (53.7 bis 60.8)
+  Schwerpunkt und Mittel der Zustände     13.1 (11.5 bis 14.8)
+  über andere Personen                     3.4 (3.0 bis 3.8)
+  Rest   0.0 (0.0 bis 0.0)
+  Rest als Betrag   0.6 (0.6 bis 0.7)
+Zur Probe mit Längen statt Projektion: abgelesene Attention 22.3, Encoder und Planblock 45.1, Schwerpunkt und Mittel der Zustände 22.0, über andere Personen 10.6
+  Summe der Längen gegen die gesamte Reaktion 157.9 (155.9 bis 159.6)
+Nachbarn 0 bis 2 m: Reaktion  39.3 (37.1 bis 41.6), Attention-Gewicht  81.0 (79.2 bis 82.7) | davon über abgelesene Attention 52, Encoder und Planblock 41, Schwerpunkt und Mittel der Zustände 5, über andere Personen 1
+Nachbarn 2 bis 4 m: Reaktion  31.5 (30.2 bis 32.8), Attention-Gewicht  19.0 (17.3 bis 20.8) | davon über abgelesene Attention 18, Encoder und Planblock 64, Schwerpunkt und Mittel der Zustände 15, über andere Personen 4
+Nachbarn 4 bis 99 m: Reaktion  29.2 (27.0 bis 31.5), Attention-Gewicht   0.0 (0.0 bis 0.0) | davon über abgelesene Attention 0, Encoder und Planblock 72, Schwerpunkt und Mittel der Zustände 22, über andere Personen 6
+Nachbarn bis 4 m zusammen: 36.7 % der Reaktion über die Attention
+
+Abgelesene Attention gegen ...   Deckung | gleicher einflussreichster Nachbar
+  die ganze Reaktion            45.7 (43.9 bis 47.4) |  29.6 (27.0 bis 32.2) | n 609 | gleich verteilte Anteile  69.0 (68.2 bis 70.1)
+  den Weg über die Attention    77.6 (76.8 bis 78.3) |  56.5 (51.9 bis 60.8) | n 609 | gleich verteilte Anteile  34.5 (33.2 bis 35.9)
+  Encoder und Planblock         35.2 (33.9 bis 36.6) |   7.2 (4.8 bis 10.5) | n 609 | gleich verteilte Anteile  70.0 (69.0 bis 71.1)
+
+Größter Anteil eines Nachbarn, Median in %: {'ganze Reaktion': 11.5, 'Attention-Gewicht': 28.4, 'abgelesene Attention': 25.6, 'Encoder und Planblock': 10.8, 'Schwerpunkt und Mittel der Zustände': 6.4, 'über andere Personen': 8.7}

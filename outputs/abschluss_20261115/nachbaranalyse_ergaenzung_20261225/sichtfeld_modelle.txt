@@ -1,0 +1,49 @@
+Schlüssel (6, 4) | Werte wie im Entwurf 4.2.5 bestätigt
+== Sichtfeld {'Social-GRU': 93.6, 'Policy': 92.4, 'SPDiff': 66.4, 'Teacher': 76.4, 'Student': 77.6, 'Ego-MoFlow': 77.4}
+   Social-GRU  - Policy        +1.2 (+0.3 bis +1.9) gesichert
+   Social-GRU  - SPDiff       +27.1 (+25.3 bis +28.7) gesichert
+   Social-GRU  - Teacher      +17.2 (+15.0 bis +19.7) gesichert
+   Social-GRU  - Student      +16.0 (+14.0 bis +18.2) gesichert
+   Social-GRU  - Ego-MoFlow   +16.2 (+13.2 bis +19.5) gesichert
+   Policy      - SPDiff       +25.9 (+24.1 bis +27.5) gesichert
+   Policy      - Teacher      +16.0 (+13.6 bis +18.8) gesichert
+   Policy      - Student      +14.8 (+12.7 bis +17.2) gesichert
+   Policy      - Ego-MoFlow   +15.0 (+12.1 bis +18.3) gesichert
+   SPDiff      - Teacher       -9.9 (-11.8 bis -8.1) gesichert
+   SPDiff      - Student      -11.1 (-12.8 bis -9.5) gesichert
+   SPDiff      - Ego-MoFlow   -10.9 (-13.6 bis -8.0) gesichert
+   Teacher     - Student       -1.2 (-1.7 bis -0.7) gesichert
+   Teacher     - Ego-MoFlow    -1.0 (-2.7 bis +1.1) OFFEN
+   Student     - Ego-MoFlow    +0.2 (-1.7 bis +2.4) OFFEN
+== 90-Grad-Sektor {'Social-GRU': 89.1, 'Policy': 83.0, 'SPDiff': 47.5, 'Teacher': 67.0, 'Student': 67.6, 'Ego-MoFlow': 66.3}
+   Social-GRU  - Policy        +6.0 (+4.9 bis +7.1) gesichert
+   Social-GRU  - SPDiff       +41.5 (+39.2 bis +43.5) gesichert
+   Social-GRU  - Teacher      +22.0 (+19.4 bis +25.1) gesichert
+   Social-GRU  - Student      +21.4 (+19.0 bis +24.1) gesichert
+   Social-GRU  - Ego-MoFlow   +22.7 (+18.8 bis +27.1) gesichert
+   Policy      - SPDiff       +35.5 (+32.9 bis +37.6) gesichert
+   Policy      - Teacher      +16.0 (+13.2 bis +19.2) gesichert
+   Policy      - Student      +15.4 (+12.9 bis +18.2) gesichert
+   Policy      - Ego-MoFlow   +16.7 (+13.1 bis +20.8) gesichert
+   SPDiff      - Teacher      -19.5 (-22.0 bis -17.0) gesichert
+   SPDiff      - Student      -20.1 (-22.1 bis -18.1) gesichert
+   SPDiff      - Ego-MoFlow   -18.8 (-22.9 bis -14.4) gesichert
+   Teacher     - Student       -0.6 (-1.3 bis +0.1) OFFEN
+   Teacher     - Ego-MoFlow    +0.7 (-1.6 bis +3.5) OFFEN
+   Student     - Ego-MoFlow    +1.3 (-1.4 bis +4.5) OFFEN
+== Umkreis 2 m {'Social-GRU': 69.0, 'Policy': 85.5, 'SPDiff': 71.9, 'Teacher': 39.3, 'Student': 39.3, 'Ego-MoFlow': 40.8}
+   Social-GRU  - Policy       -16.5 (-17.6 bis -15.4) gesichert
+   Social-GRU  - SPDiff        -2.9 (-4.9 bis -0.8) gesichert
+   Social-GRU  - Teacher      +29.7 (+27.9 bis +31.4) gesichert
+   Social-GRU  - Student      +29.7 (+28.1 bis +31.3) gesichert
+   Social-GRU  - Ego-MoFlow   +28.2 (+24.9 bis +31.4) gesichert
+   Policy      - SPDiff       +13.6 (+12.1 bis +15.1) gesichert
+   Policy      - Teacher      +46.2 (+44.4 bis +47.7) gesichert
+   Policy      - Student      +46.2 (+44.7 bis +47.6) gesichert
+   Policy      - Ego-MoFlow   +44.7 (+41.4 bis +47.8) gesichert
+   SPDiff      - Teacher      +32.5 (+30.6 bis +34.2) gesichert
+   SPDiff      - Student      +32.5 (+30.8 bis +34.1) gesichert
+   SPDiff      - Ego-MoFlow   +31.1 (+27.0 bis +35.2) gesichert
+   Teacher     - Student       -0.0 (-0.6 bis +0.6) OFFEN
+   Teacher     - Ego-MoFlow    -1.4 (-4.1 bis +1.3) OFFEN
+   Student     - Ego-MoFlow    -1.4 (-4.4 bis +1.5) OFFEN

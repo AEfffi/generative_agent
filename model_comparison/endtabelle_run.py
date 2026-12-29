@@ -76,7 +76,9 @@ Einmaliger test-Lauf (E-4)
 ``--split test`` rechnet dieselbe Endtabelle auf test. Normierung, Wandbänder, Kontakt- und Passagegrenze bleiben
 aus train. Vorher wird jeder Checkpoint gegen ``--endstand-manifest`` geprüft (JSON: je Modell ``pfad``,
 ``sha256``, ``eingefroren: true``; für SPDiff dazu ``spdiff`` mit den Einstellungen). Im Ausgabeordner entsteht
-``TEST_GESPERRT.json`` mit Zeit, Git-Stand, Stempel je Gruppe, Checkpoints und Daten-SHA-256. Teilprozesse
+``TEST_GESPERRT.json`` mit Zeit, Git-Stand, allen Modellen der Endstand-Liste (``erwartet``), Stempel je Gruppe,
+Checkpoints und Daten-SHA-256. Abgeschlossen ist der Lauf erst, wenn der Bericht alle erwarteten Modelle enthält; ein
+früher erstellter Bericht ist vorläufig und lässt die Sperre offen (25.12.2026). Teilprozesse
 desselben Stempels dürfen fortsetzen; ein anderer Stempel oder ein Lauf, den ``endtabelle_report`` als
 abgeschlossen eingetragen hat, wird abgewiesen. Keine Zeitmessung auf test.
 
@@ -275,9 +277,10 @@ def git_state() -> dict[str, Any]:
     return {"commit": commit.stdout.strip(), "aenderungen": bool(status.stdout.strip())}
 
 
-def claim_test(folder: Path, group: str, stamp_id: str, stamp: dict[str, Any]) -> None:
+def claim_test(folder: Path, group: str, stamp_id: str, stamp: dict[str, Any], expected: list[str]) -> None:
     """Einmal-Sperre für test: beim ersten Start anlegen, Teilprozesse desselben Stempels fortsetzen lassen, alles
-    andere abweisen."""
+    andere abweisen. ``expected`` sind alle Modelle der Endstand-Liste; erst wenn der Bericht sie alle enthält, darf
+    er den Lauf abschließen (``endtabelle_report.close_test``)."""
     import fcntl
 
     lock = folder / LOCK_FILE
@@ -287,10 +290,12 @@ def claim_test(folder: Path, group: str, stamp_id: str, stamp: dict[str, Any]) -
         handle.seek(0)
         text = handle.read()
         content = json.loads(text) if text.strip() else {
-            "angelegt": datetime.now().isoformat(timespec="seconds"), "git": git_state(), "gruppen": {},
-            "abgeschlossen": False}
+            "angelegt": datetime.now().isoformat(timespec="seconds"), "git": git_state(),
+            "erwartet": sorted(expected), "gruppen": {}, "abgeschlossen": False}
         if content.get("abgeschlossen"):
             raise SystemExit(f"{lock}: Der test-Lauf ist abgeschlossen; test wird nicht noch einmal gerechnet")
+        if content.get("erwartet") != sorted(expected):
+            raise SystemExit(f"{lock}: Der test-Lauf begann mit einer anderen Endstand-Liste")
         known = content["gruppen"].get(group)
         if known is not None and known["stamp_id"] != stamp_id:
             raise SystemExit(f"{lock}: Gruppe {group} lief auf test schon mit Stempel {known['stamp_id']}; "
@@ -394,7 +399,9 @@ class Table:
         self.stamp["referenz"] = {"datei": shown(reference_file), "stamp_id": reference["stamp_id"]}
         if args.split == "test":
             manifest_file = resolve(args.endstand_manifest)
-            verify_manifest(self.stamp, json.loads(manifest_file.read_text(encoding="utf-8")))
+            manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+            verify_manifest(self.stamp, manifest)
+            self.expected = sorted(manifest["checkpoints"])
             self.stamp["endstand"] = {"datei": shown(manifest_file), "sha256": file_sha256(manifest_file)}
         self.stamp_id = hashlib.sha256(json.dumps(self.stamp, sort_keys=True).encode()).hexdigest()[:16]
 
@@ -630,7 +637,7 @@ def main(argv=None) -> None:
         precheck_test(args, output)
     table = Table(args, args.stride)
     if args.split == "test":
-        claim_test(output, args.gruppe, table.stamp_id, table.stamp)
+        claim_test(output, args.gruppe, table.stamp_id, table.stamp, table.expected)
     folder.mkdir(parents=True, exist_ok=True)
     stamp_file = output / f"lauf_{args.gruppe}.json"
     if stamp_file.exists():

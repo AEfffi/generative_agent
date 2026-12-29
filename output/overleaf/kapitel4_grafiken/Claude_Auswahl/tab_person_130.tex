@@ -1,0 +1,19 @@
+% Aus tabelle_person_130.py. Alle 42 Nachbarn, Verschiebung 10 cm, erster Schritt, val-Szene 252.
+\begin{table}[htb]
+  \centering
+  \caption[Einflussreichster Nachbar je Modell]{Einflussreichster Nachbar von Zielperson 130 und sein Einflussanteil nach den drei Maßen.}
+  \label{tab:person_130}
+  \small
+  \begin{tabular}{@{}l*{3}{r@{\quad}r}@{}}
+    \toprule
+    & \multicolumn{2}{c}{Eingabegradient} & \multicolumn{2}{c}{Paargewicht/Attention} & \multicolumn{2}{c@{}}{Punktverschiebung} \\
+    \midrule
+    Social-GRU & \textbf{126} & $42\,\%$ & \textbf{126} & $37\,\%$ & \textbf{126} & $41\,\%$ \\
+    Agenten-Policy & \textbf{114} & $35\,\%$ & \textbf{178} & $32\,\%$ & \textbf{114} & $32\,\%$ \\
+    SPDiff & \textbf{123} & $13\,\%$ & \multicolumn{2}{c}{--} & \textbf{123} & $14\,\%$ \\
+    MoFlow-Teacher & \textbf{114} & $7\,\%$ & \textbf{123} & $22\,\%$ & \textbf{114} & $8\,\%$ \\
+    MoFlow-Student & \textbf{123} & $15\,\%$ & \textbf{178} & $21\,\%$ & \textbf{95} & $11\,\%$ \\
+    Ego-MoFlow & \textbf{157} & $6\,\%$ & \textbf{177} & $3\,\%$ & \textbf{173} & $31\,\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}

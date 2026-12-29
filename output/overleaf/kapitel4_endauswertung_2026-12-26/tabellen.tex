@@ -1,0 +1,74 @@
+% Tabellen zum Ende von Kapitel 3 (26.12.2026). Erzeugt mit tabellen.py, jede Zelle mit pruefe_tabellen.py aus den Rohdaten nachgerechnet.
+
+% ---------- 1. Für 4.2.5: Vorschlag, der den letzten Absatz „Vergleich mit den übrigen Einflussmaßen“ ersetzt, mit dem Quotienten aus 3.4.3 für alle Maße
+\paragraph{Vergleich mit den übrigen Einflussmaßen.}
+\Cref{tab:quotient_einflussmasse} zeigt den Quotienten aus \Cref{sec:sichtfeld} für alle Einflussmaße.
+Er ist im Sichtfeld auf $1{,}45$ begrenzt, da dort bereits $69\,\%$ der Nachbarn stehen, und Social-GRU und Agenten-Policy liegen mit $1{,}35$ und $1{,}34$ nahe an dieser Grenze.
+Gradient und Paargewichte ergeben für Social-GRU, Agenten-Policy, SPDiff und MoFlow fast dieselben Werte wie die Punktverschiebung.
+Nach der Attention gewichtet MoFlow Nachbarn im Umkreis dagegen $3{,}36$-mal (Teacher) und $3{,}23$-mal (Student) so stark wie bei gleicher Verteilung, die Vorhersage reagiert aber nur $1{,}57$-mal so stark.
+Im $90^\circ$-Sektor liegt der Quotient nach der Attention mit $0{,}82$ und $0{,}87$ sogar unter eins, nach der Punktverschiebung mit $1{,}09$ und $1{,}10$ darüber.
+Bei Ego-MoFlow erfassen Gradient und Attention die Schrittwahl nicht (\Cref{sec:vergleich_einflussmasse}) und ergeben für den Umkreis nur $1{,}01$ statt $1{,}63$.
+% Beleg: 95-%-Bereiche: Attention Umkreis [3,20; 3,52] und [3,09; 3,38], Punktverschiebung [1,50; 1,63] und [1,49; 1,64].
+% Beleg: 90°-Sektor Attention [0,80; 0,85] und [0,85; 0,90], Punktverschiebung [1,08; 1,10] und [1,08; 1,12]. Ego-MoFlow Umkreis Gradient [0,98; 1,05], Punktverschiebung [1,48; 1,77].
+% Beleg: größter Unterschied der Quotienten zwischen Punktverschiebung und Gradient oder Paargewicht über alle drei Bereiche (ohne Ego-MoFlow und Attention): 0,03.
+
+\begin{table}[htb]
+  \centering
+  \caption[Quotient je Einflussmaß]{Quotient $\overline B{}^{\bullet}/\overline B{}^{0}$ je Bereich nach Punktverschiebung ($\mathrm D$), Eingabegradient ($\mathrm G$) und Paargewicht oder Attention ($\mathrm P/\mathrm A$) für die $609$ Zielpersonen (Validierungssatz).
+  Bei $1$ entspricht der Einfluss dem Nachbaranteil $\overline B{}^{0}$, größer als $1/\overline B{}^{0}$ kann der Quotient nicht werden.}
+  \label{tab:quotient_einflussmasse}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lrrr@{\hspace{15pt}}rrr@{\hspace{15pt}}rrr@{}}
+    \toprule
+    & \multicolumn{3}{c}{Sichtfeld} & \multicolumn{3}{c}{$90^\circ$-Sektor} & \multicolumn{3}{c@{}}{Umkreis} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+    & $\mathrm D$ & $\mathrm G$ & $\mathrm P/\mathrm A$ & $\mathrm D$ & $\mathrm G$ & $\mathrm P/\mathrm A$ & $\mathrm D$ & $\mathrm G$ & $\mathrm P/\mathrm A$ \\
+    \midrule
+    Social-GRU & $1{,}35$ & $1{,}35$ & $1{,}34$ & $1{,}45$ & $1{,}45$ & $1{,}44$ & $2{,}75$ & $2{,}76$ & $2{,}76$ \\
+    Agenten-Policy & $1{,}34$ & $1{,}34$ & $1{,}32$ & $1{,}35$ & $1{,}35$ & $1{,}34$ & $3{,}41$ & $3{,}41$ & $3{,}39$ \\
+    SPDiff & $0{,}96$ & $0{,}97$ & -- & $0{,}77$ & $0{,}78$ & -- & $2{,}87$ & $2{,}86$ & -- \\
+    MoFlow-Teacher & $1{,}10$ & $1{,}11$ & $1{,}03$ & $1{,}09$ & $1{,}09$ & $0{,}82$ & $1{,}57$ & $1{,}58$ & $3{,}36$ \\
+    MoFlow-Student & $1{,}12$ & $1{,}12$ & $1{,}07$ & $1{,}10$ & $1{,}09$ & $0{,}87$ & $1{,}57$ & $1{,}60$ & $3{,}23$ \\
+    Ego-MoFlow & $1{,}12$ & $1{,}06$ & $1{,}07$ & $1{,}08$ & $1{,}05$ & $1{,}06$ & $1{,}63$ & $1{,}01$ & $1{,}01$ \\
+    \midrule
+    Nachbaranteil $\overline B{}^{0}$ & \multicolumn{3}{c}{$69{,}1\,\%$} & \multicolumn{3}{c}{$61{,}5\,\%$} & \multicolumn{3}{c@{}}{$25{,}1\,\%$} \\
+    Obergrenze $1/\overline B{}^{0}$ & \multicolumn{3}{c}{$1{,}45$} & \multicolumn{3}{c}{$1{,}63$} & \multicolumn{3}{c@{}}{$3{,}99$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ---------- 2. Fehlende Zeile für die Tabelle in 4.2.5 (tab:sichtfeld), ganz unten hinter dem 90°-Sektor
+%    \quad Umkreis & $83{,}1$ & $91{,}3$ & $97{,}5$ & $75{,}0$ & $70{,}4$ & $53{,}9$ & $25{,}1$ \\
+
+% ---------- 3. Für den Anhang: alle Einzelwerte zum Vergleich der Einflussmaße aus 3.4.2 (das Bild dazu steht in 4.2.4)
+\begin{table}[htb]
+  \centering
+  \caption[Einzelwerte zum Vergleich der Einflussmaße]{Übereinstimmung von Punktverschiebung ($\mathrm D$), Eingabegradient ($\mathrm G$) und Paargewicht oder Attention ($\mathrm P/\mathrm A$) mit den beiden Maßstäben in \% ($609$ Zielpersonen, Validierungssatz).
+  Eine zufällige Wahl trifft den einflussreichsten Nachbarn für $3{,}3\,\%$ der Zielpersonen.}
+  \label{tab:einflussmasse_einzelwerte}
+  \small
+  \begin{tabular}{@{}l*{3}{w{r}{13mm}}@{\hspace{15pt}}*{3}{w{r}{9.5mm}}@{\hspace{17pt}}w{r}{20mm}@{}}
+    \toprule
+    & \multicolumn{3}{c}{gleicher einflussreichster Nachbar} & \multicolumn{4}{c@{}}{mittlere Deckung} \\
+    \cmidrule(lr){2-4}\cmidrule(l){5-8}
+    & $\mathrm D$ & $\mathrm G$ & $\mathrm P/\mathrm A$ & $\mathrm D$ & $\mathrm G$ & $\mathrm P/\mathrm A$ & gleich verteilt \\
+    \midrule
+    \multicolumn{8}{@{}l}{Maßstab Punktverschiebung} \\
+    \quad Social-GRU & -- & $98{,}5$ & $90{,}8$ & -- & $98{,}8$ & $94{,}4$ & $17{,}2$ \\
+    \quad Agenten-Policy & -- & $95{,}9$ & $85{,}4$ & -- & $96{,}5$ & $88{,}0$ & $17{,}6$ \\
+    \quad SPDiff & -- & $72{,}7$ & -- & -- & $91{,}8$ & -- & $46{,}3$ \\
+    \quad MoFlow-Teacher & -- & $73{,}7$ & $32{,}7$ & -- & $93{,}8$ & $45{,}3$ & $70{,}6$ \\
+    \quad MoFlow-Student & -- & $73{,}1$ & $29{,}6$ & -- & $93{,}7$ & $45{,}7$ & $69{,}0$ \\
+    \quad Ego-MoFlow & -- & $14{,}0$ & $3{,}1$ & -- & $55{,}0$ & $47{,}9$ & $48{,}5$ \\
+    \addlinespace
+    \multicolumn{8}{@{}l}{Maßstab Entfernen} \\
+    \quad Social-GRU & $61{,}6$ & $61{,}2$ & $64{,}4$ & $80{,}3$ & $79{,}8$ & $81{,}9$ & $18{,}7$ \\
+    \quad Agenten-Policy & $70{,}1$ & $70{,}8$ & $72{,}6$ & $80{,}9$ & $80{,}5$ & $79{,}8$ & $19{,}3$ \\
+    \quad SPDiff & $25{,}5$ & $22{,}2$ & -- & $73{,}5$ & $71{,}3$ & -- & $46{,}6$ \\
+    \quad MoFlow-Teacher & $30{,}2$ & $26{,}3$ & $31{,}7$ & $71{,}7$ & $70{,}1$ & $39{,}2$ & $72{,}2$ \\
+    \quad MoFlow-Student & $31{,}2$ & $30{,}2$ & $31{,}2$ & $70{,}1$ & $68{,}7$ & $39{,}3$ & $72{,}2$ \\
+    \quad Ego-MoFlow & $30{,}4$ & $20{,}9$ & $4{,}9$ & $57{,}0$ & $64{,}1$ & $62{,}1$ & $64{,}2$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}

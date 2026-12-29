@@ -16,24 +16,42 @@ Menschen verhalten (Kontakte, Wände, Tempo) und auf welche Nachbarn sie wie sta
 | Social-GRU | deterministisches Schrittmodell mit Nachrichten zwischen Personen | `simple_social_step/` |
 | Agenten-Policy | jede Person entscheidet für sich, nur aus dem, was sie beobachtet | `agent_based_pedestrians/` |
 
+Dazu kommen zwei Baselines aus dem unveränderten Code der MoFlow-Autoren in `moflow_baseline/`: MoFlow-Original (ganze Szene,
+12 Schritte auf einmal) und Solo-MoFlow (jede Person allein, Schritt für Schritt).
+
 Was aus fremdem Code stammt und was eigen ist, steht in [HERKUNFT.md](HERKUNFT.md).
 
-## Ergebnisse auf den Validierungsaufnahmen
+## Ergebnisse auf den Testaufnahmen
+
+Der abschließende Testlauf lief für unsere Modelle und für die Baselines je einmal, Gewichte und Vergleiche standen vorher fest.
+Während der Entwicklung waren allerdings zwei frühe Fassungen von MoFlow und sechs Varianten der Social-GRU schon einmal auf dem
+Testsatz ausgewertet worden, darunter das Endmodell der Social-GRU.
 
 | Modell | ADE [m] | Energy Score [m] | Personen mit Kontakt [%] |
 |---|---|---|---|
-| echte Bahnen | – | – | 3,8 |
-| konstante Geschwindigkeit | 0,608 | 0,608 | 64,8 |
-| MoFlow Student | 0,367 | 0,348 | 34,2 |
-| MoFlow Teacher D1 | 0,396 | 0,314 | 38,7 |
-| SPDiff | 0,368 | 0,242 | 52,1 |
-| Social-GRU | 0,298 | 0,298 | 34,0 |
-| Agenten-Policy | 0,310 | 0,310 | 17,5 |
-| Ego-MoFlow (20 Welten) | 0,459 | 0,277 | 14,0 |
+| echte Bahnen | – | – | 8,3 |
+| konstante Geschwindigkeit | 0,617 | 0,617 | 72,5 |
+| MoFlow Student | 0,331 | 0,313 | 38,4 |
+| MoFlow Teacher D1 | 0,357 | 0,277 | 45,1 |
+| SPDiff | 0,351 | 0,227 | 59,1 |
+| Social-GRU | 0,276 | 0,276 | 39,6 |
+| Agenten-Policy | 0,278 | 0,278 | 20,3 |
+| Ego-MoFlow (20 Welten) | 0,437 | 0,272 | 18,8 |
+| Ego-MoFlow (eine Welt) | 0,383 | 0,383 | 15,0 |
+| Baseline: MoFlow-Original, Teacher | 0,553 | 0,282 | 56,0 |
+| Baseline: MoFlow-Original, Student | 0,548 | 0,283 | 56,3 |
+| Baseline: Solo-MoFlow (20 Welten) | 0,559 | 0,445 | 67,3 |
+| Baseline: Solo-MoFlow (eine Welt) | 0,544 | 0,544 | 59,9 |
 
 ADE ist der mittlere Abstand einer zufällig gezogenen Zukunft zur echten Bahn, kleiner ist besser. Bei Ego-MoFlow verwendet
 die Schrittwahl dieselbe Kontaktgrenze wie die Auswertung, der kleine Kontaktanteil ist deshalb teilweise eingebaut.
-Alle Zeilen, 95-%-Bereiche und Erklärungen: [ERGEBNIS.md](outputs/abschluss_20261115/endtabelle/ERGEBNIS.md).
+Alle Zeilen, 95-%-Bereiche und Erklärungen: [Testsatz](outputs/abschluss_20261115/endtabelle_test/ERGEBNIS.md),
+[Validierungssatz](outputs/abschluss_20261115/endtabelle/ERGEBNIS.md), Baselines auf dem
+[Testsatz](outputs/moflow_baseline/auswertung_test/ERGEBNIS.md) und dem
+[Validierungssatz](outputs/moflow_baseline/auswertung_val/ERGEBNIS.md).
+
+Welche Tabelle und welches Bild der Arbeit aus welchem Skript kommt, steht in
+[docs/TABELLEN_UND_BILDER.md](docs/TABELLEN_UND_BILDER.md).
 
 ## Aufbau
 
@@ -43,6 +61,7 @@ Alle Zeilen, 95-%-Bereiche und Erklärungen: [ERGEBNIS.md](outputs/abschluss_202
 │   └── nachrechnung_modelle/  Modellgleichungen getrennt nachgebaut und mit dem Modellcode verglichen
 ├── moflow_official/           Code der MoFlow-Autoren, angepasst (MIT-Lizenz der Autoren)
 ├── moflow_objectives/         Trainingsziel D1 für den Teacher, Destillation des Students
+├── moflow_baseline/           MoFlow-Original und Solo-MoFlow, `original/` ist unveränderter Autorencode
 ├── ego_moflow/                Ego-MoFlow: Teacher, Student, Feinabstimmung, Schrittwahl
 ├── spdiff_baseline/           SPDiff, eigene Umsetzung
 ├── simple_social_step/        Social-GRU
@@ -53,7 +72,7 @@ Alle Zeilen, 95-%-Bereiche und Erklärungen: [ERGEBNIS.md](outputs/abschluss_202
 ├── saliency/, social_gru_codex/   Hilfsfunktionen, die von den Auswertungen importiert werden
 ├── tests/, */tests/           automatische Tests
 ├── outputs/, docs/, output/   Ergebnistabellen, Laufstempel und Auswertungsskripte zu einzelnen Abschnitten
-└── GEWICHTE.sha256            Prüfsummen der 14 Gewichtsdateien
+└── GEWICHTE.sha256            Prüfsummen der 18 Gewichtsdateien
 ```
 
 `outputs/`, `docs/` und `output/` enthalten nur eine Auswahl. Die Pfade sind dieselben wie im Arbeitsprojekt, weil die
@@ -106,6 +125,11 @@ sind Platzhalter (`benutzer@cluster.example.org`) und lassen sich über `MOFLOW_
 .venv/bin/python -m ego_moflow.finetune --start outputs/ego_moflow/ego_moflow_20261205/student_seed42/checkpoints/last.pt \
   --run-dir outputs/ego_moflow/ego_moflow_w6b_20261205/w6b_a_seed42 --anchor-weight 1.0 --k-rollout 15 --epochs 16 --device cuda
 
+# Baselines (scene = MoFlow-Original, solo = Solo-MoFlow mit --run-dir …/solo_seed42)
+for phase in teacher samples student; do
+  .venv/bin/python -m moflow_baseline.run "$phase" --view scene --run-dir outputs/moflow_baseline/bi2009_20261226/scene_seed42 --seed 42
+done
+
 # SPDiff
 .venv/bin/python -m spdiff_baseline.train --profile full --run-name full_seed42 --device cuda
 
@@ -142,6 +166,17 @@ done
 .venv/bin/python -m model_comparison.endtabelle_report --kein-pdf
 ```
 
+Testlauf und Baselines. Die Testläufe der Arbeit sind mit `TEST_GESPERRT.json` abgeschlossen und lassen sich in ihren Ordnern nicht
+wiederholen. Zum Nachrechnen deshalb einen eigenen Ausgabeordner angeben:
+
+```bash
+.venv/bin/python -m model_comparison.endtabelle_run --gruppe schnell --split test --bestaetige-einmaligen-test \
+  --endstand-manifest docs/Endstand_Liste_Testlauf_2026-12-23.json --output-dir outputs/nachrechnung_test   # ebenso die übrigen Gruppen
+.venv/bin/python -m moflow_baseline.evaluate                                                                 # Baselines, Validierungssatz
+```
+
+Den ganzen Ablauf des Testlaufs enthält `model_comparison/endtabelle_testlauf.py`.
+
 Weitere Auswertungen:
 
 | Was | Rechnen | Auswerten |
@@ -151,6 +186,9 @@ Weitere Auswertungen:
 | Einfluss nach Richtung und Abstand | aus denselben Dateien | `output/overleaf/kapitel4_25_2026-12-25/auswertung_425.py` |
 | Personen aus der Szene entfernen | `model_comparison.thinning_run` | `model_comparison.thinning_report` |
 | MoFlow im geschlossenen Kreis | `model_comparison.closed_loop_run` | `model_comparison.closed_loop_report` |
+| Wege des Einflusses im MoFlow-Student | `outputs/abschluss_20261115/nachbaranalyse_ergaenzung_20261225/einflusswege.py` | `…/einflusswege_auswertung.py` |
+| Zwei Modelle in einer Szene | `outputs/abschluss_20261115/ausblick_gegeneinander/kurztest.py` | `…/kurztest.py auswerten` |
+| Baselines: einen Nachbarn verschieben | `moflow_baseline.explain_t1` | `outputs/moflow_baseline/nachbarrose_t1_punkt/auswertung.py` |
 | Wandanteil bis 4,00 m vor und hinter der Mitte | `outputs/abschluss_20261115/wandbereich_400/wandbereich.py` | `…/nachtrag.py` |
 
 Weltbaukasten im Browser (nur auf dem eigenen Rechner erreichbar):
@@ -185,10 +223,12 @@ Gebraucht werden die Daten und die Gewichte, dazu die Dateien, die das Training 
 | vor CAT-K | `ego_moflow/config.py` | `…/ego_moflow_20261205/student_seed42/checkpoints/last.pt` | `2a802036…` |
 | SPDiff | `spdiff_baseline/config.yaml` | `…/full_seed42_server_20261027/checkpoint_best.pt` | `13b4a3dd…` |
 | Social-GRU | `simple_social_step/config.yaml`, `--pair-gate` | `downloads/simple_social_step/full_pairgate_seed42/checkpoint_best.pt` | `ab850978…` |
+| MoFlow-Original, Teacher und Student | `outputs/moflow_baseline/bi2009_20261226/scene_seed42/*.yml` | `…/scene_seed42/…/checkpoint_best.pt` | `8359178f…`, `f4dd2395…` |
+| Solo-MoFlow, Teacher und Student | `outputs/moflow_baseline/bi2009_20261226/solo_seed42/*.yml` | `…/solo_seed42/…/checkpoint_best.pt` | `a1a9840f…`, `7d5b1261…` |
 | Agenten-Policy 6 m (Seeds 42–46) | Aufruf oben | `…/ego_all_distance_track_fill_bw6_seed42…46/checkpoints/last.pt` | siehe Datei |
 
 Vollständige Pfade und Prüfsummen stehen in [GEWICHTE.sha256](GEWICHTE.sha256), die Zuordnung in maschinenlesbarer Form in
-[Endstand_Liste_Testlauf_2026-12-23.json](docs/Endstand_Liste_Testlauf_2026-12-23.json). Die Gewichte selbst (349 MB) sind
+[Endstand_Liste_Testlauf_2026-12-23.json](docs/Endstand_Liste_Testlauf_2026-12-23.json). Die Gewichte selbst (571 MB) sind
 nicht enthalten.
 
 ## Tests
@@ -202,6 +242,7 @@ Mit wenig Arbeitsspeicher die Ordner einzeln laufen lassen:
 .venv/bin/python -m pytest -q ego_moflow/tests agent_flow/tests
 .venv/bin/python -m pytest -q spdiff_baseline agent_based_pedestrians/tests
 .venv/bin/python -m pytest -q model_comparison/tests
+.venv/bin/python -m pytest -q moflow_baseline
 ```
 
 ## Hilfsmittel
@@ -211,6 +252,6 @@ wurden, steht im Anhang der Masterarbeit.
 
 ## Lizenz
 
-Der eigene Code steht unter der [MIT-Lizenz](LICENSE). `moflow_official/` stammt von den MoFlow-Autoren und behält deren
+Der eigene Code steht unter der [MIT-Lizenz](LICENSE). `moflow_official/` und `moflow_baseline/original/` stammen von den MoFlow-Autoren und behalten deren
 [MIT-Lizenz](moflow_official/LICENSE); sie gilt auch für Stellen in anderen Ordnern, die von dort übernommen sind. Die
 Versuchsdaten gehören dem Forschungszentrum Jülich und sind nicht enthalten.

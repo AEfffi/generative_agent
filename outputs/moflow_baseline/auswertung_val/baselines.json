@@ -1,0 +1,1509 @@
+{
+ "vorlaeufig": null,
+ "split": "val",
+ "umfang": {
+  "szenen": 349,
+  "personen": 10072,
+  "bloecke": 18
+ },
+ "aufnahmen": [
+  "bot-300-065-065",
+  "bot-360-120-120"
+ ],
+ "masse": {
+  "original_teacher": {
+   "es_k1": {
+    "wert": 0.2864880732461297,
+    "bereich": [
+     0.26600026663639537,
+     0.3084318483437369
+    ]
+   },
+   "ade_k1": {
+    "wert": 0.5819356186688427,
+    "bereich": [
+     0.5520658985595495,
+     0.6155495701916678
+    ]
+   },
+   "ade_k20": {
+    "wert": 0.1750668163420196,
+    "bereich": [
+     0.16427896413915105,
+     0.1855128328882374
+    ]
+   },
+   "streuung": {
+    "wert": 0.5908950908454261,
+    "bereich": [
+     0.5636192170434946,
+     0.6217559558562644
+    ]
+   },
+   "kontakt": {
+    "wert": 53.55093328038126,
+    "bereich": [
+     47.04763731085077,
+     59.200268490321434
+    ]
+   },
+   "wand": {
+    "wert": 1.9747815726767275,
+    "bereich": [
+     1.3838568282620627,
+     2.6385996453071163
+    ]
+   },
+   "tempo_direkt": {
+    "wert": 0.9861336180660883,
+    "bereich": [
+     0.9550707940442705,
+     1.009350396874862
+    ]
+   }
+  },
+  "teacher": {
+   "es_k1": {
+    "wert": 0.31360764955572684,
+    "bereich": [
+     0.29851822789097265,
+     0.33043094883142
+    ],
+    "seeds": [
+     0.3127447125017868,
+     0.3144705866096668
+    ],
+    "spanne": [
+     0.3127447125017868,
+     0.3144705866096668
+    ]
+   },
+   "ade_k1": {
+    "wert": 0.3955464281926707,
+    "bereich": [
+     0.3767544283526483,
+     0.4163904445512816
+    ],
+    "seeds": [
+     0.39432437761556005,
+     0.39676847876978133
+    ],
+    "spanne": [
+     0.39432437761556005,
+     0.39676847876978133
+    ]
+   },
+   "ade_k20": {
+    "wert": 0.2583307738040853,
+    "bereich": [
+     0.24530124677272633,
+     0.2725917902029441
+    ],
+    "seeds": [
+     0.2572418912500661,
+     0.2594196563581045
+    ],
+    "spanne": [
+     0.2572418912500661,
+     0.2594196563581045
+    ]
+   },
+   "streuung": {
+    "wert": 0.1638775572738876,
+    "bereich": [
+     0.15543241856667275,
+     0.1736613394543489
+    ],
+    "seeds": [
+     0.16315933022754617,
+     0.16459578432022898
+    ],
+    "spanne": [
+     0.16315933022754617,
+     0.16459578432022898
+    ]
+   },
+   "kontakt": {
+    "wert": 38.71276806989674,
+    "bereich": [
+     34.569139091573426,
+     42.45627723948546
+    ],
+    "seeds": [
+     38.71227164416203,
+     38.713264495631456
+    ],
+    "spanne": [
+     38.71227164416203,
+     38.713264495631456
+    ]
+   },
+   "wand": {
+    "wert": 0.8109114376489277,
+    "bereich": [
+     0.5287974992906301,
+     1.220740127567856
+    ],
+    "seeds": [
+     0.6642176330420969,
+     0.9576052422557585
+    ],
+    "spanne": [
+     0.6642176330420969,
+     0.9576052422557585
+    ]
+   },
+   "tempo_direkt": {
+    "wert": 0.9893681274021346,
+    "bereich": [
+     0.9591706432388739,
+     1.0182966105382218
+    ],
+    "seeds": [
+     0.9930952907341909,
+     0.9856409640700784
+    ],
+    "spanne": [
+     0.9856409640700784,
+     0.9930952907341909
+    ]
+   }
+  },
+  "original_student": {
+   "es_k1": {
+    "wert": 0.2901169925240628,
+    "bereich": [
+     0.2698270669351975,
+     0.3115038900106174
+    ]
+   },
+   "ade_k1": {
+    "wert": 0.5743711114758712,
+    "bereich": [
+     0.5418060127712673,
+     0.6095969263141193
+    ]
+   },
+   "ade_k20": {
+    "wert": 0.17735937650676453,
+    "bereich": [
+     0.1658010011827463,
+     0.1882865518360671
+    ]
+   },
+   "streuung": {
+    "wert": 0.5685082379036167,
+    "bereich": [
+     0.5365253614140625,
+     0.6013984913256919
+    ]
+   },
+   "kontakt": {
+    "wert": 53.006850675139,
+    "bereich": [
+     46.510955105493615,
+     58.7204049631673
+    ]
+   },
+   "wand": {
+    "wert": 1.7240865766481335,
+    "bereich": [
+     1.1852931580083825,
+     2.334336400425366
+    ]
+   },
+   "tempo_direkt": {
+    "wert": 0.9865974433885409,
+    "bereich": [
+     0.9532926295260834,
+     1.013960119603044
+    ]
+   }
+  },
+  "student": {
+   "es_k1": {
+    "wert": 0.348202405913272,
+    "bereich": [
+     0.33253619392994344,
+     0.3674285652067846
+    ]
+   },
+   "ade_k1": {
+    "wert": 0.36731779229488054,
+    "bereich": [
+     0.35029157018549745,
+     0.3877113411671364
+    ]
+   },
+   "ade_k20": {
+    "wert": 0.3264380207661069,
+    "bereich": [
+     0.3121232883314341,
+     0.34495288991070094
+    ]
+   },
+   "streuung": {
+    "wert": 0.03823077276321698,
+    "bereich": [
+     0.03531713644844182,
+     0.041602148952283466
+    ]
+   },
+   "kontakt": {
+    "wert": 34.17940826052423,
+    "bereich": [
+     30.06862293758368,
+     38.189278392581755
+    ]
+   },
+   "wand": {
+    "wert": 0.4160047656870532,
+    "bereich": [
+     0.19644316516821098,
+     0.7393341694314663
+    ]
+   },
+   "tempo_direkt": {
+    "wert": 0.9847706387754709,
+    "bereich": [
+     0.9585331650692965,
+     1.0113206816414064
+    ]
+   }
+  },
+  "solo_teacher_offen": {
+   "es_k1": {
+    "wert": 0.3219807378797938,
+    "bereich": [
+     0.30003122791662357,
+     0.3481450695745222
+    ]
+   },
+   "ade_k1": {
+    "wert": 0.6749514101052062,
+    "bereich": [
+     0.6477726427560757,
+     0.7054984443906968
+    ]
+   },
+   "ade_k20": {
+    "wert": 0.18723051753442518,
+    "bereich": [
+     0.17629075236391614,
+     0.20014149447597748
+    ]
+   },
+   "streuung": {
+    "wert": 0.7059413444508249,
+    "bereich": [
+     0.6927678704950251,
+     0.720697768118182
+    ]
+   },
+   "kontakt": {
+    "wert": 58.1150714853058,
+    "bereich": [
+     52.1716728966502,
+     62.73964795329788
+    ]
+   },
+   "wand": {
+    "wert": 15.267573471008737,
+    "bereich": [
+     12.780778030996965,
+     18.20746720411995
+    ]
+   },
+   "tempo_direkt": {
+    "wert": 0.976361844323268,
+    "bereich": [
+     0.9487406976344458,
+     0.9997184725179048
+    ]
+   }
+  },
+  "solo_student_offen": {
+   "es_k1": {
+    "wert": 0.32440932931700633,
+    "bereich": [
+     0.3015821253199075,
+     0.35207180844332514
+    ]
+   },
+   "ade_k1": {
+    "wert": 0.6764038264829658,
+    "bereich": [
+     0.6477920433238405,
+     0.7088325370127486
+    ]
+   },
+   "ade_k20": {
+    "wert": 0.18782513329205922,
+    "bereich": [
+     0.17649521221600073,
+     0.20099572617206693
+    ]
+   },
+   "streuung": {
+    "wert": 0.7039889943319194,
+    "bereich": [
+     0.6907332442662548,
+     0.719078130633997
+    ]
+   },
+   "kontakt": {
+    "wert": 57.493546465448766,
+    "bereich": [
+     51.532614792267175,
+     62.12066932420524
+    ]
+   },
+   "wand": {
+    "wert": 15.428911834789515,
+    "bereich": [
+     12.938062227515072,
+     18.368815514064075
+    ]
+   },
+   "tempo_direkt": {
+    "wert": 0.9655848610450164,
+    "bereich": [
+     0.938110034910916,
+     0.9884089570619691
+    ]
+   }
+  },
+  "solo_welten": {
+   "es_k1": {
+    "wert": 0.48145563768421185,
+    "bereich": [
+     0.4261426743877546,
+     0.549757400934487
+    ]
+   },
+   "ade_k1": {
+    "wert": 0.6009021103832608,
+    "bereich": [
+     0.5443042226763396,
+     0.6714601604246412
+    ]
+   },
+   "ade_k20": {
+    "wert": 0.4015099255181701,
+    "bereich": [
+     0.3538340249108235,
+     0.4611524365334919
+    ]
+   },
+   "streuung": {
+    "wert": 0.23889294539809794,
+    "bereich": [
+     0.23357644734052668,
+     0.24463450980453832
+    ]
+   },
+   "kontakt": {
+    "wert": 59.29209690230341,
+    "bereich": [
+     54.191874214491996,
+     63.49038290048778
+    ]
+   },
+   "wand": {
+    "wert": 7.360504368546465,
+    "bereich": [
+     5.8305872414528235,
+     9.073141498743267
+    ]
+   },
+   "tempo_direkt": {
+    "wert": 0.7762485225379858,
+    "bereich": [
+     0.7413791087412563,
+     0.8014052450294107
+    ]
+   }
+  },
+  "ego_alt_k20": {
+   "es_k1": {
+    "wert": 0.30727000041099933,
+    "bereich": [
+     0.2861149728919949,
+     0.33334038483149225
+    ]
+   },
+   "ade_k1": {
+    "wert": 0.4942063902537662,
+    "bereich": [
+     0.4723985535292473,
+     0.5216020082578675
+    ]
+   },
+   "ade_k20": {
+    "wert": 0.2289144148624031,
+    "bereich": [
+     0.21314168991677393,
+     0.24846228857997726
+    ]
+   },
+   "streuung": {
+    "wert": 0.37387277968553345,
+    "bereich": [
+     0.366817814418183,
+     0.38130446408180074
+    ]
+   },
+   "kontakt": {
+    "wert": 63.47895154884829,
+    "bereich": [
+     57.92056537660185,
+     67.56681014946503
+    ]
+   },
+   "wand": {
+    "wert": 1.4227561556791104,
+    "bereich": [
+     1.1874601398643072,
+     1.70697176161187
+    ]
+   },
+   "tempo_direkt": {
+    "wert": 0.9429832010582444,
+    "bereich": [
+     0.9179764445450881,
+     0.9697128971470628
+    ]
+   }
+  },
+  "ego_a_k20": {
+   "es_k1": {
+    "wert": 0.2781847584695829,
+    "bereich": [
+     0.26211507866592376,
+     0.2950662408936771
+    ]
+   },
+   "ade_k1": {
+    "wert": 0.4894127682304657,
+    "bereich": [
+     0.47110257490950697,
+     0.5097286852562266
+    ]
+   },
+   "ade_k20": {
+    "wert": 0.20516705555202197,
+    "bereich": [
+     0.19363959030182248,
+     0.2187499679089816
+    ]
+   },
+   "streuung": {
+    "wert": 0.4224560195217656,
+    "bereich": [
+     0.41275114158446485,
+     0.43118973120887
+    ]
+   },
+   "kontakt": {
+    "wert": 66.18397537728356,
+    "bereich": [
+     60.68763081031678,
+     70.16174405645631
+    ]
+   },
+   "wand": {
+    "wert": 1.81890389197776,
+    "bereich": [
+     1.4451729599639889,
+     2.272161990128706
+    ]
+   },
+   "tempo_direkt": {
+    "wert": 1.0017916452384545,
+    "bereich": [
+     0.9800993949730511,
+     1.0270633732238708
+    ]
+   }
+  },
+  "ego_voraus_k20": {
+   "es_k1": {
+    "wert": 0.27734937439848345,
+    "bereich": [
+     0.26019658016074587,
+     0.296769472281174
+    ]
+   },
+   "ade_k1": {
+    "wert": 0.45893058000922843,
+    "bereich": [
+     0.4375724327838172,
+     0.484187863435072
+    ]
+   },
+   "ade_k20": {
+    "wert": 0.2084534472650519,
+    "bereich": [
+     0.19515054245610816,
+     0.22374395932627553
+    ]
+   },
+   "streuung": {
+    "wert": 0.3631624112214902,
+    "bereich": [
+     0.34912155850429416,
+     0.3789474872168345
+    ]
+   },
+   "kontakt": {
+    "wert": 14.015091342335186,
+    "bereich": [
+     12.159373765029036,
+     16.060195064936988
+    ]
+   },
+   "wand": {
+    "wert": 3.375198570293884,
+    "bereich": [
+     2.667250935365741,
+     4.088032724395534
+    ]
+   },
+   "tempo_direkt": {
+    "wert": 0.9822168206901203,
+    "bereich": [
+     0.9562719142464227,
+     1.0098987071993148
+    ]
+   }
+  },
+  "solo_welt": {
+   "es_k1": {
+    "wert": 0.5899618928656544,
+    "bereich": [
+     0.5297616053014915,
+     0.6641030098693818
+    ]
+   },
+   "ade_k1": {
+    "wert": 0.5899618928656544,
+    "bereich": [
+     0.5297616053014915,
+     0.6641030098693818
+    ]
+   },
+   "ade_k20": null,
+   "streuung": null,
+   "kontakt": {
+    "wert": 51.34034948371723,
+    "bereich": [
+     46.153923603611,
+     57.22900065375326
+    ]
+   },
+   "wand": {
+    "wert": 6.771247021445592,
+    "bereich": [
+     5.136808900774133,
+     8.497798064035656
+    ]
+   },
+   "tempo_direkt": {
+    "wert": 0.7568118720151435,
+    "bereich": [
+     0.7210885133155395,
+     0.7837568449724949
+    ]
+   }
+  },
+  "ego_alt_k1": {
+   "es_k1": {
+    "wert": 0.4302577591579588,
+    "bereich": [
+     0.405995187984505,
+     0.4603294371294811
+    ]
+   },
+   "ade_k1": {
+    "wert": 0.4302577591579588,
+    "bereich": [
+     0.405995187984505,
+     0.4603294371294811
+    ]
+   },
+   "ade_k20": null,
+   "streuung": null,
+   "kontakt": {
+    "wert": 47.92494042891183,
+    "bereich": [
+     42.087949529421216,
+     54.44298410942818
+    ]
+   },
+   "wand": {
+    "wert": 0.3177124702144559,
+    "bereich": [
+     0.13684143082205089,
+     0.5731543525225244
+    ]
+   },
+   "tempo_direkt": {
+    "wert": 0.9554848656864775,
+    "bereich": [
+     0.9325433913243588,
+     0.977945651966624
+    ]
+   }
+  },
+  "ego_a_k1": {
+   "es_k1": {
+    "wert": 0.405545177689374,
+    "bereich": [
+     0.3837634443931648,
+     0.42653479456932897
+    ]
+   },
+   "ade_k1": {
+    "wert": 0.405545177689374,
+    "bereich": [
+     0.3837634443931648,
+     0.42653479456932897
+    ]
+   },
+   "ade_k20": null,
+   "streuung": null,
+   "kontakt": {
+    "wert": 48.07386814932486,
+    "bereich": [
+     42.673676946798906,
+     54.399228428635105
+    ]
+   },
+   "wand": {
+    "wert": 0.4368546465448769,
+    "bereich": [
+     0.19508919117969523,
+     0.7952483648261094
+    ]
+   },
+   "tempo_direkt": {
+    "wert": 1.0138309781138333,
+    "bereich": [
+     0.9939788366683175,
+     1.0360769629757696
+    ]
+   }
+  },
+  "ego_voraus_k1": {
+   "es_k1": {
+    "wert": 0.39823698184827994,
+    "bereich": [
+     0.3780874865324334,
+     0.4204840179121865
+    ]
+   },
+   "ade_k1": {
+    "wert": 0.39823698184827994,
+    "bereich": [
+     0.3780874865324334,
+     0.4204840179121865
+    ]
+   },
+   "ade_k20": null,
+   "streuung": null,
+   "kontakt": {
+    "wert": 11.358220810166799,
+    "bereich": [
+     9.373060765790704,
+     13.794703385010259
+    ]
+   },
+   "wand": {
+    "wert": 0.8737092930897538,
+    "bereich": [
+     0.5582776988801332,
+     1.3216083104404837
+    ]
+   },
+   "tempo_direkt": {
+    "wert": 0.9923520188925326,
+    "bereich": [
+     0.9760172248047205,
+     1.0145039585497533
+    ]
+   }
+  },
+  "agent": {
+   "es_k1": {
+    "wert": 0.31016393203729936,
+    "bereich": [
+     0.29024168818407103,
+     0.3359497056748114
+    ],
+    "seeds": [
+     0.31265295329973447,
+     0.30743472688040613,
+     0.31466583498902295,
+     0.3067469715038677,
+     0.3093191735134656
+    ],
+    "spanne": [
+     0.3067469715038677,
+     0.31466583498902295
+    ]
+   },
+   "ade_k1": {
+    "wert": 0.31016393203729936,
+    "bereich": [
+     0.29024168818407103,
+     0.3359497056748114
+    ],
+    "seeds": [
+     0.31265295329973447,
+     0.30743472688040613,
+     0.31466583498902295,
+     0.3067469715038677,
+     0.3093191735134656
+    ],
+    "spanne": [
+     0.3067469715038677,
+     0.31466583498902295
+    ]
+   },
+   "ade_k20": null,
+   "streuung": null,
+   "kontakt": {
+    "wert": 17.484114376489277,
+    "bereich": [
+     14.659065898421318,
+     20.653651824209227
+    ],
+    "seeds": [
+     18.87410643367752,
+     14.962271644162033,
+     20.522239872915012,
+     14.386417791898332,
+     18.675536139793486
+    ],
+    "spanne": [
+     14.386417791898332,
+     20.522239872915012
+    ]
+   },
+   "wand": {
+    "wert": 0.041699761715647335,
+    "bereich": [
+     0.011488542239555569,
+     0.07793064556617413
+    ],
+    "seeds": [
+     0.03971405877680699,
+     0.049642573471008734,
+     0.03971405877680699,
+     0.029785544082605243,
+     0.049642573471008734
+    ],
+    "spanne": [
+     0.029785544082605243,
+     0.049642573471008734
+    ]
+   },
+   "tempo_direkt": {
+    "wert": 0.9681379998367741,
+    "bereich": [
+     0.9567108888721078,
+     0.9801415476891212
+    ],
+    "seeds": [
+     0.9675550841633179,
+     0.9715214144909086,
+     0.9706863613490541,
+     0.9624060390402327,
+     0.9685211001403575
+    ],
+    "spanne": [
+     0.9624060390402327,
+     0.9715214144909086
+    ]
+   }
+  },
+  "echt": {
+   "es_k1": null,
+   "ade_k1": null,
+   "ade_k20": null,
+   "streuung": null,
+   "kontakt": {
+    "wert": 3.822478157267673,
+    "bereich": [
+     2.335501928172001,
+     5.2170637683723555
+    ]
+   },
+   "wand": {
+    "wert": 0.0,
+    "bereich": [
+     0.0,
+     0.0
+    ]
+   },
+   "tempo_direkt": null
+  }
+ },
+ "vergleiche": [
+  {
+   "rolle": "haupt",
+   "titel": "MoFlow gegen MoFlow-Original",
+   "a": "teacher",
+   "b": "original_teacher",
+   "mass": "es_k1",
+   "einheit": "cm",
+   "name": "MoFlow Teacher D1 (Seeds 42, 43) − MoFlow-Original, Teacher",
+   "wert": 2.711957630959716,
+   "bereich": [
+    1.590554098274599,
+    3.697431993797465
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    2.971884498553856,
+    2.64963149382611
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "MoFlow gegen MoFlow-Original",
+   "a": "teacher",
+   "b": "original_teacher",
+   "mass": "ade_k1",
+   "einheit": "cm",
+   "name": "MoFlow Teacher D1 (Seeds 42, 43) − MoFlow-Original, Teacher",
+   "wert": -18.638919047617197,
+   "bereich": [
+    -20.606854105285795,
+    -17.0322488296515
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -21.101809546652145,
+    -18.04835889349115
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "MoFlow gegen MoFlow-Original",
+   "a": "teacher",
+   "b": "original_teacher",
+   "mass": "ade_k20",
+   "einheit": "cm",
+   "name": "MoFlow Teacher D1 (Seeds 42, 43) − MoFlow-Original, Teacher",
+   "wert": 8.326395746206572,
+   "bereich": [
+    7.665942119898153,
+    9.037994418982084
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    9.510039643946753,
+    8.042577637787328
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "MoFlow gegen MoFlow-Original",
+   "a": "teacher",
+   "b": "original_teacher",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "MoFlow Teacher D1 (Seeds 42, 43) − MoFlow-Original, Teacher",
+   "wert": -14.838165210484519,
+   "bereich": [
+    -18.285649019097093,
+    -11.046103532884961
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -13.335472279260777,
+    -15.198485967503693
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "MoFlow gegen MoFlow-Original",
+   "a": "teacher",
+   "b": "original_teacher",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "MoFlow Teacher D1 (Seeds 42, 43) − MoFlow-Original, Teacher",
+   "wert": -1.1638701350277998,
+   "bereich": [
+    -1.7737802414238735,
+    -0.5128431363435636
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -1.4027207392197125,
+    -1.1065977351058591
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "MoFlow gegen MoFlow-Original",
+   "a": "student",
+   "b": "original_student",
+   "mass": "es_k1",
+   "einheit": "cm",
+   "name": "MoFlow Student (aus D1) − MoFlow-Original, Student",
+   "wert": 5.80854133892092,
+   "bereich": [
+    4.056511352666625,
+    7.2239131881453105
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    5.168256918102254,
+    5.962070887389021
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "MoFlow gegen MoFlow-Original",
+   "a": "student",
+   "b": "original_student",
+   "mass": "ade_k1",
+   "einheit": "cm",
+   "name": "MoFlow Student (aus D1) − MoFlow-Original, Student",
+   "wert": -20.705331918099063,
+   "bereich": [
+    -23.328227826280045,
+    -18.481126820922274
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -23.602271974545726,
+    -20.010693903579334
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "MoFlow gegen MoFlow-Original",
+   "a": "student",
+   "b": "original_student",
+   "mass": "ade_k20",
+   "einheit": "cm",
+   "name": "MoFlow Student (aus D1) − MoFlow-Original, Student",
+   "wert": 14.907864425934235,
+   "bereich": [
+    13.694738730679356,
+    16.113897673981278
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    15.06870011579115,
+    14.869298704141857
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "MoFlow gegen MoFlow-Original",
+   "a": "student",
+   "b": "original_student",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "MoFlow Student (aus D1) − MoFlow-Original, Student",
+   "wert": -18.827442414614772,
+   "bereich": [
+    -22.318365854020655,
+    -14.555166008384115
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -12.951745379876797,
+    -20.236336779911376
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "MoFlow gegen MoFlow-Original",
+   "a": "student",
+   "b": "original_student",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "MoFlow Student (aus D1) − MoFlow-Original, Student",
+   "wert": -1.3080818109610803,
+   "bereich": [
+    -1.904978536246957,
+    -0.6982816069452799
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -1.2962012320328542,
+    -1.310930576070901
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Ego-MoFlow gegen Solo-MoFlow",
+   "a": "ego_voraus_k20",
+   "b": "solo_welten",
+   "mass": "es_k1",
+   "einheit": "cm",
+   "name": "Ego-MoFlow (20 Welten) − Solo-MoFlow (20 Welten)",
+   "wert": -20.41062632857284,
+   "bereich": [
+    -26.000232648750895,
+    -15.440991537185504
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -35.0354135238032,
+    -16.903845745570784
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Ego-MoFlow gegen Solo-MoFlow",
+   "a": "ego_voraus_k20",
+   "b": "solo_welten",
+   "mass": "ade_k1",
+   "einheit": "cm",
+   "name": "Ego-MoFlow (20 Welten) − Solo-MoFlow (20 Welten)",
+   "wert": -14.197153037403238,
+   "bereich": [
+    -19.372791616893622,
+    -9.763799438922003
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -27.49578100588993,
+    -11.008363366968482
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Ego-MoFlow gegen Solo-MoFlow",
+   "a": "ego_voraus_k20",
+   "b": "solo_welten",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "Ego-MoFlow (20 Welten) − Solo-MoFlow (20 Welten)",
+   "wert": -45.27700555996823,
+   "bereich": [
+    -48.13285367373676,
+    -41.312074153985925
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -35.133470225872685,
+    -47.70925652387986
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Ego-MoFlow gegen Solo-MoFlow",
+   "a": "ego_voraus_k20",
+   "b": "solo_welten",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "Ego-MoFlow (20 Welten) − Solo-MoFlow (20 Welten)",
+   "wert": -3.9853057982525812,
+   "bereich": [
+    -5.277924615927108,
+    -2.804209552897496
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -5.836755646817249,
+    -3.5413589364844906
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Ego-MoFlow gegen Solo-MoFlow",
+   "a": "ego_voraus_k1",
+   "b": "solo_welt",
+   "mass": "ade_k1",
+   "einheit": "cm",
+   "name": "Ego-MoFlow (eine Welt) − Solo-MoFlow (eine Welt)",
+   "wert": -19.172491101737442,
+   "bereich": [
+    -25.287331965394397,
+    -13.624148772262075
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -34.29626040524006,
+    -15.54606291325602
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Ego-MoFlow gegen Solo-MoFlow",
+   "a": "ego_voraus_k1",
+   "b": "solo_welt",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "Ego-MoFlow (eine Welt) − Solo-MoFlow (eine Welt)",
+   "wert": -39.982128673550434,
+   "bereich": [
+    -43.70083792258261,
+    -36.3034780266533
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -34.18891170431212,
+    -41.371245691777446
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Ego-MoFlow gegen Solo-MoFlow",
+   "a": "ego_voraus_k1",
+   "b": "solo_welt",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "Ego-MoFlow (eine Welt) − Solo-MoFlow (eine Welt)",
+   "wert": -5.897537728355838,
+   "bereich": [
+    -7.60847545704021,
+    -4.291105990293315
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -6.468172484599589,
+    -5.760709010339734
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Stufe 1: Ego-MoFlow vor CAT-K gegen Solo-MoFlow",
+   "a": "ego_alt_k20",
+   "b": "solo_welten",
+   "mass": "es_k1",
+   "einheit": "cm",
+   "name": "vor CAT-K (20 Welten) − Solo-MoFlow (20 Welten)",
+   "wert": -17.418563727321253,
+   "bereich": [
+    -22.6311632628834,
+    -12.570636055514726
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -30.95209891163005,
+    -14.173447215869551
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Stufe 1: Ego-MoFlow vor CAT-K gegen Solo-MoFlow",
+   "a": "ego_alt_k20",
+   "b": "solo_welten",
+   "mass": "ade_k1",
+   "einheit": "cm",
+   "name": "vor CAT-K (20 Welten) − Solo-MoFlow (20 Welten)",
+   "wert": -10.669572012949457,
+   "bereich": [
+    -15.733297848829471,
+    -5.960949935972297
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -23.507376095802147,
+    -7.591280241236392
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Stufe 1: Ego-MoFlow vor CAT-K gegen Solo-MoFlow",
+   "a": "ego_alt_k20",
+   "b": "solo_welten",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "vor CAT-K (20 Welten) − Solo-MoFlow (20 Welten)",
+   "wert": 4.18685464654488,
+   "bereich": [
+    1.9819288854747212,
+    6.373526119290815
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    7.020020533880903,
+    3.507508616445108
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Stufe 1: Ego-MoFlow vor CAT-K gegen Solo-MoFlow",
+   "a": "ego_alt_k20",
+   "b": "solo_welten",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "vor CAT-K (20 Welten) − Solo-MoFlow (20 Welten)",
+   "wert": -5.937748212867355,
+   "bereich": [
+    -7.489239123232745,
+    -4.545570342279322
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -8.241786447638605,
+    -5.385278188084688
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Stufe 3: mit gegen ohne Vorausschau, beide nach CAT-K",
+   "a": "ego_voraus_k20",
+   "b": "ego_a_k20",
+   "mass": "es_k1",
+   "einheit": "cm",
+   "name": "Ego-MoFlow (20 Welten) − CAT-K A ohne Vorausschau (20 Welten)",
+   "wert": -0.08353840710994542,
+   "bereich": [
+    -0.42883230370824876,
+    0.40282152318036674
+   ],
+   "ohne_null": false,
+   "aufnahmen": [
+    0.5775472176503982,
+    -0.24205573810861525
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Stufe 3: mit gegen ohne Vorausschau, beide nach CAT-K",
+   "a": "ego_voraus_k20",
+   "b": "ego_a_k20",
+   "mass": "ade_k1",
+   "einheit": "cm",
+   "name": "Ego-MoFlow (20 Welten) − CAT-K A ohne Vorausschau (20 Welten)",
+   "wert": -3.048218822123727,
+   "bereich": [
+    -3.592735342586462,
+    -2.2450547366588385
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -1.0455749408309511,
+    -3.5284194967616367
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Stufe 3: mit gegen ohne Vorausschau, beide nach CAT-K",
+   "a": "ego_voraus_k20",
+   "b": "ego_a_k20",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "Ego-MoFlow (20 Welten) − CAT-K A ohne Vorausschau (20 Welten)",
+   "wert": -52.16888403494838,
+   "bereich": [
+    -55.06134820926336,
+    -48.11602650319551
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -42.979979466119104,
+    -54.37223042836041
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Stufe 3: mit gegen ohne Vorausschau, beide nach CAT-K",
+   "a": "ego_voraus_k20",
+   "b": "ego_a_k20",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "Ego-MoFlow (20 Welten) − CAT-K A ohne Vorausschau (20 Welten)",
+   "wert": 1.5562946783161238,
+   "bereich": [
+    1.145886649065656,
+    1.9515895080283903
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    1.7428131416837784,
+    1.5115706548498278
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Open-Loop: ganze Szene gegen einzelne Person",
+   "a": "original_student",
+   "b": "solo_student_offen",
+   "mass": "es_k1",
+   "einheit": "cm",
+   "name": "MoFlow-Original, Student − Solo-MoFlow, Student im Open-Loop",
+   "wert": -3.4292336792943523,
+   "bereich": [
+    -4.90921187091703,
+    -2.13668180318479
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -5.843283501453694,
+    -2.8503847066741694
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Open-Loop: ganze Szene gegen einzelne Person",
+   "a": "original_student",
+   "b": "solo_student_offen",
+   "mass": "ade_k1",
+   "einheit": "cm",
+   "name": "MoFlow-Original, Student − Solo-MoFlow, Student im Open-Loop",
+   "wert": -10.203271500709466,
+   "bereich": [
+    -11.111054062665444,
+    -9.298575878597035
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -12.187165786833464,
+    -9.727566666961396
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Open-Loop: ganze Szene gegen einzelne Person",
+   "a": "original_student",
+   "b": "solo_student_offen",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "MoFlow-Original, Student − Solo-MoFlow, Student im Open-Loop",
+   "wert": -4.486695790309767,
+   "bereich": [
+    -8.312186076415024,
+    -0.33607627072285456
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    4.045174537987677,
+    -6.532496307237814
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Open-Loop: ganze Szene gegen einzelne Person",
+   "a": "original_student",
+   "b": "solo_student_offen",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "MoFlow-Original, Student − Solo-MoFlow, Student im Open-Loop",
+   "wert": -13.704825258141382,
+   "bereich": [
+    -16.211851785800853,
+    -11.620563391913322
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -20.936858316221766,
+    -11.97070408665682
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Agenten-Policy gegen Solo-MoFlow",
+   "a": "agent",
+   "b": "solo_welt",
+   "mass": "ade_k1",
+   "einheit": "cm",
+   "name": "Agenten-Policy 6 m (Seeds 42–46) − Solo-MoFlow (eine Welt)",
+   "wert": -27.979796082835502,
+   "bereich": [
+    -33.136726182625,
+    -23.788844958384352
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -38.73587696849383,
+    -25.40066688967174
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Agenten-Policy gegen Solo-MoFlow",
+   "a": "agent",
+   "b": "solo_welt",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "Agenten-Policy 6 m (Seeds 42–46) − Solo-MoFlow (eine Welt)",
+   "wert": -33.85623510722796,
+   "bereich": [
+    -37.8131457788851,
+    -29.993056318122314
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -22.618069815195074,
+    -36.55096011816839
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Agenten-Policy gegen Solo-MoFlow",
+   "a": "agent",
+   "b": "solo_welt",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "Agenten-Policy 6 m (Seeds 42–46) − Solo-MoFlow (eine Welt)",
+   "wert": -6.729547259729944,
+   "bereich": [
+    -8.482427956222024,
+    -5.083095324082116
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -8.562628336755646,
+    -6.290004923682915
+   ]
+  }
+ ],
+ "fehlen": [],
+ "checkpoints": {
+  "scene_teacher": {
+   "pfad": "outputs/moflow_baseline/bi2009_20261226/scene_seed42/teacher/seed42_FM_S10_log_m-0.5_s1.5_dire_drop_emb_m0.5_k20.0_IS_TN_NN_A_REG_S_bi2009_min_max_LR0.0001_WD0.01_CLS_1.0_BS1_EP150/models/checkpoint_best.pt",
+   "sha256": "8359178f4983979df3f51018d7eafc5f7b08d732a9f51a6e6a75ebffb3398160",
+   "epoche": 41.0,
+   "epochen": 150.0,
+   "minade_trainer_m": 0.17506816701163153,
+   "wie_trainiert": true
+  },
+  "scene_student": {
+   "pfad": "outputs/moflow_baseline/bi2009_20261226/scene_seed42/student/seed42_IMLE_gen_set_M_20_load_enc_GT_0.00_Chamfer_1.00_REG_S_bi2009_min_max_LR0.0001_WD0.01_BS1_EP50/models/checkpoint_best.pt",
+   "sha256": "f4dd23955af8f2a6d76fb28c6ffba4ae5990081510a9dd312101921a5dfb33e2",
+   "epoche": 50.0,
+   "epochen": 50.0,
+   "minade_trainer_m": 0.17596846115290882,
+   "wie_trainiert": true
+  },
+  "solo_teacher": {
+   "pfad": "outputs/moflow_baseline/bi2009_20261226/solo_seed42/teacher/seed42_FM_S10_log_m-0.5_s1.5_dire_drop_emb_m0.5_k20.0_IS_TN_NN_A_REG_S_bi2009_rot_6_min_max_LR0.0001_WD0.01_CLS_1.0_BS32_EP150/models/checkpoint_best.pt",
+   "sha256": "a1a9840fd35163cb4fb84f94273d7892f244275531c12cb08bae8ecf04656150",
+   "epoche": 108.0,
+   "epochen": 150.0,
+   "minade_trainer_m": 0.18714650064067673,
+   "wie_trainiert": true
+  },
+  "solo_student": {
+   "pfad": "outputs/moflow_baseline/bi2009_20261226/solo_seed42/student/seed42_IMLE_gen_set_M_20_load_enc_GT_0.00_Chamfer_1.00_REG_S_bi2009_rot_6_min_max_LR0.0001_WD0.01_BS24_EP50/models/checkpoint_best.pt",
+   "sha256": "7d5b1261f49cfd8b38dcc1f2bd2a8737bff4a38687f6c75c27aa3dd25bbf9c1b",
+   "epoche": 45.0,
+   "epochen": 50.0,
+   "minade_trainer_m": 0.18764222404424685,
+   "wie_trainiert": true
+  }
+ },
+ "abweichung_endtabelle": 0.0,
+ "laeufe": {
+  "ego_medoid": "8340f3cbef21b3fe",
+  "ego_medoid_alt": "43abc9390ae1d1cb",
+  "ego_voraus": "c7711578be13c607",
+  "ego_voraus_welten": "4ae7492e65759386",
+  "ego_welten": "b8f7010262cc58ae",
+  "schnell": "83a2bd202bf6ac0a",
+  "spdiff": "720f66f06b9a1863",
+  "vergleich": "c2005179605f1d06",
+  "baselines": "ff33555f2d6f9989"
+ }
+}

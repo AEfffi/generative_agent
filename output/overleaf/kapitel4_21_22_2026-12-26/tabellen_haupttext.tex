@@ -1,0 +1,117 @@
+% Überschriften und Tabellen für 4.2.1 und 4.2.2, der Text dazu fehlt noch (26.12.2026). Erzeugt mit tabellen.py aus den Ergebnisdateien, nachgerechnet mit pruefe_tabellen.py.
+
+\subsection{Vorhersagegenauigkeit und Streuung}
+\label{sec:vergleich_genauigkeit}
+
+% ---------- 4.2.1, Testsatz
+\begin{table}[htb]
+  \centering
+  \caption[Genauigkeit und Streuung (Testsatz)]{Vorhersagegenauigkeit und Streuung auf dem Testsatz ($18\,349$ Personenfenster). Alle Werte außer der relativen Streuung $Q_S$ stehen in Metern, in Klammern steht der $95$-\%-Bereich. Bei $K=1$ ist der Energy Score gleich dem ADE.}
+  \label{tab:endtabelle}
+  \small
+  \setlength{\tabcolsep}{3.7pt}
+  \begin{tabular}{@{}lrrrrrrr@{\hspace{3pt}}l@{}}
+    \toprule
+    & $\overline{\mathrm{ADE}}$ & $\overline{\mathrm{FDE}}$ & minADE & minFDE & $S$ & $Q_S$ & \multicolumn{2}{c@{}}{Energy Score} \\
+    \midrule
+    \multicolumn{9}{@{}l}{Eine Welt ($K=1$)} \\
+    \enspace konstante Geschwindigkeit & $0{,}617$ & $1{,}237$ & -- & -- & -- & -- & $0{,}617$ & {\footnotesize$[0{,}596;\,0{,}642]$} \\
+    \enspace Social-GRU & $0{,}276$ & $0{,}509$ & -- & -- & -- & -- & $0{,}276$ & {\footnotesize$[0{,}262;\,0{,}294]$} \\
+    \enspace Agenten-Policy & $0{,}278$ & $0{,}548$ & -- & -- & -- & -- & $0{,}278$ & {\footnotesize$[0{,}264;\,0{,}298]$} \\
+    \enspace Ego-MoFlow & $0{,}383$ & $0{,}728$ & -- & -- & -- & -- & $0{,}383$ & {\footnotesize$[0{,}366;\,0{,}405]$} \\
+    \addlinespace
+    \multicolumn{9}{@{}l}{$20$ Welten ($K=20$)} \\
+    \enspace SPDiff & $0{,}351$ & $0{,}648$ & $0{,}178$ & $0{,}259$ & $0{,}247$ & $0{,}70$ & $0{,}227$ & {\footnotesize$[0{,}213;\,0{,}246]$} \\
+    \enspace MoFlow-Teacher & $0{,}357$ & $0{,}667$ & $0{,}228$ & $0{,}379$ & $0{,}160$ & $0{,}45$ & $0{,}277$ & {\footnotesize$[0{,}260;\,0{,}297]$} \\
+    \enspace MoFlow-Teacher D2a & $0{,}344$ & $0{,}639$ & $0{,}225$ & $0{,}375$ & $0{,}147$ & $0{,}43$ & $0{,}271$ & {\footnotesize$[0{,}254;\,0{,}292]$} \\
+    \enspace MoFlow-Student & $0{,}331$ & $0{,}621$ & $0{,}295$ & $0{,}533$ & $0{,}035$ & $0{,}11$ & $0{,}313$ & {\footnotesize$[0{,}295;\,0{,}337]$} \\
+    \enspace Ego-MoFlow & $0{,}437$ & $0{,}824$ & $0{,}206$ & $0{,}296$ & $0{,}330$ & $0{,}75$ & $0{,}272$ & {\footnotesize$[0{,}261;\,0{,}285]$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Bewegungsverhalten und Plausibilität}
+\label{sec:vergleich_verhalten}
+
+% ---------- 4.2.2, Testsatz
+\begin{table}[htb]
+  \centering
+  \caption[Verhalten (Testsatz)]{Verhalten auf dem Testsatz ($18\,349$ Personenfenster, beim Gehtempo $16\,995$), in Klammern steht der $95$-\%-Bereich. $^{\dagger}$\,Die Schrittwahl vermeidet Kontakte gezielt (\Cref{eq:ego_vorausschau_wahl}), der Kontaktanteil ist hier kein unabhängiges Prüfmaß.}
+  \label{tab:verhalten}
+  \small
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabular}{@{}lr@{\hspace{5pt}}lr@{\hspace{5pt}}lrr@{\hspace{3pt}}l@{}}
+    \toprule
+    & \multicolumn{2}{c}{Kontaktanteil} & \multicolumn{2}{c}{Wandanteil} & \multicolumn{3}{c@{}}{relatives Gehtempo} \\
+    & \multicolumn{2}{c}{in \%} & \multicolumn{2}{c}{in \%} & $\tilde\rho$ & \multicolumn{2}{c@{}}{$\tilde\rho^{\,\mathrm{dir}}$} \\
+    \midrule
+    beobachtete Bahnen & $8{,}3$ & {\footnotesize$[6{,}0;\,10{,}3]$} & $0$ & & $1{,}06$ & $1$ & \\
+    \addlinespace
+    \multicolumn{8}{@{}l}{Eine Welt ($K=1$)} \\
+    \enspace konstante Geschwindigkeit & $72{,}5$ & {\footnotesize$[66{,}7;\,76{,}1]$} & $20{,}02$ & {\footnotesize$[18{,}78;\,21{,}60]$} & $1{,}02$ & $0{,}98$ & {\footnotesize$[0{,}94;\,1{,}01]$} \\
+    \enspace Social-GRU & $39{,}6$ & {\footnotesize$[34{,}3;\,44{,}7]$} & $0{,}36$ & {\footnotesize$[0{,}11;\,0{,}75]$} & $1{,}02$ & $0{,}98$ & {\footnotesize$[0{,}97;\,0{,}98]$} \\
+    \enspace Agenten-Policy & $20{,}3$ & {\footnotesize$[17{,}1;\,23{,}3]$} & $0{,}05$ & {\footnotesize$[0{,}02;\,0{,}09]$} & $1{,}02$ & $0{,}97$ & {\footnotesize$[0{,}96;\,0{,}98]$} \\
+    \enspace Ego-MoFlow & $15{,}0$\rlap{$^{\dagger}$} & {\footnotesize$[12{,}7;\,17{,}0]$} & $0{,}72$ & {\footnotesize$[0{,}49;\,1{,}02]$} & $1{,}00$ & $0{,}95$ & {\footnotesize$[0{,}93;\,0{,}97]$} \\
+    \addlinespace
+    \multicolumn{8}{@{}l}{$20$ Welten ($K=20$)} \\
+    \enspace SPDiff & $59{,}1$ & {\footnotesize$[54{,}3;\,62{,}9]$} & $1{,}70$ & {\footnotesize$[1{,}34;\,2{,}11]$} & $1{,}04$ & $0{,}99$ & {\footnotesize$[0{,}98;\,1{,}00]$} \\
+    \enspace MoFlow-Teacher & $45{,}1$ & {\footnotesize$[39{,}7;\,49{,}1]$} & $0{,}50$ & {\footnotesize$[0{,}36;\,0{,}68]$} & $1{,}01$ & $0{,}96$ & {\footnotesize$[0{,}94;\,0{,}98]$} \\
+    \enspace MoFlow-Teacher D2a & $48{,}9$ & {\footnotesize$[44{,}4;\,52{,}3]$} & $0{,}54$ & {\footnotesize$[0{,}36;\,0{,}75]$} & $1{,}02$ & $0{,}97$ & {\footnotesize$[0{,}96;\,0{,}99]$} \\
+    \enspace MoFlow-Student & $38{,}4$ & {\footnotesize$[33{,}4;\,42{,}9]$} & $0{,}18$ & {\footnotesize$[0{,}09;\,0{,}29]$} & $1{,}00$ & $0{,}94$ & {\footnotesize$[0{,}92;\,0{,}96]$} \\
+    \enspace Ego-MoFlow & $18{,}8$\rlap{$^{\dagger}$} & {\footnotesize$[16{,}3;\,20{,}9]$} & $4{,}32$ & {\footnotesize$[3{,}45;\,5{,}06]$} & $1{,}00$ & $0{,}95$ & {\footnotesize$[0{,}93;\,0{,}98]$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ---------- 4.2.2, Bausteine von Ego-MoFlow, Testsatz
+\begin{table}[htb]
+  \centering
+  \caption[Bausteine von Ego-MoFlow (Testsatz)]{Ego-MoFlow mit und ohne Feinabstimmung nach CAT-K und Vorausschau auf dem Testsatz, in Klammern steht der $95$-\%-Bereich. $^{\dagger}$\,Wie in \Cref{tab:verhalten}.}
+  \label{tab:ego_bausteine}
+  \small
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{@{}llr@{\hspace{3pt}}lr@{\hspace{3pt}}lr@{\hspace{5pt}}lr@{\hspace{3pt}}l@{}}
+    \toprule
+    \multicolumn{2}{@{}l}{Ego-MoFlow} & \multicolumn{2}{c}{$\overline{\mathrm{ADE}}$} & \multicolumn{2}{c}{Energy Score} & \multicolumn{2}{c}{Kontaktanteil} & \multicolumn{2}{c@{}}{Wandanteil} \\
+    CAT-K & Vorausschau & \multicolumn{2}{c}{in m} & \multicolumn{2}{c}{in m} & \multicolumn{2}{c}{in \%} & \multicolumn{2}{c@{}}{in \%} \\
+    \midrule
+    \multicolumn{10}{@{}l}{Eine Welt ($K=1$)} \\
+    \quad ohne & ohne & $0{,}392$ & {\footnotesize$[0{,}366;\,0{,}422]$} & $0{,}392$ & {\footnotesize$[0{,}366;\,0{,}422]$} & $54{,}4$ & {\footnotesize$[49{,}0;\,59{,}2]$} & $0{,}24$ & {\footnotesize$[0{,}13;\,0{,}39]$} \\
+    \quad mit & ohne & $0{,}381$ & {\footnotesize$[0{,}362;\,0{,}406]$} & $0{,}381$ & {\footnotesize$[0{,}362;\,0{,}406]$} & $55{,}4$ & {\footnotesize$[50{,}4;\,59{,}8]$} & $0{,}25$ & {\footnotesize$[0{,}14;\,0{,}38]$} \\
+    \quad mit & mit & $0{,}383$ & {\footnotesize$[0{,}366;\,0{,}405]$} & $0{,}383$ & {\footnotesize$[0{,}366;\,0{,}405]$} & $15{,}0$\rlap{$^{\dagger}$} & {\footnotesize$[12{,}7;\,17{,}0]$} & $0{,}72$ & {\footnotesize$[0{,}49;\,1{,}02]$} \\
+    \addlinespace
+    \multicolumn{10}{@{}l}{$20$ Welten ($K=20$)} \\
+    \quad ohne & ohne & $0{,}457$ & {\footnotesize$[0{,}435;\,0{,}483]$} & $0{,}283$ & {\footnotesize$[0{,}265;\,0{,}305]$} & $69{,}0$ & {\footnotesize$[64{,}7;\,72{,}1]$} & $1{,}39$ & {\footnotesize$[1{,}17;\,1{,}55]$} \\
+    \quad mit & ohne & $0{,}466$ & {\footnotesize$[0{,}448;\,0{,}489]$} & $0{,}268$ & {\footnotesize$[0{,}256;\,0{,}285]$} & $71{,}9$ & {\footnotesize$[67{,}7;\,74{,}7]$} & $1{,}83$ & {\footnotesize$[1{,}50;\,2{,}12]$} \\
+    \quad mit & mit & $0{,}437$ & {\footnotesize$[0{,}419;\,0{,}459]$} & $0{,}272$ & {\footnotesize$[0{,}261;\,0{,}285]$} & $18{,}8$\rlap{$^{\dagger}$} & {\footnotesize$[16{,}3;\,20{,}9]$} & $4{,}32$ & {\footnotesize$[3{,}45;\,5{,}06]$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ---------- 4.2.2, MoFlow im Closed-Loop, nur Validierungssatz
+\begin{table}[htb]
+  \centering
+  \caption[MoFlow im Open-Loop und im Closed-Loop]{MoFlow im Open-Loop und im Closed-Loop auf jeder dritten Szene des Validierungssatzes ($3\,361$ Personenfenster). Beim Teacher steht in Klammern der Startwert des Trainingslaufs, bei den Differenzen (Closed-Loop $-$ Open-Loop) der $95$-\%-Bereich.}
+  \label{tab:closed_loop}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}l*{6}{w{r}{16mm}}@{}}
+    \toprule
+    & \multicolumn{2}{c}{MoFlow-Teacher ($42$)} & \multicolumn{2}{c}{MoFlow-Teacher ($43$)} & \multicolumn{2}{c@{}}{MoFlow-Student} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+    & Open & Closed& Open & Closed& Open & Closed \\
+    \midrule
+    $\overline{\mathrm{ADE}}$ in m & $0{,}394$ & $0{,}452$ & $0{,}396$ & $0{,}468$ & $0{,}368$ & $0{,}433$ \\
+    \quad Differenz & \multicolumn{2}{c}{$+0{,}058$ {\footnotesize$[0{,}040;\,0{,}076]$}} & \multicolumn{2}{c}{$+0{,}073$ {\footnotesize$[0{,}054;\,0{,}091]$}} & \multicolumn{2}{c}{$+0{,}065$ {\footnotesize$[0{,}050;\,0{,}080]$}} \\
+    \addlinespace
+    Kontaktanteil in \% & $38{,}4$ & $46{,}1$ & $38{,}6$ & $43{,}5$ & $34{,}4$ & $45{,}2$ \\
+    \quad Differenz & \multicolumn{2}{c}{$+7{,}7$ {\footnotesize$[2{,}2;\,13{,}0]$}} & \multicolumn{2}{c}{$+5{,}0$ {\footnotesize$[1{,}9;\,8{,}2]$}} & \multicolumn{2}{c}{$+10{,}7$ {\footnotesize$[4{,}9;\,16{,}6]$}} \\
+    \addlinespace
+    Wandanteil in \% & $0{,}58$ & $3{,}40$ & $0{,}93$ & $2{,}06$ & $0{,}45$ & $3{,}21$ \\
+    \quad Differenz & \multicolumn{2}{c}{$+2{,}83$ {\footnotesize$[1{,}39;\,4{,}35]$}} & \multicolumn{2}{c}{$+1{,}13$ {\footnotesize$[0{,}45;\,1{,}82]$}} & \multicolumn{2}{c}{$+2{,}77$ {\footnotesize$[0{,}96;\,4{,}73]$}} \\
+    \addlinespace
+    $\tilde\rho^{\,\mathrm{dir}}$ & $0{,}99$ & $0{,}94$ & $0{,}98$ & $0{,}89$ & $0{,}98$ & $0{,}93$ \\
+    \quad Differenz & \multicolumn{2}{c}{$-0{,}05$ {\footnotesize$[-0{,}09;\,-0{,}03]$}} & \multicolumn{2}{c}{$-0{,}09$ {\footnotesize$[-0{,}12;\,-0{,}06]$}} & \multicolumn{2}{c}{$-0{,}05$ {\footnotesize$[-0{,}08;\,-0{,}02]$}} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

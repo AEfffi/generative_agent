@@ -38,6 +38,10 @@ Zusammenfassen
   Welten. Mit Vorausschau ist Kontakt das Ziel der Regel; diese Werte tragen ein †.
 * **Gepaarte Unterschiede:** Familie A minus Familie B auf denselben Personen (bzw. Paaren) und denselben
   Bootstrap-Ziehungen (``Summary.difference``).
+* **Modellvergleiche (25.12.2026):** die Paare in ``COMPARISONS`` stehen vor dem test-Lauf fest
+  (``docs/Modellvergleiche_Festlegung_2026-12-25.md``), getrennt nach Haupt- und ergänzenden Vergleichen. Je Paar der
+  Unterschied mit 95-%-Bereich, ohne Korrektur für Mehrfachvergleiche, dazu der Wert je Aufnahme. Der Bereich beschreibt
+  die Schwankung innerhalb der Aufnahmen bei festen Trainingsständen; neue Trainingsläufe werden nicht gezogen.
 * **Split:** steht im Stempel (val oder der einmalige Lauf auf test); auf test entfallen Zeitmessung und Abgleich
   mit der Ausdünnung, und ein vollständiger Bericht trägt ``abgeschlossen`` in ``TEST_GESPERRT.json`` ein.
 """
@@ -77,6 +81,45 @@ PAIRED = (("es_k1", 100.0, 1, "Energy Score [cm]"), ("ade_k1", 100.0, 1, "ADE, K
           ("streuung", 100.0, 1, "Streuung [cm]"), ("kontakt", 1.0, 1, "Kontakt [Prozentpunkte]"),
           ("paar_kontakt", 1.0, 1, "Gegenbegegnungen mit Kontakt [Prozentpunkte]"),
           ("wand", 1.0, 2, "hinter der Wand [Prozentpunkte]"), ("tempo_direkt", 1.0, 2, "Tempo relativ zum echten"))
+# Modellvergleiche A − B, vor dem test-Lauf festgelegt (docs/Modellvergleiche_Festlegung_2026-12-25.md): Rolle, Titel, A, B,
+# Maße. Bezug ist je Maß das auf val beste Modell; auf test bleiben es dieselben Paare, auch wenn dort ein anderes vorn
+# liegt. Mit gegen ohne Vorausschau gehört zu den Hauptvergleichen, steht mit eigener Lesart aber in ``PAIRS``. Bei einer
+# Welt ist der Energy Score gleich dem ADE; solche Paare stehen deshalb nur einmal da.
+MAIN, EXTRA = "haupt", "ergaenzend"
+
+
+def _against(role: str, title: str, models: tuple[str, ...], reference: str, *measures: str) -> tuple:
+    return tuple((role, title, model, reference, measures) for model in models)
+
+
+COMPARISONS = (
+    *_against(MAIN, "Energy Score gegen SPDiff",
+              ("gru", "agent", "teacher", "student", "ego_voraus_k20", "ego_voraus_k1"), "spdiff", "es_k1"),
+    *_against(MAIN, "ADE gegen Social-GRU, nur Modelle mit einer Vorhersage", ("agent", "ego_voraus_k1"), "gru", "ade_k1"),
+    *_against(MAIN, "Kontakt gegen Agenten-Policy, nur Modelle ohne Kontaktregel",
+              ("gru", "spdiff", "teacher", "student"), "agent", "kontakt"),
+    *_against(MAIN, "Hinter der Wand gegen Agenten-Policy",
+              ("gru", "spdiff", "teacher", "student", "ego_voraus_k20", "ego_voraus_k1"), "agent", "wand"),
+    *_against(MAIN, "Feinabstimmung mit CAT-K gegen vorher, beide ohne Vorausschau",
+              ("ego_a_k20",), "ego_alt_k20", "es_k1", "ade_k1", "kontakt", "wand"),
+    *_against(MAIN, "Feinabstimmung mit CAT-K gegen vorher, beide ohne Vorausschau",
+              ("ego_a_k1",), "ego_alt_k1", "ade_k1", "kontakt", "wand"),
+    *_against(EXTRA, "Energy Score gegen Social-GRU", ("teacher", "ego_voraus_k20"), "gru", "es_k1"),
+    *_against(EXTRA, "SPDiff gegen MoFlow-Teacher", ("spdiff",), "teacher", "kontakt", "wand"),
+    *_against(EXTRA, "MoFlow-Student gegen Teacher", ("student",), "teacher",
+              "es_k1", "ade_k1", "streuung", "kontakt", "wand"),
+    *_against(EXTRA, "MoFlow-Teacher D1 gegen D2a", ("teacher",), "d2a", "es_k1", "ade_k1", "kontakt", "wand"),
+    *_against(EXTRA, "Ego-MoFlow, 20 Welten gegen eine Welt", ("ego_voraus_k20",), "ego_voraus_k1", "wand"),
+    *_against(EXTRA, "Kontakt von Ego-MoFlow gegen Agenten-Policy", ("ego_voraus_k20", "ego_voraus_k1"), "agent", "kontakt"),
+    *_against(EXTRA, "Kontakt gegen die echten Bahnen", ("agent", "ego_voraus_k1"), "echt", "kontakt"),
+    *_against(EXTRA, "Konstante Geschwindigkeit gegen das jeweilige Bezugsmodell", ("cvm",), "spdiff", "es_k1"),
+    *_against(EXTRA, "Konstante Geschwindigkeit gegen das jeweilige Bezugsmodell", ("cvm",), "gru", "ade_k1"),
+    *_against(EXTRA, "Konstante Geschwindigkeit gegen das jeweilige Bezugsmodell", ("cvm",), "agent", "kontakt", "wand"),
+)
+# Maß: (Faktor auf die Einheit, Nachkommastellen, Einheit, Name im Vergleich)
+COMPARISON_UNITS = {"es_k1": (100.0, 1, "cm", "Energy Score"), "ade_k1": (100.0, 1, "cm", "ADE"),
+                    "streuung": (100.0, 1, "cm", "Streuung"), "kontakt": (1.0, 1, "Prozentpunkte", "Kontakt"),
+                    "wand": (1.0, 2, "Prozentpunkte", "hinter der Wand")}
 ES_EQUAL_CM = 1.0  # Lesart W1: innerhalb von ±1 cm „gleich gut“
 ADE_NOTABLE_CM = 3.0  # Lesart W3: auffällig ab +3 cm
 WALL_NOTABLE = 2.0  # W3: am 11.12. als Anteil (über 2 %) festgelegt, am 21.12. als Unterschied (ab +2 Prozentpunkte)
@@ -442,18 +485,43 @@ class Summary:
                 for measure in measures}
 
 
-    def difference(self, members: list[str], others: list[str], measure: str, factor: float = 1.0) -> dict | None:
-        """Gepaarter Unterschied A − B (je Mittel der Seeds) mit Bootstrap-Bereich.
+    def difference(self, members: list[str], others: list[str], measure: str, factor: float = 1.0,
+                   recording: int | None = None) -> dict | None:
+        """Gepaarter Unterschied A − B (je Mittel der Seeds) mit Bootstrap-Bereich; ``recording`` nur eine Aufnahme.
 
         Beide Seiten stammen von denselben Personen bzw. Paaren und benutzen dieselben Blockziehungen; der Bereich ist
         deshalb der des Unterschieds und nicht aus den beiden Einzelbereichen zusammengesetzt."""
-        everyone = np.ones(len(self.block), dtype=bool), np.ones(len(self.pair_block), dtype=bool)
+        everyone = (np.ones(len(self.block), dtype=bool), np.ones(len(self.pair_block), dtype=bool)) \
+            if recording is None else (self.data["record"]["aufnahme"] == recording, self.data["pair"]["aufnahme"] == recording)
         sides = [[self.compute(model, measure, *everyone) for model in group] for group in (members, others)]
         if any(point is None for side in sides for point, _ in side):
             return None
         first, second = (np.mean([point for point, _ in side]) for side in sides)
         draws = np.subtract(*(np.mean([draw for _, draw in side], axis=0) for side in sides))
         return {"wert": float(factor * (first - second)), "bereich": interval(factor * draws)}
+
+
+def compare_models(summary: Summary, present: dict[str, tuple[str, list[str]]]) -> tuple[list[dict[str, Any]], list[str]]:
+    """Die festgelegten Modellvergleiche: Unterschied mit Bereich und Wert je Aufnahme.
+
+    Paare, für die ein Modell oder Maß fehlt, stehen in der zweiten Liste und fallen nicht still heraus."""
+    found, missing = [], []
+    for role, title, first, second, measures in COMPARISONS:
+        for measure in measures:
+            factor, _, unit, label = COMPARISON_UNITS[measure]
+            entry = (summary.difference(present[first][1], present[second][1], measure, factor)
+                     if first in present and second in present else None)
+            if entry is None or entry["bereich"] is None:
+                missing.append(f"{first} − {second} ({label})")
+                continue
+            single = [summary.difference(present[first][1], present[second][1], measure, factor, recording=number)
+                      for number in range(len(summary.data["recordings"]))]
+            low, high = entry["bereich"]
+            found.append({"rolle": role, "titel": title, "a": first, "b": second, "mass": measure, "einheit": unit,
+                          "name": f"{present[first][0]} − {present[second][0]}", **entry,
+                          "ohne_null": bool(low > 0 or high < 0),
+                          "aufnahmen": [None if value is None else value["wert"] for value in single]})
+    return found, missing
 
 
 def reading(paired: dict[str, Any], wall_share: float | None, before: tuple | None = None) -> dict[str, str]:
@@ -490,6 +558,20 @@ def wall_groups(masses: dict[str, dict[str, Any]]) -> dict[str, list[str]]:
         if entry.get("bereich") and entry["bereich"][0] <= WALL_MARK <= entry["bereich"][1]:
             result["offen"].append(key)
     return result
+
+
+def tempo_checks(data: dict[str, Any], families) -> dict[str, int]:
+    """Kontrolle zum direkten Tempovergleich: Personen, die sich in Wirklichkeit gar nicht bewegen (fallen dort heraus),
+    und Quotienten über ``DIRECT_TEMPO_CAP`` (alle Zukünfte aller Modelle). Beides sollte 0 sein."""
+    if "echt" not in data["values"]:
+        return {}
+    real = data["values"]["echt"]
+    actual, over = real["tempo_rel"][0].astype(np.float64), 0
+    for key, _, members in families:
+        if key != "echt":
+            over += sum(int((np.nan_to_num(direct_tempo(data["values"][model], real)) > DIRECT_TEMPO_CAP).sum())
+                        for model in members)
+    return {"tempo_echt_null": int((actual == 0).sum()), "tempo_gekappt": over}
 
 
 def single_windows(pair: dict[str, np.ndarray], opposing: np.ndarray) -> np.ndarray:
@@ -540,6 +622,7 @@ def summarize(data: dict[str, Any], blocks: Blocks) -> dict[str, Any]:
                 "a": first, "b": second, "name": f"{present[first][0]} − {present[second][0]}", "masse": paired,
                 "wand_425": None if before is None else before[0],
                 "lesart": reading(paired, None if wall is None else wall["wert"], before)})
+    result["vergleiche"], result["vergleiche_fehlen"] = compare_models(summary, present)
     if data["wand_m"] == WALL_LIMIT_M:
         result["wandmarke"] = {"marke_prozent": WALL_MARK, "bis_m": data["wand_m"], **wall_groups(result["masse"])}
     if summary.single is not None:
@@ -553,6 +636,7 @@ def summarize(data: dict[str, Any], blocks: Blocks) -> dict[str, Any]:
         "personen": int(len(record["person"])), "streng": int(record["streng"].sum()),
         # mit bekanntem Tempo vor dem Anker (für alle Quellen gleich): Bezugsmenge beider Tempowerte
         "mit_tempo": int(np.isfinite(next(iter(data["values"].values()))["tempo_rel"][0]).sum()),
+        **tempo_checks(data, families),
         "streng_ausserhalb_kohorte": int(data["streng_ausserhalb"]),
         "paare": int(len(pair["art"])), "gegenbegegnungen": int(summary.opposing.sum()), "bloecke": int(blocks.count),
         "gegenbegegnungen_einzeln": None if summary.single is None else int(summary.single.sum()),
@@ -884,6 +968,41 @@ def write_report(folder: Path, data: dict[str, Any], summary: dict[str, Any], ch
                   "|---|" + "---|" * len(STREAM)]
         for family in families:
             lines.append(row(family["name"], summary["masse"][family["schluessel"]], STREAM))
+    if summary["vergleiche"]:
+        compared = summary["vergleiche"]
+        counted = len(compared) + sum(entry["masse"][m] is not None for entry in summary["gepaart"] for m, *_ in PAIRED)
+        lines += ["", "## Modellvergleiche", "",
+                  "Unterschied A − B auf denselben Personen und denselben Bootstrap-Ziehungen, in Klammern der "
+                  "95-%-Bereich. Alle Paare standen vor dem test-Lauf fest, nach Kenntnis der val-Zahlen "
+                  "(`docs/Modellvergleiche_Festlegung_2026-12-25.md`). Bezug ist je Maß das auf val beste Modell; auf test "
+                  "bleiben die Paare gleich. Kleiner ist bei allen Maßen außer der Streuung besser, ein positiver Wert "
+                  "spricht also für B.", "",
+                  f"Die Bereiche sind nicht für Mehrfachvergleiche korrigiert. Mit dem Abschnitt zur Vorausschau sind es "
+                  f"{counted}; auch ohne echten Unterschied schließt im Mittel etwa jeder zwanzigste die Null aus. Sie "
+                  "beschreiben die Schwankung innerhalb der Aufnahmen bei festen Trainingsständen. Rechts stehen deshalb "
+                  "die Werte je Aufnahme, in der Reihenfolge " + " / ".join(f"`{name}`" for name in data["recordings"]) + "."]
+        for role, heading in ((MAIN, "Hauptvergleiche"), (EXTRA, "Ergänzende Vergleiche")):
+            chosen = [entry for entry in compared if entry["rolle"] == role]
+            if not chosen:
+                continue
+            lines += ["", f"### {heading}", "",
+                      "| Vergleich A − B | Maß | Unterschied | je Aufnahme | Null im Bereich |", "|---|---|---|---|---|"]
+            title = None
+            for entry in chosen:
+                if entry["titel"] != title:
+                    title = entry["titel"]
+                    lines.append(f"| **{title}** |  |  |  |  |")
+                _, places, unit, label = COMPARISON_UNITS[entry["mass"]]
+                single = " / ".join("–" if value is None else signed({"wert": value}, places) for value in entry["aufnahmen"])
+                rule = entry["mass"] in RULE_TARGETS and any(key in RULE_FAMILIES for key in (entry["a"], entry["b"]))
+                lines.append(f"| {entry['name']} | {label} [{unit}] | {signed(entry, places)}{' †' if rule else ''} | "
+                             f"{single} | {'nein' if entry['ohne_null'] else '**ja**'} |")
+        if has_rule:
+            lines += ["", dagger]
+        lines += ["", "Mit gegen ohne Vorausschau zählt ebenfalls zu den Hauptvergleichen und steht wegen der eigenen "
+                  "Lesart im nächsten Abschnitt." if summary["gepaart"] else ""]
+    if summary["vergleiche_fehlen"] and summary["vergleiche"]:
+        lines += ["", f"**Noch ohne Werte:** {', '.join(summary['vergleiche_fehlen'])}."]
     if summary["gepaart"]:
         lines += ["", "## Gepaarte Unterschiede: mit gegen ohne Vorausschau", "",
                   "Derselbe Generator, dieselbe Zahl der Welten, dieselben Personen und Bootstrap-Ziehungen; "
@@ -983,6 +1102,12 @@ def write_report(folder: Path, data: dict[str, Any], summary: dict[str, Any], ch
         entries = summary["masse"][family["schluessel"]]
         if entries["ade_h6"] is not None:
             lines.append(row(family["name"], entries, ("ade_k1", "ade_h6", "fde_k1", "fde_h6")))
+    if "tempo_echt_null" in size:
+        lines += ["", "### Direkter Tempovergleich", "",
+                  f"Personeneinträge, die sich in Wirklichkeit gar nicht bewegen und deshalb herausfallen: "
+                  f"{size['tempo_echt_null']}. Quotienten über {de(DIRECT_TEMPO_CAP, 0)}, die gekappt werden: "
+                  f"{size['tempo_gekappt']}. Bei 0 und 0 stehen beide Tempowerte auf denselben Personen, und die Kappung "
+                  "bleibt ohne Wirkung."]
     lines += ["", "### Strenge Kohorte gegen frühere Auswertungen", "",
               f"Strenge Kohorte `target_mask` (volle Vergangenheit und Zukunft, {size['streng']} Personeneinträge), wie in "
               "der Auswertung beim Training. Die früheren Dateien liegen neben den Checkpoints; ihr Zufall kann anders "
@@ -1079,8 +1204,18 @@ def side_matches_contact(summary: dict[str, Any]) -> float | None:
     return max(gaps) if gaps else None
 
 
+def missing_models(folder: Path, data: dict[str, Any]) -> list[str]:
+    """Modelle der Endstand-Liste, die im test-Lauf noch fehlen (laut ``erwartet`` in der Sperre)."""
+    lock = folder / LOCK_FILE
+    if not lock.exists():
+        raise SystemExit(f"{lock} fehlt: Der test-Lauf ist nicht über endtabelle_run --split test entstanden")
+    return sorted(set(json.loads(lock.read_text(encoding="utf-8"))["erwartet"]) - set(data["models"]))
+
+
 def close_test(folder: Path, data: dict[str, Any]) -> None:
-    """Vollständiger Bericht auf test: in ``TEST_GESPERRT.json`` als abgeschlossen eintragen (kein zweiter Lauf)."""
+    """Vollständiger Bericht auf test: in ``TEST_GESPERRT.json`` als abgeschlossen eintragen (kein zweiter Lauf).
+
+    Fehlt noch ein Modell der Endstand-Liste, wird nicht abgeschlossen, sonst ließe es sich nicht mehr rechnen."""
     import fcntl
     from datetime import datetime
 
@@ -1095,6 +1230,9 @@ def close_test(folder: Path, data: dict[str, Any]) -> None:
                  if data["stamps"].get(group, {}).get("stamp_id") != entry["stamp_id"]]
         if missing or wrong:
             raise SystemExit(f"{lock}: Gruppen passen nicht zur Sperre (fehlen {missing}, anderer Stempel {wrong})")
+        absent = sorted(set(content["erwartet"]) - set(data["models"]))
+        if absent:
+            raise SystemExit(f"{lock}: bleibt offen, es fehlen noch {', '.join(absent)}")
         if not content.get("abgeschlossen"):
             content.update(abgeschlossen=True, abgeschlossen_am=datetime.now().isoformat(timespec="seconds"),
                            szenen=len(data["indices"]))
@@ -1129,6 +1267,8 @@ def main(argv=None) -> None:
     preliminary = []
     if len(data["indices"]) < data["planned"]:
         preliminary.append(f"{len(data['indices'])} von {data['planned']} Szenen fertig")
+    if test and (absent := missing_models(folder, data)):
+        preliminary.append(f"Modelle fehlen: {', '.join(absent)}; der test-Lauf bleibt offen")
     timed = [group for group in data["groups"] if group in TIMED_GROUPS]
     if time_summary and len(time_summary["bedingungen"]) < len(timed):  # ganz ohne Messung: seit dem 22.12. gestrichen
         preliminary.append("Zeitmessung unvollständig")

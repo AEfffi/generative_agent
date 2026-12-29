@@ -8979,6 +8979,902 @@
    }
   }
  ],
+ "vergleiche": [
+  {
+   "rolle": "haupt",
+   "titel": "Energy Score gegen SPDiff",
+   "a": "gru",
+   "b": "spdiff",
+   "mass": "es_k1",
+   "einheit": "cm",
+   "name": "Social-GRU − SPDiff",
+   "wert": 5.593535703703259,
+   "bereich": [
+    5.04915905678857,
+    6.134043174836887
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    6.873637900579705,
+    5.286588500414813
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Energy Score gegen SPDiff",
+   "a": "agent",
+   "b": "spdiff",
+   "mass": "es_k1",
+   "einheit": "cm",
+   "name": "Agenten-Policy 6 m (Seeds 42–46) − SPDiff",
+   "wert": 6.819679463061975,
+   "bereich": [
+    6.026785044823332,
+    7.947548473483052
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    8.826087685364048,
+    6.338576162096388
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Energy Score gegen SPDiff",
+   "a": "teacher",
+   "b": "spdiff",
+   "mass": "es_k1",
+   "einheit": "cm",
+   "name": "MoFlow Teacher D1 (Seeds 42, 43) − SPDiff",
+   "wert": 7.164051214904724,
+   "bereich": [
+    6.415692765005949,
+    7.798067697968722
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    5.412138942430689,
+    7.584130622435426
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Energy Score gegen SPDiff",
+   "a": "student",
+   "b": "spdiff",
+   "mass": "es_k1",
+   "einheit": "cm",
+   "name": "MoFlow Student (aus D1) − SPDiff",
+   "wert": 10.62352685065924,
+   "bereich": [
+    9.651520056920681,
+    11.428205444911137
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    8.388725776465334,
+    11.159394956583634
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Energy Score gegen SPDiff",
+   "a": "ego_voraus_k20",
+   "b": "spdiff",
+   "mass": "es_k1",
+   "einheit": "cm",
+   "name": "Ego-MoFlow (20 Welten) − SPDiff",
+   "wert": 3.5382236991803846,
+   "bereich": [
+    2.1426036952458047,
+    4.718894767117192
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    0.9638462531250336,
+    4.155516567830775
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Energy Score gegen SPDiff",
+   "a": "ego_voraus_k1",
+   "b": "spdiff",
+   "mass": "es_k1",
+   "einheit": "cm",
+   "name": "Ego-MoFlow (eine Welt) − SPDiff",
+   "wert": 15.626984444160033,
+   "bereich": [
+    13.853106807000282,
+    17.149826762151935
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    13.265704248617816,
+    16.19318013851211
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "ADE gegen Social-GRU, nur Modelle mit einer Vorhersage",
+   "a": "agent",
+   "b": "gru",
+   "mass": "ade_k1",
+   "einheit": "cm",
+   "name": "Agenten-Policy 6 m (Seeds 42–46) − Social-GRU",
+   "wert": 1.2261437593587166,
+   "bereich": [
+    0.5197976124395233,
+    2.2589802642171644
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    1.9524497847843436,
+    1.0519876616815749
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "ADE gegen Social-GRU, nur Modelle mit einer Vorhersage",
+   "a": "ego_voraus_k1",
+   "b": "gru",
+   "mass": "ade_k1",
+   "einheit": "cm",
+   "name": "Ego-MoFlow (eine Welt) − Social-GRU",
+   "wert": 10.033448740456773,
+   "bereich": [
+    8.105418631405882,
+    11.811487543018492
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    6.392066348038111,
+    10.906591638097296
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Kontakt gegen Agenten-Policy, nur Modelle ohne Kontaktregel",
+   "a": "gru",
+   "b": "agent",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "Social-GRU − Agenten-Policy 6 m (Seeds 42–46)",
+   "wert": 16.491262907069103,
+   "bereich": [
+    12.574142800166156,
+    20.986167391266154
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    18.35728952772074,
+    16.043820777941903
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Kontakt gegen Agenten-Policy, nur Modelle ohne Kontaktregel",
+   "a": "spdiff",
+   "b": "agent",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "SPDiff − Agenten-Policy 6 m (Seeds 42–46)",
+   "wert": 34.637609213661634,
+   "bereich": [
+    28.413559882856934,
+    39.713674600781324
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    23.395790554414784,
+    37.33321024126047
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Kontakt gegen Agenten-Policy, nur Modelle ohne Kontaktregel",
+   "a": "teacher",
+   "b": "agent",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "MoFlow Teacher D1 (Seeds 42, 43) − Agenten-Policy 6 m (Seeds 42–46)",
+   "wert": 21.228653693407463,
+   "bereich": [
+    17.253952192612594,
+    24.10006835111193
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    13.276437371663246,
+    23.135462826193994
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Kontakt gegen Agenten-Policy, nur Modelle ohne Kontaktregel",
+   "a": "student",
+   "b": "agent",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "MoFlow Student (aus D1) − Agenten-Policy 6 m (Seeds 42–46)",
+   "wert": 16.69529388403495,
+   "bereich": [
+    12.816677393456194,
+    19.659321948044255
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    12.574435318275153,
+    17.683407188577057
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Hinter der Wand gegen Agenten-Policy",
+   "a": "gru",
+   "b": "agent",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "Social-GRU − Agenten-Policy 6 m (Seeds 42–46)",
+   "wert": 0.4050833995234313,
+   "bereich": [
+    0.11741521831373135,
+    0.7817889518795551
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    1.6324435318275154,
+    0.11078286558345643
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Hinter der Wand gegen Agenten-Policy",
+   "a": "spdiff",
+   "b": "agent",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "SPDiff − Agenten-Policy 6 m (Seeds 42–46)",
+   "wert": 1.6893367752184272,
+   "bereich": [
+    1.4043943504114609,
+    2.0067220234048886
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    3.8424024640657084,
+    1.1730674544559332
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Hinter der Wand gegen Agenten-Policy",
+   "a": "teacher",
+   "b": "agent",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "MoFlow Teacher D1 (Seeds 42, 43) − Agenten-Policy 6 m (Seeds 42–46)",
+   "wert": 0.7692116759332803,
+   "bereich": [
+    0.4771919008202504,
+    1.1825082934788904
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    1.5875256673511295,
+    0.5729935992122107
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Hinter der Wand gegen Agenten-Policy",
+   "a": "student",
+   "b": "agent",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "MoFlow Student (aus D1) − Agenten-Policy 6 m (Seeds 42–46)",
+   "wert": 0.37430500397140587,
+   "bereich": [
+    0.15878363084378563,
+    0.6903371787230242
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    1.1473305954825463,
+    0.18894633185622844
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Hinter der Wand gegen Agenten-Policy",
+   "a": "ego_voraus_k20",
+   "b": "agent",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "Ego-MoFlow (20 Welten) − Agenten-Policy 6 m (Seeds 42–46)",
+   "wert": 3.3334988085782364,
+   "bereich": [
+    2.6297330794781972,
+    4.061880755996057
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    5.164271047227927,
+    2.8945100935499752
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Hinter der Wand gegen Agenten-Policy",
+   "a": "ego_voraus_k1",
+   "b": "agent",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "Ego-MoFlow (eine Welt) − Agenten-Policy 6 m (Seeds 42–46)",
+   "wert": 0.8320095313741064,
+   "bereich": [
+    0.5111528423066761,
+    1.2860763778016142
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    2.0944558521560572,
+    0.5292959133431807
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Feinabstimmung mit CAT-K gegen vorher, beide ohne Vorausschau",
+   "a": "ego_a_k20",
+   "b": "ego_alt_k20",
+   "mass": "es_k1",
+   "einheit": "cm",
+   "name": "CAT-K A ohne Vorausschau (20 Welten) − vor CAT-K (20 Welten)",
+   "wert": -2.908524194141643,
+   "bereich": [
+    -4.187020040152416,
+    -1.7986365510104063
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -4.660861829823548,
+    -2.4883427915926184
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Feinabstimmung mit CAT-K gegen vorher, beide ohne Vorausschau",
+   "a": "ego_a_k20",
+   "b": "ego_alt_k20",
+   "mass": "ade_k1",
+   "einheit": "cm",
+   "name": "CAT-K A ohne Vorausschau (20 Welten) − vor CAT-K (20 Welten)",
+   "wert": -0.47936220233005256,
+   "bereich": [
+    -1.7328789423283246,
+    0.6193664664994558
+   ],
+   "ohne_null": false,
+   "aufnahmen": [
+    -2.9428299692568327,
+    0.11133637102954674
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Feinabstimmung mit CAT-K gegen vorher, beide ohne Vorausschau",
+   "a": "ego_a_k20",
+   "b": "ego_alt_k20",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "CAT-K A ohne Vorausschau (20 Welten) − vor CAT-K (20 Welten)",
+   "wert": 2.705023828435266,
+   "bereich": [
+    2.0090310213727323,
+    3.3662746475387335
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    0.8264887063655095,
+    3.155465288035444
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Feinabstimmung mit CAT-K gegen vorher, beide ohne Vorausschau",
+   "a": "ego_a_k20",
+   "b": "ego_alt_k20",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "CAT-K A ohne Vorausschau (20 Welten) − vor CAT-K (20 Welten)",
+   "wert": 0.39614773629864963,
+   "bereich": [
+    0.21237131220379968,
+    0.6196744122528312
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    0.662217659137577,
+    0.3323485967503692
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Feinabstimmung mit CAT-K gegen vorher, beide ohne Vorausschau",
+   "a": "ego_a_k1",
+   "b": "ego_alt_k1",
+   "mass": "ade_k1",
+   "einheit": "cm",
+   "name": "CAT-K A ohne Vorausschau (eine Welt) − vor CAT-K (eine Welt)",
+   "wert": -2.4712581468584793,
+   "bereich": [
+    -4.0877138946139855,
+    -1.045769556116263
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -4.9348150282425065,
+    -1.880538205335086
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Feinabstimmung mit CAT-K gegen vorher, beide ohne Vorausschau",
+   "a": "ego_a_k1",
+   "b": "ego_alt_k1",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "CAT-K A ohne Vorausschau (eine Welt) − vor CAT-K (eine Welt)",
+   "wert": 0.1489277204130275,
+   "bereich": [
+    -1.1678481402006953,
+    1.5143477798769602
+   ],
+   "ohne_null": false,
+   "aufnahmen": [
+    0.616016427104725,
+    0.03692762186115317
+   ]
+  },
+  {
+   "rolle": "haupt",
+   "titel": "Feinabstimmung mit CAT-K gegen vorher, beide ohne Vorausschau",
+   "a": "ego_a_k1",
+   "b": "ego_alt_k1",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "CAT-K A ohne Vorausschau (eine Welt) − vor CAT-K (eine Welt)",
+   "wert": 0.11914217633042096,
+   "bereich": [
+    -0.023468127212039447,
+    0.30983467841002277
+   ],
+   "ohne_null": false,
+   "aufnahmen": [
+    0.20533880903490775,
+    0.09847365829640572
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Energy Score gegen Social-GRU",
+   "a": "teacher",
+   "b": "gru",
+   "mass": "es_k1",
+   "einheit": "cm",
+   "name": "MoFlow Teacher D1 (Seeds 42, 43) − Social-GRU",
+   "wert": 1.5705155112014646,
+   "bereich": [
+    0.5561892845890164,
+    2.4054071405494972
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -1.4614989581490156,
+    2.2975421220206127
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Energy Score gegen Social-GRU",
+   "a": "ego_voraus_k20",
+   "b": "gru",
+   "mass": "es_k1",
+   "einheit": "cm",
+   "name": "Ego-MoFlow (20 Welten) − Social-GRU",
+   "wert": -2.0553120045228743,
+   "bereich": [
+    -3.6417549332973422,
+    -0.5550811096416721
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -5.909791647454671,
+    -1.131071932584038
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "SPDiff gegen MoFlow-Teacher",
+   "a": "spdiff",
+   "b": "teacher",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "SPDiff − MoFlow Teacher D1 (Seeds 42, 43)",
+   "wert": 13.408955520254175,
+   "bereich": [
+    9.983069391581948,
+    16.498527148861143
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    10.119353182751539,
+    14.197747415066473
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "SPDiff gegen MoFlow-Teacher",
+   "a": "spdiff",
+   "b": "teacher",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "SPDiff − MoFlow Teacher D1 (Seeds 42, 43)",
+   "wert": 0.9201250992851469,
+   "bereich": [
+    0.5269526957850826,
+    1.2902131956005423
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    2.254876796714579,
+    0.6000738552437224
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "MoFlow-Student gegen Teacher",
+   "a": "student",
+   "b": "teacher",
+   "mass": "es_k1",
+   "einheit": "cm",
+   "name": "MoFlow Student (aus D1) − MoFlow Teacher D1 (Seeds 42, 43)",
+   "wert": 3.4594756357545164,
+   "bereich": [
+    2.5631091955301812,
+    4.146702568981785
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    2.9765868340346446,
+    3.5752643341482093
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "MoFlow-Student gegen Teacher",
+   "a": "student",
+   "b": "teacher",
+   "mass": "ade_k1",
+   "einheit": "cm",
+   "name": "MoFlow Student (aus D1) − MoFlow Teacher D1 (Seeds 42, 43)",
+   "wert": -2.8228635897790175,
+   "bereich": [
+    -3.6844339298243454,
+    -2.155707267584751
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -2.5847512645550297,
+    -2.879958962690915
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "MoFlow-Student gegen Teacher",
+   "a": "student",
+   "b": "teacher",
+   "mass": "streuung",
+   "einheit": "cm",
+   "name": "MoFlow Student (aus D1) − MoFlow Teacher D1 (Seeds 42, 43)",
+   "wert": -12.56467845106706,
+   "bereich": [
+    -13.275050785884705,
+    -11.945661453918746
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -11.122676197179349,
+    -12.910446593678246
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "MoFlow-Student gegen Teacher",
+   "a": "student",
+   "b": "teacher",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "MoFlow Student (aus D1) − MoFlow Teacher D1 (Seeds 42, 43)",
+   "wert": -4.533359809372513,
+   "bereich": [
+    -6.218310404825008,
+    -2.892461239300774
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -0.7020020533880924,
+    -5.452055637616937
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "MoFlow-Student gegen Teacher",
+   "a": "student",
+   "b": "teacher",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "MoFlow Student (aus D1) − MoFlow Teacher D1 (Seeds 42, 43)",
+   "wert": -0.3949066719618745,
+   "bereich": [
+    -0.5825321169826486,
+    -0.23502890104208207
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -0.4401950718685832,
+    -0.38404726735598227
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "MoFlow-Teacher D1 gegen D2a",
+   "a": "teacher",
+   "b": "d2a",
+   "mass": "es_k1",
+   "einheit": "cm",
+   "name": "MoFlow Teacher D1 (Seeds 42, 43) − Vergleich: MoFlow Teacher D2a (Seed 42)",
+   "wert": 0.9593767498403849,
+   "bereich": [
+    -0.31630092876041155,
+    2.1512526559283316
+   ],
+   "ohne_null": false,
+   "aufnahmen": [
+    0.7815778464460355,
+    1.0020099679364125
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "MoFlow-Teacher D1 gegen D2a",
+   "a": "teacher",
+   "b": "d2a",
+   "mass": "ade_k1",
+   "einheit": "cm",
+   "name": "MoFlow Teacher D1 (Seeds 42, 43) − Vergleich: MoFlow Teacher D2a (Seed 42)",
+   "wert": 1.8103463986479496,
+   "bereich": [
+    0.4813411083750896,
+    3.070812890107339
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    1.707977429421964,
+    1.8348927738390086
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "MoFlow-Teacher D1 gegen D2a",
+   "a": "teacher",
+   "b": "d2a",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "MoFlow Teacher D1 (Seeds 42, 43) − Vergleich: MoFlow Teacher D2a (Seed 42)",
+   "wert": -3.597597299444004,
+   "bereich": [
+    -5.574716550115817,
+    -1.887399883217076
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -4.444301848049278,
+    -3.3945716395864096
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "MoFlow-Teacher D1 gegen D2a",
+   "a": "teacher",
+   "b": "d2a",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "MoFlow Teacher D1 (Seeds 42, 43) − Vergleich: MoFlow Teacher D2a (Seed 42)",
+   "wert": 0.2519360603653693,
+   "bereich": [
+    -0.09291799682215499,
+    0.6633489590955705
+   ],
+   "ohne_null": false,
+   "aufnahmen": [
+    1.0690451745379876,
+    0.05600689315608076
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Ego-MoFlow, 20 Welten gegen eine Welt",
+   "a": "ego_voraus_k20",
+   "b": "ego_voraus_k1",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "Ego-MoFlow (20 Welten) − Ego-MoFlow (eine Welt)",
+   "wert": 2.50148927720413,
+   "bereich": [
+    1.9109621848454188,
+    3.0781719949175494
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    3.069815195071869,
+    2.3652141802067947
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Kontakt von Ego-MoFlow gegen Agenten-Policy",
+   "a": "ego_voraus_k20",
+   "b": "agent",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "Ego-MoFlow (20 Welten) − Agenten-Policy 6 m (Seeds 42–46)",
+   "wert": -3.469023034154091,
+   "bereich": [
+    -6.334732366867549,
+    -0.9785383925296501
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -11.706878850102669,
+    -1.493722304283601
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Kontakt von Ego-MoFlow gegen Agenten-Policy",
+   "a": "ego_voraus_k1",
+   "b": "agent",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "Ego-MoFlow (eine Welt) − Agenten-Policy 6 m (Seeds 42–46)",
+   "wert": -6.125893566322478,
+   "bereich": [
+    -8.336939016977686,
+    -4.162134531314924
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    -11.570841889117041,
+    -4.820285573609057
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Kontakt gegen die echten Bahnen",
+   "a": "agent",
+   "b": "echt",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "Agenten-Policy 6 m (Seeds 42–46) − echte Bahnen",
+   "wert": 13.661636219221604,
+   "bereich": [
+    10.146269584249639,
+    17.672568247310085
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    23.83983572895277,
+    11.221073362875428
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Kontakt gegen die echten Bahnen",
+   "a": "ego_voraus_k1",
+   "b": "echt",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "Ego-MoFlow (eine Welt) − echte Bahnen",
+   "wert": 7.535742652899126,
+   "bereich": [
+    5.18677176286133,
+    9.988928861505183
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    12.26899383983573,
+    6.400787789266371
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Konstante Geschwindigkeit gegen das jeweilige Bezugsmodell",
+   "a": "cvm",
+   "b": "spdiff",
+   "mass": "es_k1",
+   "einheit": "cm",
+   "name": "konstante Geschwindigkeit − SPDiff",
+   "wert": 36.56313137333368,
+   "bereich": [
+    34.978951101537646,
+    37.8933389109904
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    32.72130316659307,
+    37.48433784141968
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Konstante Geschwindigkeit gegen das jeweilige Bezugsmodell",
+   "a": "cvm",
+   "b": "gru",
+   "mass": "ade_k1",
+   "einheit": "cm",
+   "name": "konstante Geschwindigkeit − Social-GRU",
+   "wert": 30.969595669630422,
+   "bereich": [
+    29.044633149278944,
+    32.5753509274337
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    25.847665266013365,
+    32.197749341004865
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Konstante Geschwindigkeit gegen das jeweilige Bezugsmodell",
+   "a": "cvm",
+   "b": "agent",
+   "mass": "kontakt",
+   "einheit": "Prozentpunkte",
+   "name": "konstante Geschwindigkeit − Agenten-Policy 6 m (Seeds 42–46)",
+   "wert": 47.32922954725973,
+   "bereich": [
+    38.99488082387796,
+    54.003724024875446
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    22.618069815195074,
+    53.25455440669621
+   ]
+  },
+  {
+   "rolle": "ergaenzend",
+   "titel": "Konstante Geschwindigkeit gegen das jeweilige Bezugsmodell",
+   "a": "cvm",
+   "b": "agent",
+   "mass": "wand",
+   "einheit": "Prozentpunkte",
+   "name": "konstante Geschwindigkeit − Agenten-Policy 6 m (Seeds 42–46)",
+   "wert": 21.622319301032565,
+   "bereich": [
+    19.876247138905246,
+    23.61740084309908
+   ],
+   "ohne_null": true,
+   "aufnahmen": [
+    25.862422997946613,
+    20.605612998522894
+   ]
+  }
+ ],
+ "vergleiche_fehlen": [],
  "wandmarke": {
   "marke_prozent": 1.0,
   "bis_m": 4.0,
@@ -9958,6 +10854,8 @@
   "personen": 10072,
   "streng": 7337,
   "mit_tempo": 9160,
+  "tempo_echt_null": 0,
+  "tempo_gekappt": 0,
   "streng_ausserhalb_kohorte": 0,
   "paare": 13151,
   "gegenbegegnungen": 10518,

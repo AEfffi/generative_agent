@@ -1,0 +1,107 @@
+{
+  "teacher": {
+    "befehl": "fm_eth.py --cfg /work/benutzer/MoFlow_baseline/outputs/moflow_baseline/bi2009_20261226/solo_seed42/teacher.yml --exp seed42 --tied_noise --fm_in_scaling --checkpt_freq 1 --init_lr 1e-4 --batch_size 32 --rotate --rotate_time_frame 6 --fix_random_seed --seed 42 --subset bi2009",
+    "sicht": "solo",
+    "original_dateien": 24,
+    "code_sha256": {
+      "__init__.py": "228648dadfc0767d626b8cc0e27160667f276d4b064c162937b2259b58f4f7c4",
+      "check.py": "94e29a6f2e53b26f89e475442e4b0fac3682f6e6173407e8cfa32ab89da2dc22",
+      "data.py": "e1706ce8d2cbe2ac5e34b668686480b4cf8aaf565d08340d278898ca04b13605",
+      "juelich_encoder.py": "06a6858763f587d78fa9ee7578681fc9e3dda97ce86a5903ae7aa88512805487",
+      "network.py": "26d2cd6f4a8e4da6dc03ec3af8aceae6c6dec5ed0f276f0d0f3d72e25197effb",
+      "run.py": "8abb19765ab19f5cf384fcc499633ca11ab73a657800ad52e61e0871b88dcd8a"
+    },
+    "daten_sha256": {
+      "bi2009_train.pkl": "f5284dd5000977e47cc93e4f6d66c6b39b7fe6ea7a788dfe0e21d7e71c97ba48",
+      "bi2009_val.pkl": "702dbebd189ad8126aed82333ca431cfaefe5876153bef9e6d06b49e2908e105"
+    },
+    "eintraege": {
+      "train": 45519,
+      "val": 10072
+    },
+    "normierung": {
+      "fut_traj_min": -10.1458740234375,
+      "fut_traj_max": 6.294015407562256,
+      "past_traj_min": -7.213207244873047,
+      "past_traj_max": 7.5986762046813965
+    },
+    "python": "3.11.15",
+    "torch": "2.13.0+cu130",
+    "geraet": "NVIDIA RTX 6000 Ada Generation",
+    "minuten": 113.3,
+    "checkpoints": {
+      "checkpoint_best.pt": "a1a9840fd35163cb4fb84f94273d7892f244275531c12cb08bae8ecf04656150",
+      "checkpoint_last.pt": "10bcde97254135bb9bcd69e530339bc9119c2121c9488e9615099960d553a480"
+    }
+  },
+  "samples": {
+    "befehl": "eval_eth.py --ckpt_path /work/benutzer/MoFlow_baseline/outputs/moflow_baseline/bi2009_20261226/solo_seed42/teacher/seed42_FM_S10_log_m-0.5_s1.5_dire_drop_emb_m0.5_k20.0_IS_TN_NN_A_REG_S_bi2009_rot_6_min_max_LR0.0001_WD0.01_CLS_1.0_BS32_EP150/models/checkpoint_best.pt --sampling_steps 100 --solver lin_poly --lin_poly_p 5 --lin_poly_long_step 1000 --save_samples --eval_on_train --batch_size 1000 --rotate --rotate_time_frame 6 --subset bi2009",
+    "sicht": "solo",
+    "original_dateien": 24,
+    "code_sha256": {
+      "__init__.py": "228648dadfc0767d626b8cc0e27160667f276d4b064c162937b2259b58f4f7c4",
+      "check.py": "94e29a6f2e53b26f89e475442e4b0fac3682f6e6173407e8cfa32ab89da2dc22",
+      "data.py": "e1706ce8d2cbe2ac5e34b668686480b4cf8aaf565d08340d278898ca04b13605",
+      "juelich_encoder.py": "06a6858763f587d78fa9ee7578681fc9e3dda97ce86a5903ae7aa88512805487",
+      "network.py": "26d2cd6f4a8e4da6dc03ec3af8aceae6c6dec5ed0f276f0d0f3d72e25197effb",
+      "run.py": "8abb19765ab19f5cf384fcc499633ca11ab73a657800ad52e61e0871b88dcd8a"
+    },
+    "daten_sha256": {
+      "bi2009_train.pkl": "f5284dd5000977e47cc93e4f6d66c6b39b7fe6ea7a788dfe0e21d7e71c97ba48",
+      "bi2009_val.pkl": "702dbebd189ad8126aed82333ca431cfaefe5876153bef9e6d06b49e2908e105"
+    },
+    "eintraege": {
+      "train": 45519,
+      "val": 10072
+    },
+    "normierung": {
+      "fut_traj_min": -10.1458740234375,
+      "fut_traj_max": 6.294015407562256,
+      "past_traj_min": -7.213207244873047,
+      "past_traj_max": 7.5986762046813965
+    },
+    "python": "3.11.15",
+    "torch": "2.13.0+cu130",
+    "geraet": "NVIDIA RTX 6000 Ada Generation",
+    "minuten": 2.5,
+    "checkpoints": {
+      "checkpoint_best.pt": "a1a9840fd35163cb4fb84f94273d7892f244275531c12cb08bae8ecf04656150",
+      "checkpoint_last.pt": "10bcde97254135bb9bcd69e530339bc9119c2121c9488e9615099960d553a480"
+    }
+  },
+  "student": {
+    "befehl": "imle_eth.py --cfg /work/benutzer/MoFlow_baseline/outputs/moflow_baseline/bi2009_20261226/solo_seed42/student.yml --exp seed42 --checkpt_freq 1 --epochs 50 --init_lr 1e-4 --num_to_gen 20 --load_pretrained --batch_size 24 --rotate --rotate_time_frame 6 --fix_random_seed --seed 42 --ckpt_path /work/benutzer/MoFlow_baseline/outputs/moflow_baseline/bi2009_20261226/solo_seed42/teacher/seed42_FM_S10_log_m-0.5_s1.5_dire_drop_emb_m0.5_k20.0_IS_TN_NN_A_REG_S_bi2009_rot_6_min_max_LR0.0001_WD0.01_CLS_1.0_BS32_EP150/models/checkpoint_best.pt --subset bi2009",
+    "sicht": "solo",
+    "original_dateien": 24,
+    "code_sha256": {
+      "__init__.py": "228648dadfc0767d626b8cc0e27160667f276d4b064c162937b2259b58f4f7c4",
+      "check.py": "94e29a6f2e53b26f89e475442e4b0fac3682f6e6173407e8cfa32ab89da2dc22",
+      "data.py": "e1706ce8d2cbe2ac5e34b668686480b4cf8aaf565d08340d278898ca04b13605",
+      "juelich_encoder.py": "06a6858763f587d78fa9ee7578681fc9e3dda97ce86a5903ae7aa88512805487",
+      "network.py": "26d2cd6f4a8e4da6dc03ec3af8aceae6c6dec5ed0f276f0d0f3d72e25197effb",
+      "run.py": "8abb19765ab19f5cf384fcc499633ca11ab73a657800ad52e61e0871b88dcd8a"
+    },
+    "daten_sha256": {
+      "bi2009_train.pkl": "f5284dd5000977e47cc93e4f6d66c6b39b7fe6ea7a788dfe0e21d7e71c97ba48",
+      "bi2009_val.pkl": "702dbebd189ad8126aed82333ca431cfaefe5876153bef9e6d06b49e2908e105"
+    },
+    "eintraege": {
+      "train": 45519,
+      "val": 10072
+    },
+    "normierung": {
+      "fut_traj_min": -10.1458740234375,
+      "fut_traj_max": 6.294015407562256,
+      "past_traj_min": -7.213207244873047,
+      "past_traj_max": 7.5986762046813965
+    },
+    "python": "3.11.15",
+    "torch": "2.13.0+cu130",
+    "geraet": "NVIDIA RTX 6000 Ada Generation",
+    "minuten": 54.3,
+    "checkpoints": {
+      "checkpoint_best.pt": "7d5b1261f49cfd8b38dcc1f2bd2a8737bff4a38687f6c75c27aa3dd25bbf9c1b",
+      "checkpoint_last.pt": "94e87ff35372d48a92a92320897955d293eefeaa1c2c3c74c72565e5704f5154"
+    }
+  }
+}

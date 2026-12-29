@@ -1,0 +1,22 @@
+% Aus tabelle_untereinander.py, Zahlen und 95-%-Bereiche in outputs/abschluss_20261115/modelle_untereinander_20261225/ergebnis.json.
+\begin{table}[htb]
+  \centering
+  \caption[Modelle untereinander]{Übereinstimmung der Modelle untereinander nach der Punktverschiebung in \%, dieselben $609$ Zielpersonen (Validierungssatz).
+  Oberhalb der Diagonale: Anteil der Zielpersonen mit demselben einflussreichsten Nachbarn, bei zufälliger Wahl $3\,\%$.
+  Unterhalb: mittlere Deckung der Einflussanteile.}
+  \label{tab:modelle_untereinander}
+  \small
+  \begin{tabular}{@{}l*{6}{r}@{}}
+    \toprule
+    & Social- & Agenten- &  & MoFlow- & MoFlow- & Ego- \\
+    & GRU & Policy & SPDiff & Teacher & Student & MoFlow \\
+    \midrule
+    Social-GRU & -- & $60$ & $33$ & $38$ & $34$ & $4$ \\
+    Agenten-Policy & $62$ & -- & $44$ & $41$ & $33$ & $13$ \\
+    SPDiff & $36$ & $43$ & -- & $31$ & $26$ & $15$ \\
+    MoFlow-Teacher & $32$ & $31$ & $58$ & -- & $52$ & $14$ \\
+    MoFlow-Student & $33$ & $31$ & $58$ & $84$ & -- & $10$ \\
+    Ego-MoFlow & $17$ & $24$ & $39$ & $51$ & $49$ & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}

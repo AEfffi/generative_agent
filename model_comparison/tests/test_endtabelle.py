@@ -337,18 +337,58 @@ def test_test_lock_and_manifest(tmp_path):
         verify_manifest(stamp, {"checkpoints": {"student": {**frozen["checkpoints"]["student"], "sha256": "2" * 64}}})
     with pytest.raises(SystemExit, match="nicht in der Endstand-Liste"):
         verify_manifest(stamp, {"checkpoints": {}})
-    claim_test(tmp_path, "schnell", "s1", stamp)
-    claim_test(tmp_path, "schnell", "s1", stamp)  # zweiter Teilprozess desselben Laufs
-    claim_test(tmp_path, "vergleich", "v1", stamp)
+    expected = ["student", "teacher_d2a", "spdiff"]
+    claim_test(tmp_path, "schnell", "s1", stamp, expected)
+    claim_test(tmp_path, "schnell", "s1", stamp, expected[::-1])  # zweiter Teilprozess, Reihenfolge egal
+    claim_test(tmp_path, "vergleich", "v1", stamp, expected)
     with pytest.raises(SystemExit, match="schon mit Stempel"):
-        claim_test(tmp_path, "schnell", "s2", stamp)
+        claim_test(tmp_path, "schnell", "s2", stamp, expected)
+    with pytest.raises(SystemExit, match="anderen Endstand-Liste"):
+        claim_test(tmp_path, "schnell", "s1", stamp, expected[:2])
     content = json.loads((tmp_path / LOCK_FILE).read_text(encoding="utf-8"))
     assert set(content["gruppen"]) == {"schnell", "vergleich"} and content["abgeschlossen"] is False
-    report.close_test(tmp_path, {"groups": ["schnell", "vergleich"], "indices": [0, 1],
-                                 "stamps": {"schnell": {"stamp_id": "s1"}, "vergleich": {"stamp_id": "v1"}}})
+    # Alle begonnenen Gruppen sind fertig, SPDiff hat aber noch gar nicht angefangen: Die Sperre bleibt offen.
+    data = {"groups": ["schnell", "vergleich"], "models": ["echt", "student", "teacher_d2a"], "indices": [0, 1],
+            "stamps": {"schnell": {"stamp_id": "s1"}, "vergleich": {"stamp_id": "v1"}}}
+    assert report.missing_models(tmp_path, data) == ["spdiff"]
+    with pytest.raises(SystemExit, match="bleibt offen, es fehlen noch spdiff"):
+        report.close_test(tmp_path, data)
+    assert json.loads((tmp_path / LOCK_FILE).read_text(encoding="utf-8"))["abgeschlossen"] is False
+    claim_test(tmp_path, "spdiff", "p1", stamp, expected)  # lässt sich weiter rechnen
+    data.update(groups=[*data["groups"], "spdiff"], models=[*data["models"], "spdiff"],
+                stamps={**data["stamps"], "spdiff": {"stamp_id": "p1"}})
+    assert report.missing_models(tmp_path, data) == []
+    report.close_test(tmp_path, data)
     assert json.loads((tmp_path / LOCK_FILE).read_text(encoding="utf-8"))["abgeschlossen"] is True
     with pytest.raises(SystemExit, match="abgeschlossen"):
-        claim_test(tmp_path, "schnell", "s1", stamp)
+        claim_test(tmp_path, "schnell", "s1", stamp, expected)
+
+
+def test_early_report_on_test_is_preliminary_and_keeps_the_lock_open(tmp_path):
+    """Der ganze Bericht auf Kunstdaten mit split test: erst fehlt ein Modell, dann ist alles da."""
+    from model_comparison.endtabelle_run import LOCK_FILE, claim_test
+
+    _ego_report(tmp_path)
+    stamp_file = tmp_path / "lauf_ego.json"
+    stamp = {**json.loads(stamp_file.read_text(encoding="utf-8")), "split": "test",
+             "daten_sha256": {"test": "x" * 64, "train": "t" * 64}}
+    stamp_file.write_text(json.dumps(stamp), encoding="utf-8")
+    call = ["--output-dir", str(tmp_path), "--referenz", str(tmp_path / "fehlt"), "--kein-pdf", "--draws", "50"]
+
+    def state():
+        return (json.loads((tmp_path / LOCK_FILE).read_text(encoding="utf-8"))["abgeschlossen"],
+                json.loads((tmp_path / "endtabelle.json").read_text(encoding="utf-8"))["vorlaeufig"])
+
+    names = [name for name in stamp["modelle"] if name != "echt"]
+    claim_test(tmp_path, "ego", "s3", stamp, [*names, "spdiff"])
+    report.main(call)
+    closed, preliminary = state()
+    assert closed is False and any("Modelle fehlen: spdiff" in text for text in preliminary)
+    assert "Vorläufig" in (tmp_path / "ERGEBNIS.md").read_text(encoding="utf-8")
+    (tmp_path / LOCK_FILE).unlink()
+    claim_test(tmp_path, "ego", "s3", stamp, names)
+    report.main(call)
+    assert state() == (True, None)
 
 
 def _side_scene(index, rng, models=(("echt", 1), ("student", 3))):
@@ -714,3 +754,78 @@ def test_wall_groups_name_the_unsecured_sources():
     groups = report.wall_groups({"echt": entry(0.0, 0.0, 0.0), "a": entry(1.73, 1.46, 2.04), "b": entry(0.81, 0.53, 1.22),
                                  "c": entry(0.45, 0.16, 0.83), "d": {"wand": None}})
     assert groups == {"ueber": ["a"], "unter": ["b", "c"], "offen": ["b"]}
+
+
+# Modellvergleiche, vor dem test-Lauf festgelegt (25.12.2026) --------------------------------------------------------
+
+SINGLE = {"echt", "cvm", "gru", "agent", "ego_voraus_k1", "ego_a_k1", "ego_alt_k1"}  # Familien mit einer Zukunft
+
+
+def test_comparisons_are_the_fixed_list():
+    """Zahl und Regeln wie in docs/Modellvergleiche_Festlegung_2026-12-25.md; Änderungen gehören zuerst dorthin."""
+    known = {key for key, *_ in report.TABLE_FAMILIES}
+    single = [(role, first, second, measure) for role, _, first, second, measures in report.COMPARISONS for measure in measures]
+    assert [sum(entry[0] == role for entry in single) for role in (report.MAIN, report.EXTRA)] == [25, 22]
+    assert len({entry[1:] for entry in single}) == len(single)  # kein Vergleich doppelt
+    assert not {(first, second) for _, first, second, _ in single} & set(report.PAIRS)
+    for _, first, second, measure in single:
+        assert first in known and second in known and first != second and measure in report.COMPARISON_UNITS
+        if measure == "ade_k1":  # Kapitel 3.1: ADE nur zwischen Modellen mit gleich vielen Zukünften
+            assert (first in SINGLE) == (second in SINGLE)
+        if measure == "es_k1":  # bei zwei Modellen mit einer Zukunft wäre er noch einmal der ADE
+            assert not (first in SINGLE and second in SINGLE)
+
+
+def _comparison_report(folder):
+    rng = np.random.default_rng(41)
+    models = (("echt", 1), ("cvm", 1), ("gru", 1), ("spdiff", 3))
+    stamp = {"stamp_id": "s3", "format": "endtabelle_run/v3", "split": "val", "gruppe": "schnell",
+             "modelle": [name for name, _ in models], "stride": 1, "model_seed": 42, "kontakt_m": 0.2750649154186249,
+             "passage_m": 0.14, "szenen": "f", "indizes": list(range(8)), "h6_seed": H6_SEED, "spdiff": None,
+             "checkpoints": {}, "daten_sha256": {"val": "v" * 64, "train": "t" * 64},
+             "referenz": {"datei": "x", "stamp_id": "y"}}
+    (folder / "lauf_schnell.json").write_text(json.dumps(stamp), encoding="utf-8")
+    (folder / "teile" / "schnell").mkdir(parents=True)
+    for index in range(8):
+        scene = _side_scene(index, rng, models)
+        scene["meta"] = np.array(json.dumps({**json.loads(str(scene["meta"])), "stamp": "s3", "aufnahme": "ab"[index % 2]}))
+        for name, samples in models:
+            scene[f"{name}|streuung_m"] = (np.full(3, np.nan) if samples == 1 else rng.uniform(0.05, 0.5, 3)).astype(np.float32)
+        scene["echt|tempo_rel"] = np.array([[1.0, 0.0 if index == 0 else 1.0, np.nan]], dtype=np.float32)
+        scene["gru|tempo_rel"] = np.array([[20.0 if index == 1 else 1.0, 1.0, np.nan]], dtype=np.float32)
+        np.savez_compressed(folder / "teile" / "schnell" / f"szene_{index:04d}.npz", **scene)
+    report.main(["--output-dir", str(folder), "--referenz", str(folder / "fehlt"), "--kein-pdf", "--draws", "200"])
+    return json.loads((folder / "endtabelle.json").read_text(encoding="utf-8")), report.load(folder)
+
+
+def test_model_comparisons_are_paired_per_person_and_recording(tmp_path):
+    result, data = _comparison_report(tmp_path)
+    found = {(entry["a"], entry["b"], entry["mass"]): entry for entry in result["vergleiche"]}
+    assert set(found) == {("gru", "spdiff", "es_k1"), ("cvm", "spdiff", "es_k1"), ("cvm", "gru", "ade_k1")}
+    assert found["gru", "spdiff", "es_k1"]["rolle"] == "haupt" and found["cvm", "gru", "ade_k1"]["rolle"] == "ergaenzend"
+    blocks = report.Blocks(data, 20, 200, 42)
+    block, recording = report.Summary(data, blocks).block, data["record"]["aufnahme"]
+
+    def score(name):  # je Person in cm; bei einer Zukunft gleich dem ADE
+        entry = data["values"][name]
+        spread = entry["streuung_m"].astype(float)
+        return 100 * (entry["ade_m"].astype(float).mean(0) - 0.5 * (0 if len(entry["ade_m"]) == 1 else spread))
+
+    for (first, second, _), entry in found.items():
+        gap = score(first) - score(second)
+        point, draws = blocks.mean(gap, block)
+        assert entry["wert"] == pytest.approx(point) and entry["einheit"] == "cm"
+        assert entry["bereich"] == pytest.approx(list(np.quantile(draws, [0.025, 0.975])))
+        assert entry["ohne_null"] == (entry["bereich"][0] > 0 or entry["bereich"][1] < 0)
+        assert entry["aufnahmen"] == pytest.approx([gap[recording == number].mean() for number in range(2)])
+    missing = result["vergleiche_fehlen"]  # fehlende Modelle werden genannt
+    assert "agent − spdiff (Energy Score)" in missing and len(missing) + len(found) == 47
+    text = (tmp_path / "ERGEBNIS.md").read_text(encoding="utf-8")
+    assert "### Hauptvergleiche" in text and "### Ergänzende Vergleiche" in text and "**Noch ohne Werte:**" in text
+
+
+def test_report_counts_persons_the_direct_tempo_leaves_out(tmp_path):
+    result, _ = _comparison_report(tmp_path)
+    assert result["umfang"]["tempo_echt_null"] == 1 and result["umfang"]["tempo_gekappt"] == 1
+    assert result["umfang"]["mit_tempo"] == 16
+    assert "### Direkter Tempovergleich" in (tmp_path / "ERGEBNIS.md").read_text(encoding="utf-8")

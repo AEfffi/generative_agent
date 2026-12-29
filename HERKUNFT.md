@@ -6,6 +6,7 @@ Verglichen wurde Datei für Datei mit [DSL-Lab/MoFlow](https://github.com/DSL-La
 | Modell | Vorbild | Programmcode |
 |---|---|---|
 | MoFlow | Fu et al., CVPR 2025 | Code der Autoren in `moflow_official/`, angepasst: Decoder, Trainingsziel, Masken für wechselnde Personenzahl |
+| Baselines MoFlow-Original, Solo-MoFlow | Fu et al., CVPR 2025 | 24 Dateien der Autoren unverändert in `moflow_baseline/original/` (Prüfsummen in `original.sha256`), eigen sind Datenanbindung, Encoder für fehlende Punkte, Closed-Loop und Auswertung |
 | Ego-MoFlow | MoFlow, Feinabstimmung nach Zhang et al., CAT-K | baut auf dem angepassten MoFlow-Code auf, eigen sind Decoder je Person, Feinabstimmung und Schrittwahl (`ego_moflow/`) |
 | SPDiff | Chen et al., AAAI 2024 | eigene, kausale Umsetzung der Idee, kein Code der Autoren |
 | Social-GRU | Idee von Social LSTM, Alahi et al., CVPR 2016 | eigene Umsetzung |
