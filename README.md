@@ -1,6 +1,6 @@
 # Fußgänger im Gegenverkehr vorhersagen: Modelle und ihre Reaktion auf Nachbarn
 
-Programmcode einer Masterarbeit. Fünf gelernte Modelle sagen voraus, wie Menschen in einem Korridor mit Gegenverkehr
+Programmcode der Masterarbeit. Fünf gelernte Modelle sagen voraus, wie Menschen in einem Korridor mit Gegenverkehr
 weitergehen. Verglichen wird nicht nur, wie genau sie sind, sondern auch, ob sich die vorhergesagten Personen wie
 Menschen verhalten (Kontakte, Wände, Tempo) und auf welche Nachbarn sie wie stark reagieren.
 
